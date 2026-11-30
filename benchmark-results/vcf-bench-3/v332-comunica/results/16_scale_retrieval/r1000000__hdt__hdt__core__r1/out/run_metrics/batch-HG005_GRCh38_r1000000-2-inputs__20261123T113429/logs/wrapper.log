@@ -1,0 +1,323 @@
+
+[2026-11-23T11:34:29] $ docker version
+Client: Docker Engine - Community
+ Version:           29.8.1
+ API version:       1.56
+ Go version:        go1.26.8
+ Git commit:        4a63305
+ Built:             Tue Sep 15 16:25:26 2026
+ OS/Arch:           linux/amd64
+ Context:           default
+
+Server: Docker Engine - Community
+ Engine:
+  Version:          29.8.1
+  API version:      1.56 (minimum version 1.40)
+  Go version:       go1.26.8
+  Git commit:       464cd50
+  Built:            Tue Sep 15 16:25:26 2026
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          v2.3.5
+  GitCommit:        1294c24a7da8e5a793ed378161673abe94118892
+ runc:
+  Version:          1.5.1
+  GitCommit:        v1.5.1-0-g8f2685a4
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+[exit 0]
+
+[2026-11-23T11:34:29] $ docker image inspect ecrum19/vcf-rdfizer:3.3.2
+[
+    {
+        "Id": "sha256:9e482afc58559e5753ff98b7749c975541be17ab6ce5e947409728248aa00c96",
+        "RepoTags": [
+            "ecrum19/vcf-rdfizer:3.3.2"
+        ],
+        "RepoDigests": [
+            "ecrum19/vcf-rdfizer@sha256:9e482afc58559e5753ff98b7749c975541be17ab6ce5e947409728248aa00c96"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-11-23T10:02:59.096906317Z",
+        "Config": {
+            "Env": [
+                "PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "JAVA_HOME=/opt/java/openjdk",
+                "LANG=en_US.UTF-8",
+                "LANGUAGE=en_US:en",
+                "LC_ALL=en_US.UTF-8",
+                "JAVA_VERSION=jdk-11.0.33+10",
+                "RMLSTREAMER_JAR=/opt/rmlstreamer/RMLStreamer-v2.5.0-standalone.jar",
+                "JAR=/opt/rmlstreamer/RMLStreamer-v2.5.0-standalone.jar",
+                "HDTC_BIN=/usr/local/bin/hdtc",
+                "HDT_INDEX_MEMORY_LIMIT=512M",
+                "HDT_MERGE_MEMORY_LIMIT=512M",
+                "COTTAS_MERGE_BATCH_ROWS=2048",
+                "RDF2HDT_BIN=/usr/local/bin/rdf2hdt",
+                "HDT2RDF_BIN=/usr/local/bin/hdt2rdf",
+                "COTTAS_PYTHON_BIN=/opt/pycottas-venv/bin/python",
+                "QLEVER_INDEX_BUILDER_BIN=/opt/qlever/bin/qlever-index",
+                "QLEVER_SERVER_BIN=/opt/qlever/bin/qlever-server",
+                "LD_LIBRARY_PATH=/usr/local/lib"
+            ],
+            "Entrypoint": [
+                "/__cacert_entrypoint.sh"
+            ],
+            "WorkingDir": "/work",
+            "Labels": {
+                "org.opencontainers.image.created": "2026-11-23T09:45:46.004Z",
+                "org.opencontainers.image.description": "A Python tool for the semantic conversion of VCF to serialized RDF and various compressed formats (HDT, COTTAS, GZ, BR).",
+                "org.opencontainers.image.licenses": "MIT",
+                "org.opencontainers.image.revision": "f1942b3c3ef583b4d352a6b360d4e7418e246249",
+                "org.opencontainers.image.source": "https://github.com/ecrum19/VCF-RDFizer",
+                "org.opencontainers.image.title": "VCF-RDFizer",
+                "org.opencontainers.image.url": "https://github.com/ecrum19/VCF-RDFizer",
+                "org.opencontainers.image.version": "3.3.2"
+            }
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 3183719315,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:2a89eb4dbc78f8fe790775a4e807e1355ba2f6b145c8dd7a267a782df1605124",
+                "sha256:758b22fe15be2c330dcead0c1b50476c074e113ec507627c6430337ffc9daa5e",
+                "sha256:7edbb999b31dd178918d0bfcfcd9e85237b7d4ab7c6033e470511a14087f99e6",
+                "sha256:d4736e574e4c52757f395385101bb24e52e2bcfe49ef47584a4320182c220191",
+                "sha256:78eae61a873caeb0200692bbc4ff613a4a059d2b499c4b2a7e5e0db241470e40",
+                "sha256:72c64d2978864730d459d17fdcf87d9aafbbc37882ba1fb04e0b6d8d91313aec",
+                "sha256:0831407cb16c4e0c53a915c942543947e8111c94721466dd9cbf27f42109f4c3",
+                "sha256:0950aeb896620defa6fb95d19f2dc85d8f1de9dd177e491dac8257d945e09ab7",
+                "sha256:85c36bc5301d48ba4e7c14db73c6264df16fd724ea9f5b3f5b8b5a16400cfeff",
+                "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+                "sha256:01eefebdae1085ab8f40511b0205e4c58d2556c3f1abd1de82060f725d745b44",
+                "sha256:217a50aa67d6a4e1d0c02617c51a7d77f2c50d51581429ac193ba5fa59c99790",
+                "sha256:f66996ac6c7a1e2dd1acbf158ff32080295a267586e30b6a45ca0685a9e1160d",
+                "sha256:eab1cb75d930a8496587c761eb555a439884b4710961037ddfaea0a0be976783",
+                "sha256:e03c152f695580ed0142bf195b48d0c1f0e1e2bbaf4dd5a11d3a75a693621784",
+                "sha256:2bddb6a92bdf3d2a5090af1218489bfd428489ffcc1c090b69d075b94b081e7c",
+                "sha256:4106082ceebaaf03e8304319a6d43a5e0fbe41877a317a001af59aef337cc41a",
+                "sha256:c2952df9d51ac07b65b347ad88e5b4c9b5abd6ac6ad6a754f2c22bdd01bfa8e6",
+                "sha256:284046a633d22ee93bd96a52afbab2f49de9d43673d407513426ccd880d67485",
+                "sha256:798d7a31366558805f512edb8b31c98ef88128f2198a76ec2bc769ddc9017e45",
+                "sha256:703a42b7259fc6fbc92d30325f0df62569b4e59aaa84d74b17a1659cd67d7065",
+                "sha256:8f9e1a31b54f51ea02efe8857a9b81daca597d6d2ddc27b8272f18d8392bc6e3",
+                "sha256:43597902c435caf65992c516864c9d162d3af80056b76d0d13d061b7cebfeaeb",
+                "sha256:abccbad7f29bbcb0485120cc892ab67235706ee1d3f2d88f7056ddc978f87922",
+                "sha256:69f0b96278593bcc63539cc6d6e694198afdb967ed392fac23d8c7c728d1f1e8",
+                "sha256:4a62220862c1abcfde2186ce3b3f27a3d9cfdd52a4cee54027303a0686cd570f",
+                "sha256:63d884ae035d26cbcee2281f27eadb29800d5040c6f660f89219b72134b12293",
+                "sha256:c83400f5a7707b01d14ba6b1b0dd65947de616f7fae54071b80e577002c32f4e",
+                "sha256:834c039867ac7105662b22aa416edfbeebdbf3d27b46c85e5a1b176b58bdbac2",
+                "sha256:110b9e1cc7f1f7103fa391552e5954b24ed73a1755055ac0ddf8ad290527e37e",
+                "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-11-23T10:34:16.106397917Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:9e482afc58559e5753ff98b7749c975541be17ab6ce5e947409728248aa00c96",
+            "size": 1609
+        },
+        "Identity": {
+            "Pull": [
+                {
+                    "Repository": "docker.io/ecrum19/vcf-rdfizer"
+                }
+            ]
+        }
+    }
+]
+[exit 0]
+
+[2026-11-23T11:34:29] $ docker run --rm --label vcf-rdfizer.run=20261123T113429-994735 --user 1000:1000 --init -v /home/ubuntu/vcf-rdfizer-testing/vcf_data/derived:/data/vcf:ro -v /home/ubuntu/vcf-rdfizer-testing/scale_store/r1000000/HG005_GRCh38_r1000000:/data/rdf:ro -v /home/ubuntu/vrdev-test/v332-comunica/results/16_scale_retrieval/r1000000__hdt__hdt__core__r1/out/run_metrics/batch-HG005_GRCh38_r1000000-2-inputs__20261123T113429/reports/validation/r1000000_hdt_1:/data/validation -v /home/ubuntu/vrdev-test/v332-comunica/results/16_scale_retrieval/r1000000__hdt__hdt__core__r1/out/run_metrics/batch-HG005_GRCh38_r1000000-2-inputs__20261123T113429:/data/metrics ecrum19/vcf-rdfizer:3.3.2 /usr/bin/time -v -o /data/metrics/timings/validation/r1000000_hdt_1.txt -- /opt/pycottas-venv/bin/python /opt/vcf-rdfizer/validation/validation_runner.py --vcf /data/vcf/HG005_GRCh38_r1000000.vcf.gz --rdf /data/rdf/HG005_GRCh38_r1000000.hdt --rdf-format hdt --engine hdt --queries core --node-heap-mb 24576 --representation expanded --info-representation structured --header-representation structured --results-dir /data/validation --dataset-id r1000000_hdt_1 --filter-oracle auto --scratch-dir /work --progress-path /data/metrics/.progress/validation-r1000000_hdt_1.jsonl
+[r1000000_hdt_1] preparing hdt engine
+[r1000000_hdt_1] running expanded/q01_record_density_1mb (hdt)
+[r1000000_hdt_1] running expanded/q02_variant_shape_counts (hdt)
+[r1000000_hdt_1] running expanded/q03_titv (hdt)
+[r1000000_hdt_1] running expanded/q04_filter_distribution (hdt)
+[r1000000_hdt_1] running expanded/q05_sample_genotype_counts (hdt)
+[r1000000_hdt_1] running expanded/q06_ac_an_distribution (hdt)
+[r1000000_hdt_1] running expanded/q07_file_metadata (hdt)
+[r1000000_hdt_1] running expanded/q08_header_line_census (hdt)
+[r1000000_hdt_1] running expanded/q09_predicate_census (hdt)
+[r1000000_hdt_1] running expanded/q10_class_census (hdt)
+[r1000000_hdt_1] running expanded/q11_record_digest (hdt)
+[r1000000_hdt_1] running expanded/q12_info_value_digest (hdt)
+[r1000000_hdt_1] running expanded/q13_format_value_digest (hdt)
+{
+  "datasetId": "r1000000_hdt_1",
+  "representation": "expanded",
+  "status": "EXECUTION_FAILED",
+  "engine": "hdt",
+  "engines": [
+    "hdt"
+  ],
+  "normalizationFailures": {},
+  "queryExecutions": {
+    "q01_record_density_1mb": {
+      "status": "PASS",
+      "engine": "hdt",
+      "exitCode": 0,
+      "wallSeconds": 2125.4809630122036,
+      "query": "/opt/vcf-rdfizer/validation/queries/common/q01_record_density_1mb.rq",
+      "rawResult": "/data/validation/raw/hdt/q01_record_density_1mb.sparql.json",
+      "stderr": "/data/validation/raw/hdt/q01_record_density_1mb.stderr.txt",
+      "resourceMetrics": null
+    },
+    "q02_variant_shape_counts": {
+      "status": "PASS",
+      "engine": "hdt",
+      "exitCode": 0,
+      "wallSeconds": 2162.420509595424,
+      "query": "/opt/vcf-rdfizer/validation/queries/common/q02_variant_shape_counts.rq",
+      "rawResult": "/data/validation/raw/hdt/q02_variant_shape_counts.sparql.json",
+      "stderr": "/data/validation/raw/hdt/q02_variant_shape_counts.stderr.txt",
+      "resourceMetrics": null
+    },
+    "q03_titv": {
+      "status": "PASS",
+      "engine": "hdt",
+      "exitCode": 0,
+      "wallSeconds": 2162.0126699795946,
+      "query": "/opt/vcf-rdfizer/validation/queries/common/q03_titv.rq",
+      "rawResult": "/data/validation/raw/hdt/q03_titv.sparql.json",
+      "stderr": "/data/validation/raw/hdt/q03_titv.stderr.txt",
+      "resourceMetrics": null
+    },
+    "q04_filter_distribution": {
+      "status": "PASS",
+      "engine": "hdt",
+      "exitCode": 0,
+      "wallSeconds": 2240.0731186047196,
+      "query": "/opt/vcf-rdfizer/validation/queries/common/q04_filter_distribution.rq",
+      "rawResult": "/data/validation/raw/hdt/q04_filter_distribution.sparql.json",
+      "stderr": "/data/validation/raw/hdt/q04_filter_distribution.stderr.txt",
+      "resourceMetrics": null
+    },
+    "q05_sample_genotype_counts": {
+      "status": "EXECUTION_FAILED",
+      "engine": "hdt",
+      "exitCode": 124,
+      "wallSeconds": 3600.1124910060316,
+      "query": "/opt/vcf-rdfizer/validation/queries/expanded/q05_sample_genotype_counts.rq",
+      "rawResult": "/data/validation/raw/hdt/q05_sample_genotype_counts.sparql.json",
+      "stderr": "/data/validation/raw/hdt/q05_sample_genotype_counts.stderr.txt",
+      "resourceMetrics": null,
+      "error": "query exceeded 3600s (the endpoint ended its response with !TIMEDOUT!)"
+    },
+    "q06_ac_an_distribution": {
+      "status": "EXECUTION_FAILED",
+      "engine": "hdt",
+      "exitCode": 124,
+      "wallSeconds": 3600.012745249085,
+      "query": "/opt/vcf-rdfizer/validation/queries/expanded/q06_ac_an_distribution.rq",
+      "rawResult": "/data/validation/raw/hdt/q06_ac_an_distribution.sparql.json",
+      "stderr": "/data/validation/raw/hdt/q06_ac_an_distribution.stderr.txt",
+      "resourceMetrics": null,
+      "error": "query exceeded 3600s (the endpoint ended its response with !TIMEDOUT!)",
+      "endpointRestartSeconds": 6.1291166273877025
+    },
+    "q07_file_metadata": {
+      "status": "PASS",
+      "engine": "hdt",
+      "exitCode": 0,
+      "wallSeconds": 0.029379798099398613,
+      "query": "/opt/vcf-rdfizer/validation/queries/common/q07_file_metadata.rq",
+      "rawResult": "/data/validation/raw/hdt/q07_file_metadata.sparql.json",
+      "stderr": "/data/validation/raw/hdt/q07_file_metadata.stderr.txt",
+      "resourceMetrics": null,
+      "endpointRestartSeconds": 6.130441042594612
+    },
+    "q08_header_line_census": {
+      "status": "PASS",
+      "engine": "hdt",
+      "exitCode": 0,
+      "wallSeconds": 0.054427449591457844,
+      "query": "/opt/vcf-rdfizer/validation/queries/common/q08_header_line_census.rq",
+      "rawResult": "/data/validation/raw/hdt/q08_header_line_census.sparql.json",
+      "stderr": "/data/validation/raw/hdt/q08_header_line_census.stderr.txt",
+      "resourceMetrics": null
+    },
+    "q09_predicate_census": {
+      "status": "PASS",
+      "engine": "hdt",
+      "exitCode": 0,
+      "wallSeconds": 771.8203299865127,
+      "query": "/opt/vcf-rdfizer/validation/queries/common/q09_predicate_census.rq",
+      "rawResult": "/data/validation/raw/hdt/q09_predicate_census.sparql.json",
+      "stderr": "/data/validation/raw/hdt/q09_predicate_census.stderr.txt",
+      "resourceMetrics": null
+    },
+    "q10_class_census": {
+      "status": "EXECUTION_FAILED",
+      "engine": "hdt",
+      "exitCode": 124,
+      "wallSeconds": 3600.1124721607193,
+      "query": "/opt/vcf-rdfizer/validation/queries/common/q10_class_census.rq",
+      "rawResult": "/data/validation/raw/hdt/q10_class_census.sparql.json",
+      "stderr": "/data/validation/raw/hdt/q10_class_census.stderr.txt",
+      "resourceMetrics": null,
+      "error": "query exceeded 3600s (the endpoint ended its response with !TIMEDOUT!)"
+    },
+    "q11_record_digest": {
+      "status": "EXECUTION_FAILED",
+      "engine": "hdt",
+      "exitCode": 124,
+      "wallSeconds": 3600.0091404011473,
+      "query": "/opt/vcf-rdfizer/validation/queries/common/q11_record_digest.rq",
+      "rawResult": "/data/validation/raw/hdt/q11_record_digest.sparql.json",
+      "stderr": "/data/validation/raw/hdt/q11_record_digest.stderr.txt",
+      "resourceMetrics": null,
+      "error": "query exceeded 3600s (the endpoint ended its response with !TIMEDOUT!)",
+      "endpointRestartSeconds": 6.165492559783161
+    },
+    "q12_info_value_digest": {
+      "status": "EXECUTION_FAILED",
+      "engine": "hdt",
+      "exitCode": 124,
+      "wallSeconds": 3600.0064001111314,
+      "query": "/opt/vcf-rdfizer/validation/queries/common/q12_info_value_digest.rq",
+      "rawResult": "/data/validation/raw/hdt/q12_info_value_digest.sparql.json",
+      "stderr": "/data/validation/raw/hdt/q12_info_value_digest.stderr.txt",
+      "resourceMetrics": null,
+      "error": "query exceeded 3600s (the endpoint ended its response with !TIMEDOUT!)",
+      "endpointRestartSeconds": 6.132646422833204
+    },
+    "q13_format_value_digest": {
+      "status": "EXECUTION_FAILED",
+      "engine": "hdt",
+      "exitCode": 124,
+      "wallSeconds": 3600.004937045276,
+      "query": "/opt/vcf-rdfizer/validation/queries/expanded/q13_format_value_digest.rq",
+      "rawResult": "/data/validation/raw/hdt/q13_format_value_digest.sparql.json",
+      "stderr": "/data/validation/raw/hdt/q13_format_value_digest.stderr.txt",
+      "resourceMetrics": null,
+      "error": "query exceeded 3600s (the endpoint ended its response with !TIMEDOUT!)",
+      "endpointRestartSeconds": 5.62365747615695
+    }
+  },
+  "error": null,
+  "preflight": {},
+  "benchmark": {
+    "oracleSeconds": 132.14588153362274,
+    "engineQuerySeconds": {
+      "hdt": 31062.149584399536
+    },
+    "engineSetupSeconds": {
+      "hdt": 6.205710683949292
+    }
+  },
+  "sourceFormat": "hdt",
+  "temporaryRdf": {
+    "decompressedInsideContainer": true,
+    "persisted": false,
+    "cleanupConfirmed": true
+  }
+}
+[exit 1]

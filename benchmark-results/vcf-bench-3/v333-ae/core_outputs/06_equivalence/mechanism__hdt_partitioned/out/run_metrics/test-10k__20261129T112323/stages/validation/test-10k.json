@@ -1,0 +1,57 @@
+{
+  "run_id": "20261129T112323",
+  "timestamp": "2026-11-29T11:23:23",
+  "stage": "validation",
+  "validation_id": "test-10k",
+  "vcf_path": "/home/ubuntu/vrdev-test/v333-ae/VCF-RDFizer/test/test_vcf_files/test-10k.vcf",
+  "rdf_path": "/home/ubuntu/vrdev-test/v333-ae/core_outputs/06_equivalence/mechanism__hdt_partitioned/out/test-10k/test-10k.nt",
+  "rdf_format": "nt",
+  "engine": "comunica",
+  "engines": [
+    "comunica",
+    "qlever",
+    "hdt",
+    "cottas"
+  ],
+  "strict_conformance": false,
+  "representation": "expanded",
+  "results_dir": "/home/ubuntu/vrdev-test/v333-ae/core_outputs/06_equivalence/mechanism__hdt_partitioned/out/run_metrics/test-10k__20261129T112323/reports/validation/test-10k",
+  "summary_path": "/home/ubuntu/vrdev-test/v333-ae/core_outputs/06_equivalence/mechanism__hdt_partitioned/out/run_metrics/test-10k__20261129T112323/reports/validation/test-10k/summary.json",
+  "engine_statuses": {
+    "comunica": "PASS",
+    "cottas": "PASS",
+    "hdt": "PASS",
+    "qlever": "PASS"
+  },
+  "engine_agreement": true,
+  "benchmark": {
+    "engineQuerySeconds": {
+      "comunica": 80.2242885120213,
+      "cottas": 2381.3827666882426,
+      "hdt": 183.20868936087936,
+      "qlever": 5.8248875848948956
+    },
+    "engineSetupSeconds": {
+      "comunica": 9.418801726773381,
+      "cottas": 36.79096974711865,
+      "hdt": 11.00488184671849,
+      "qlever": 1.9944480461999774
+    },
+    "oracleSeconds": 0.7156543601304293
+  },
+  "benchmark_csv_path": "/home/ubuntu/vrdev-test/v333-ae/core_outputs/06_equivalence/mechanism__hdt_partitioned/out/run_metrics/test-10k__20261129T112323/reports/validation/test-10k/benchmark.csv",
+  "input_rdf_size_bytes": 122644300,
+  "exit_code": 0,
+  "status": "PASS",
+  "timing": {
+    "wall_seconds": 2893.3952361447737,
+    "user_seconds": 517.58,
+    "sys_seconds": 9.22,
+    "max_rss_kb": 2170596
+  },
+  "temporary_rdf": {
+    "decompressed_inside_container": false,
+    "persisted_on_host": false,
+    "cleanup_confirmed_by_runner": true
+  }
+}

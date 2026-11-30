@@ -36,6 +36,9 @@ script behind each.
 | Linked workflow, Scenarios 3–4 (Figures 5, S3–S4; Tables S7–S11) | v3.3.1 | `vcf-bench-2/v331-rerun/results/17_use_case_acmg__wgs/`, `…__layered/` ([README](vcf-bench-2/v331-rerun/README.md)) |
 | Regional retrieval (Figures 7c, S9a–b; Table S18) | v3.3.1 | `vcf-bench-1/v331-rerun/results/14_regional_access/` |
 | Large-graph retrieval (Figure 4a; Table S17) | v3.3.1 on v3.1.0 graphs | `vcf-bench-3/v331-rerun/results/16_scale_retrieval/`; the graphs' builds in `vcf-bench-3/benchmarks_outputs/15_scale_prepare/` and their manifests in `vcf-bench-3/scale-store-manifests/` ([README](vcf-bench-3/README.md)) |
+| Large-graph retrieval, native Comunica-HDT and Comunica-COTTAS on one million records (revised manuscript; Table S17) | v3.3.2 on v3.1.0 graphs | `vcf-bench-3/v332-comunica/results/16_scale_retrieval/` ([README](vcf-bench-3/v332-comunica/README.md)) |
+| RQ1 rerun, groups A, C, D and E (revised manuscript; Figure 4; Tables S5, S9): A's 78 validation runs reconverted and validated, C, D's QLever cells on the v3.1.0 graphs, E's 113 faults and the complete-VCF SHACL check, and the release conversion check | v3.3.3 | `vcf-bench-3/v333-ae/` ([README](vcf-bench-3/v333-ae/README.md)) |
+| RQ1 rerun, group B: the 152 recorded HDT and COTTAS artifacts decoded again (revised manuscript; Table S9) | v3.3.3 | `vcf-bench-1/v333-b/`, `vcf-bench-2/v333-b/` ([README](vcf-bench-1/v333-b/README.md)) |
 | Release conversion check: both releases write the same graph (Section S6.2) | v3.1.0, v3.3.1 | `vcf-bench-2/v331-rerun/bridge/` |
 | Shared-input converter comparison (Figure 6; Section S2; Tables S2–S3) | v3.3.1 | `vcf-bench-1/18_converter_comparison/` ([README](vcf-bench-1/18_converter_comparison/README.md)) |
 | Index storage: the bgzipped VCF with its tabix index against the QLever index, for the 100,000-record slice and the complete HG005 VCF (Figure 7b) | v3.3.1 | `vcf-bench-3/19_index_storage/` ([README](vcf-bench-3/19_index_storage/README.md)) |
@@ -45,6 +48,11 @@ Images:
   (commit `d3b34d5`).
 - v3.3.1 is `ecrum19/vcf-rdfizer@sha256:3ad71b1a54612142e3be43b24e7e4a38551949cb641f4421bcae9bf051102993`
   (commit `b25fb7b`).
+- v3.3.2 is `ecrum19/vcf-rdfizer@sha256:9e482afc58559e5753ff98b7749c975541be17ab6ce5e947409728248aa00c96`
+  (commit `f1942b3`). It changes only the validation runner.
+- v3.3.3 is `ecrum19/vcf-rdfizer@sha256:d3b857819ecd2834016e26f383c3bc81185e7c1f0f985db3184f7da61890b558`
+  (commit `566524f`). It changes only SHACL validation. The RQ1 results above that name v3.1.0 or v3.3.1
+  are the original runs. The revised manuscript and the results site report the v3.3.3 rerun.
 
 Every v3.3.1 result outside the converter comparison and the index-storage
 measurement comes from one rerun of whatever a pre-release build first produced. Each host's `v331-rerun/README.md`
@@ -58,15 +66,21 @@ vcf-bench-1/                       the core benchmark's first host
   sites-only-rerun/                the driver and log of 09's sites-only cell, rerun with a conformant fixture (v3.1.0)
   v331-rerun/                      the v3.3.1 rerun: Scenarios 1-2, the MyVariant.info tier, regional retrieval
   18_converter_comparison/         experiment 18
+  18_converter_comparison-r2-rerun/ the BioInterchange missing-value follow-up (revised manuscript)
+  v333-b/                          the v3.3.3 rerun of RQ1 group B (decoding), this host's artifacts
 vcf-bench-2/                       the core benchmark's second host
   benchmarks_outputs/              experiments 00, 03, 05, 06 of the v3.1.0 core benchmark
   review-runs/                     the default-profile mutation rerun (v3.1.0)
   nt-only/                         the N-Triples-only rerun (v3.1.0)
   v331-rerun/                      the v3.3.1 rerun: Scenarios 3-4, the consumer WGS validation run, the release check
+  v333-b/                          the v3.3.3 rerun of RQ1 group B (decoding), this host's artifacts
 vcf-bench-3/                       the large-graph host
   benchmarks_outputs/              experiment 15: the two large graphs, built with v3.1.0
   scale-store-manifests/           those graphs' manifests
   v331-rerun/                      the v3.3.1 rerun: large-graph retrieval
+  v332-comunica/                   the v3.3.2 rerun of the two native Comunica cells
+  shacl-sparql-qlever/             the first run of E and the complete-VCF SHACL check with the v3.3.3 validation code
+  v333-ae/                         the v3.3.3 rerun of RQ1 groups A, C, D and E
   19_index_storage/                experiment 19: tabix and QLever index sizes, both inputs (v3.3.1)
 summary.json                       the core benchmark, integrated (below)
 input-checksums.tsv                the source VCFs' SHA-256

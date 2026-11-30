@@ -11,6 +11,7 @@ from the v3.3.1 rerun on those graphs (Figure 4a, Table S17).
 | `scale-store-manifests/` | The graphs' manifests |
 | `00_environment/platform.json` | The host's CPU, memory, kernel, OS and Docker, captured read-only after the runs, with why it applies to them |
 | [`v331-rerun/`](v331-rerun/README.md) | The reported retrieval, with VCF-RDFizer v3.3.1: driver, logs, and per-cell records in `results/16_scale_retrieval/` |
+| [`v332-comunica/`](v332-comunica/README.md) | The two native Comunica cells (one million records), rerun with v3.3.2 so that a failed query no longer stops the rest. The revised manuscript reports these in place of the v3.3.1 cells |
 
 The first retrieval runs, on pre-release runners, and the two cells that
 failed before the memory fixes are on the

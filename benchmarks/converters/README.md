@@ -165,7 +165,9 @@ comparison then shows whether it costs anything on these inputs.
   - FILTER is an ordered list, with PASS as the empty list.
   - Genotypes are letter strings (`AB`), with hom-ref calls kept.
 - **Conflations:**
-  - A missing allele `.` is written as REF, so MISSING reads as HOM_REF or HET.
+  - A missing allele `.` is written as REF in some calls (`0/.` becomes `AA`) and drops the call's
+    genotype and DP in others (`./1`, `./.`), so MISSING reads as HOM_REF, HET or NO_GT_FIELD.
+    See `benchmark-results/vcf-bench-1/18_converter_comparison-r2-rerun`.
   - `*` is written as `""`, and the port restores it.
   - `##fileformat` loses its `VCFv` prefix, and the port restores it.
   - INFO and ALT definitions share one property and are told apart by whether they have a type.

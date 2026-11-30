@@ -1,0 +1,2475 @@
+2026-11-25 08:37:51.912 - INFO: [1mQLever server bfd5741, compiled on Thu Sep  3 17:32:42 UTC 2026 using git hash bfd5741[22m
+2026-11-25 08:37:51.913 - INFO: Cleanup of previous index directories after each rebuild enabled (--rebuild-keep-previous-index-dirs original-and-most-recent)
+2026-11-25 08:37:51.914 - INFO: The git hash used to build this index was "bfd5741"
+2026-11-25 08:37:51.914 - INFO: Reading vocabulary from file /work/shacl-batches-an4d3fi3/qlever-shacl-index/shacl.vocabulary.words ...
+2026-11-25 08:37:51.914 - WARN: io_uring is compiled in but unavailable at runtime (io_uring_queue_init failed in IoUringManager. In file "/qlever/src/util/IoUringManager.cpp" at line 69); falling back to synchronous pread for vocabulary lookups
+2026-11-25 08:37:51.914 - INFO: Done, number of words: 115,373
+2026-11-25 08:37:51.914 - INFO: Number of words in internal vocabulary (these are also part of the external vocabulary): 126
+2026-11-25 08:37:51.914 - INFO: Registered PSO permutation: #relations = 7, #blocks = 5, #triples = 107,533
+2026-11-25 08:37:51.914 - INFO: Registered PSO permutation: #relations = 107, #blocks = 21, #triples = 541,643
+2026-11-25 08:37:51.914 - INFO: Registered POS permutation: #relations = 7, #blocks = 5, #triples = 107,533
+2026-11-25 08:37:51.914 - INFO: Registered POS permutation: #relations = 107, #blocks = 21, #triples = 541,643
+2026-11-25 08:37:51.914 - INFO: Registered OPS permutation: #relations = 121,100, #blocks = 14, #triples = 541,643
+2026-11-25 08:37:51.914 - INFO: Registered OSP permutation: #relations = 121,100, #blocks = 14, #triples = 541,643
+2026-11-25 08:37:51.914 - INFO: Registered SPO permutation: #relations = 106,190, #blocks = 12, #triples = 541,643
+2026-11-25 08:37:51.914 - INFO: Registered SOP permutation: #relations = 106,190, #blocks = 12, #triples = 541,643
+2026-11-25 08:37:51.914 - INFO: Reading patterns from file /work/shacl-batches-an4d3fi3/qlever-shacl-index/shacl.index.patterns ...
+2026-11-25 08:37:51.914 - INFO: Sorting random result tables to estimate the sorting performance of this machine ...
+2026-11-25 08:37:51.916 - INFO: Initializing server ...
+2026-11-25 08:37:51.916 - INFO: Access token for restricted API calls is ""
+2026-11-25 08:37:51.916 - INFO: The server is ready, listening for requests on port 7019 ...
+2026-11-25 08:37:51.917 - INFO: 
+2026-11-25 08:37:51.917 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:51.919 - INFO: Processing the following SPARQL query:
+SELECT * WHERE { ?s ?p ?o } LIMIT 1
+2026-11-25 08:37:51.919 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:51.919 - INFO: Query planning done in 2 ms
+2026-11-25 08:37:51.920 - INFO: Result has unknown size (not computed yet)
+2026-11-25 08:37:51.922 - INFO: Done processing query and sending result, total time was 4 ms
+2026-11-25 08:37:51.923 - INFO: 
+2026-11-25 08:37:51.923 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:51.928 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?this WHERE {
+{ { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/vcf-core/vocab#VCFRecord> . } }
+{
+?this vcfc:alt ?raw . FILTER EXISTS { ?this vcfc:hasAltAllele ?any }
+{ SELECT ?this (COUNT(DISTINCT ?a) AS ?n) WHERE { ?this vcfc:alt ?raw . OPTIONAL { ?this vcfc:hasAltAllele ?a } } GROUP BY ?this }
+FILTER(?n != IF(STR(?raw)=".",0,(STRLEN(STR(?raw)) - STRLEN(REPLACE(STR(?raw), ",", "")) + 1)))
+}
+}
+
+2026-11-25 08:37:51.928 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:51.935 - INFO: Query planning done in 11 ms
+2026-11-25 08:37:51.987 - INFO: Result has size 0 x 4
+2026-11-25 08:37:51.988 - INFO: Done processing query and sending result, total time was 64 ms
+2026-11-25 08:37:51.989 - INFO: 
+2026-11-25 08:37:51.989 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:51.991 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?this WHERE {
+{ { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/vcf-core/vocab#VCFRecord> . } }
+{
+?this vcfc:ref ?ref ; vcfc:alt ?alt .
+{ ?this vcfc:ref ?ref ; vcfc:hasReferenceAllele ?a . ?a vcfc:alleleValue ?value . FILTER(STR(?value)!=STR(?ref)) }
+UNION { ?this vcfc:alt ?alt ; vcfc:hasAltAllele ?a . ?a vcfc:alleleIndex ?index ; vcfc:alleleValue ?value .
+BIND(REPLACE(STR(?alt),CONCAT("^([^,]*,){",STR(?index-1),"}([^,]*).*$"),"$2") AS ?token)
+FILTER(STR(?value)!=?token || STR(?alt)="." || ?index > (STRLEN(STR(?alt)) - STRLEN(REPLACE(STR(?alt), ",", "")) + 1)) }
+UNION { ?this vcfc:hasAltAllele ?a,?b . ?a vcfc:alleleIndex ?idx . ?b vcfc:alleleIndex ?idx . FILTER(?a!=?b) }
+}
+}
+
+2026-11-25 08:37:51.991 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:52.031 - INFO: Query planning done in 42 ms
+2026-11-25 08:37:52.121 - INFO: Result has size 0 x 9
+2026-11-25 08:37:52.121 - INFO: Done processing query and sending result, total time was 132 ms
+2026-11-25 08:37:52.122 - INFO: 
+2026-11-25 08:37:52.122 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:52.124 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?this WHERE {
+{ { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/vcf-core/vocab#VCFRecord> . } }
+{
+?this vcfc:chrom ?chrom .
+OPTIONAL { ?this vcfc:chromAssemblyContig/vcfc:assemblyContigId ?parsed }
+OPTIONAL { ?this vcfc:chromosome ?declared }
+BIND(REGEX(STR(?chrom),"^<[^<>,\\s]+>$") AS ?bracketed)
+FILTER((?bracketed && (!BOUND(?parsed) || CONCAT("<",?parsed,">") != STR(?chrom) || BOUND(?declared)))
+    || (!?bracketed && BOUND(?parsed)))
+}
+}
+
+2026-11-25 08:37:52.124 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:52.131 - INFO: Query planning done in 8 ms
+2026-11-25 08:37:52.147 - INFO: Result has size 0 x 6
+2026-11-25 08:37:52.147 - INFO: Done processing query and sending result, total time was 25 ms
+2026-11-25 08:37:52.148 - INFO: 
+2026-11-25 08:37:52.149 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:52.149 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?this WHERE {
+{ { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/vcf-core/vocab#VCFFile> . } }
+{
+?this vcfc:hasRecord ?a,?b .
+?a vcfc:hasIdentifier/vcfc:identifierValue ?id . ?b vcfc:hasIdentifier/vcfc:identifierValue ?id . FILTER(?a!=?b)
+}
+}
+
+2026-11-25 08:37:52.149 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:52.163 - INFO: Query planning done in 14 ms
+2026-11-25 08:37:52.164 - INFO: Result has size 0 x 6
+2026-11-25 08:37:52.164 - INFO: Done processing query and sending result, total time was 15 ms
+2026-11-25 08:37:52.165 - INFO: 
+2026-11-25 08:37:52.166 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:52.166 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+      SELECT DISTINCT ?this WHERE {
+{ { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/vcf-core/vocab#FieldDefinition> . } }
+{
+        ?this vcfc:fieldArity ?arity ; vcfc:fieldNumber ?number .
+        ?arity vcfc:arityCode ?code .
+        FILTER (STR(?number) != STR(?code))
+      }
+}
+
+2026-11-25 08:37:52.166 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:52.168 - INFO: Query planning done in 2 ms
+2026-11-25 08:37:52.172 - INFO: Result has size 0 x 4
+2026-11-25 08:37:52.173 - INFO: Done processing query and sending result, total time was 7 ms
+2026-11-25 08:37:52.174 - INFO: 
+2026-11-25 08:37:52.174 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:52.175 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?this WHERE {
+{ { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/vcf-core/vocab#FilterCode> . } }
+{
+?parent vcfc:hasFilterCode ?this . { ?parent vcfc:filter ?raw } UNION { ?parent vcfc:sampleFilter ?raw }
+?this vcfc:componentIndex ?i ; vcfc:filterCodeValue ?v .
+BIND(REPLACE(STR(?raw),CONCAT("^([^;]*;){",STR(?i-1),"}([^;]*).*$"),"$2") AS ?expected)
+FILTER(STR(?raw) IN (".","PASS") || ?v!=?expected || ?i>(STRLEN(STR(?raw)) - STRLEN(REPLACE(STR(?raw), ";", "")) + 1))
+}
+}
+
+2026-11-25 08:37:52.175 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:52.197 - INFO: Query planning done in 23 ms
+2026-11-25 08:37:52.210 - INFO: Result has size 0 x 6
+2026-11-25 08:37:52.210 - INFO: Done processing query and sending result, total time was 36 ms
+2026-11-25 08:37:52.211 - INFO: 
+2026-11-25 08:37:52.211 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:52.212 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?this WHERE {
+{ { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/vcf-core/vocab#FieldDefinition> . } }
+{
+?this vcfc:fieldNumber ?number ; vcfc:fieldNumberInteger ?integer .
+FILTER(!REGEX(?number,"^[0-9]+$") || xsd:integer(?number) != ?integer)
+}
+}
+
+2026-11-25 08:37:52.212 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:52.213 - INFO: Query planning done in 1 ms
+2026-11-25 08:37:52.214 - INFO: Result has size 0 x 3
+2026-11-25 08:37:52.214 - INFO: Done processing query and sending result, total time was 2 ms
+2026-11-25 08:37:52.214 - INFO: 
+2026-11-25 08:37:52.214 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:52.215 - INFO: Processing the following SPARQL query:
+SELECT DISTINCT ?part WHERE { ?partSubject <https://w3id.org/vcf-core/vocab#chrom> ?part }
+2026-11-25 08:37:52.215 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:52.215 - INFO: Query planning done in 0 ms
+2026-11-25 08:37:52.216 - INFO: Result has unknown size (not computed yet)
+2026-11-25 08:37:52.217 - INFO: Done processing query and sending result, total time was 2 ms
+2026-11-25 08:37:52.218 - INFO: 
+2026-11-25 08:37:52.218 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:52.233 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?this WHERE {
+{ { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/vcf-core/vocab#FormatFieldValue> . } }
+{
+  ?record <https://w3id.org/vcf-core/vocab#chrom> "chr1" .
+?this vcfc:declaredBy ?d ; vcfc:fieldValue ?raw . ?d vcfc:fieldNumber ?number .
+?record vcfc:hasCall ?c ; vcfc:alt ?alt .
+{ ?c vcfc:hasInfoValue ?this }
+UNION { ?c vcfc:hasSampleCall ?sample . ?sample vcfc:hasFormatValue ?this 
+  OPTIONAL { ?sample vcfc:hasGenotype/vcfc:ploidy ?ploidy }
+  OPTIONAL { ?sample vcfc:hasFormatValue ?laa . ?laa vcfc:declaredBy/vcfc:fieldId "LAA" ; vcfc:fieldValue ?local }
+}
+BIND(IF(STR(?alt)=".",0,(STRLEN(STR(?alt)) - STRLEN(REPLACE(STR(?alt), ",", "")) + 1)) AS ?n)
+BIND(COALESCE(?ploidy,2) AS ?p)
+BIND(IF(!BOUND(?local) || STR(?local)="." || STR(?local)="",0,(STRLEN(STR(?local)) - STRLEN(REPLACE(STR(?local), ",", "")) + 1)) AS ?l)
+BIND(IF(?number="LG",?l+1,?n+1) AS ?alleleN)
+BIND(IF(REGEX(?number,"^[0-9]+$"),xsd:integer(?number),IF(?number="A",?n,IF(?number="R",?n+1,IF(?number="P",?p,IF(?number="LA",?l,IF(?number="LR",?l+1,IF(?number IN ("G","LG"),IF(?p=1,((?alleleN + 0))/1,IF(?p=2,((?alleleN + 0) * (?alleleN + 1))/2,IF(?p=3,((?alleleN + 0) * (?alleleN + 1) * (?alleleN + 2))/6,IF(?p=4,((?alleleN + 0) * (?alleleN + 1) * (?alleleN + 2) * (?alleleN + 3))/24,IF(?p=5,((?alleleN + 0) * (?alleleN + 1) * (?alleleN + 2) * (?alleleN + 3) * (?alleleN + 4))/120,IF(?p=6,((?alleleN + 0) * (?alleleN + 1) * (?alleleN + 2) * (?alleleN + 3) * (?alleleN + 4) * (?alleleN + 5))/720,IF(?p=7,((?alleleN + 0) * (?alleleN + 1) * (?alleleN + 2) * (?alleleN + 3) * (?alleleN + 4) * (?alleleN + 5) * (?alleleN + 6))/5040,IF(?p=8,((?alleleN + 0) * (?alleleN + 1) * (?alleleN + 2) * (?alleleN + 3) * (?alleleN + 4) * (?alleleN + 5) * (?alleleN + 6) * (?alleleN + 7))/40320,-1)))))))),-1))))))) AS ?expected)
+BIND(IF(STR(?raw)="",0,(STRLEN(STR(?raw)) - STRLEN(REPLACE(STR(?raw), ",", "")) + 1)) AS ?actual)
+FILTER(STR(?raw)!="." && ?expected>=0 && ?expected!=?actual)
+}
+}
+
+2026-11-25 08:37:52.233 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:52.349 - INFO: Query planning done in 130 ms
+2026-11-25 08:37:53.947 - INFO: Result has size 0 x 19
+2026-11-25 08:37:53.948 - INFO: Done processing query and sending result, total time was 1,729 ms
+2026-11-25 08:37:53.949 - INFO: 
+2026-11-25 08:37:53.949 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:53.963 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?this WHERE {
+{ { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/vcf-core/vocab#FormatFieldValue> . } }
+{
+  FILTER NOT EXISTS { ?record <https://w3id.org/vcf-core/vocab#chrom> ?partValue }
+?this vcfc:declaredBy ?d ; vcfc:fieldValue ?raw . ?d vcfc:fieldNumber ?number .
+?record vcfc:hasCall ?c ; vcfc:alt ?alt .
+{ ?c vcfc:hasInfoValue ?this }
+UNION { ?c vcfc:hasSampleCall ?sample . ?sample vcfc:hasFormatValue ?this 
+  OPTIONAL { ?sample vcfc:hasGenotype/vcfc:ploidy ?ploidy }
+  OPTIONAL { ?sample vcfc:hasFormatValue ?laa . ?laa vcfc:declaredBy/vcfc:fieldId "LAA" ; vcfc:fieldValue ?local }
+}
+BIND(IF(STR(?alt)=".",0,(STRLEN(STR(?alt)) - STRLEN(REPLACE(STR(?alt), ",", "")) + 1)) AS ?n)
+BIND(COALESCE(?ploidy,2) AS ?p)
+BIND(IF(!BOUND(?local) || STR(?local)="." || STR(?local)="",0,(STRLEN(STR(?local)) - STRLEN(REPLACE(STR(?local), ",", "")) + 1)) AS ?l)
+BIND(IF(?number="LG",?l+1,?n+1) AS ?alleleN)
+BIND(IF(REGEX(?number,"^[0-9]+$"),xsd:integer(?number),IF(?number="A",?n,IF(?number="R",?n+1,IF(?number="P",?p,IF(?number="LA",?l,IF(?number="LR",?l+1,IF(?number IN ("G","LG"),IF(?p=1,((?alleleN + 0))/1,IF(?p=2,((?alleleN + 0) * (?alleleN + 1))/2,IF(?p=3,((?alleleN + 0) * (?alleleN + 1) * (?alleleN + 2))/6,IF(?p=4,((?alleleN + 0) * (?alleleN + 1) * (?alleleN + 2) * (?alleleN + 3))/24,IF(?p=5,((?alleleN + 0) * (?alleleN + 1) * (?alleleN + 2) * (?alleleN + 3) * (?alleleN + 4))/120,IF(?p=6,((?alleleN + 0) * (?alleleN + 1) * (?alleleN + 2) * (?alleleN + 3) * (?alleleN + 4) * (?alleleN + 5))/720,IF(?p=7,((?alleleN + 0) * (?alleleN + 1) * (?alleleN + 2) * (?alleleN + 3) * (?alleleN + 4) * (?alleleN + 5) * (?alleleN + 6))/5040,IF(?p=8,((?alleleN + 0) * (?alleleN + 1) * (?alleleN + 2) * (?alleleN + 3) * (?alleleN + 4) * (?alleleN + 5) * (?alleleN + 6) * (?alleleN + 7))/40320,-1)))))))),-1))))))) AS ?expected)
+BIND(IF(STR(?raw)="",0,(STRLEN(STR(?raw)) - STRLEN(REPLACE(STR(?raw), ",", "")) + 1)) AS ?actual)
+FILTER(STR(?raw)!="." && ?expected>=0 && ?expected!=?actual)
+}
+}
+
+2026-11-25 08:37:53.963 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:54.193 - INFO: Query planning done in 244 ms
+2026-11-25 08:37:54.234 - INFO: Result has size 0 x 20
+2026-11-25 08:37:54.234 - INFO: Done processing query and sending result, total time was 285 ms
+2026-11-25 08:37:54.235 - INFO: 
+2026-11-25 08:37:54.235 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:54.237 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?this WHERE {
+{ { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/vcf-core/vocab#FormatFieldValue> . } }
+{
+?this vcfc:declaredBy/vcfc:fieldType ?type ; vcfc:fieldValue ?raw .
+FILTER(STR(?raw)!=".")
+FILTER((?type=vcfc:IntegerType && !REGEX(STR(?raw),"^([+-]?[0-9]+|[.])(,([+-]?[0-9]+|[.]))*$")) ||
+(?type=vcfc:FloatType && !REGEX(STR(?raw),"^([-+]?[0-9]*[.]?[0-9]+([eE][-+]?[0-9]+)?|[-+]?(INF|INFINITY|NAN)|[.])(,([-+]?[0-9]*[.]?[0-9]+([eE][-+]?[0-9]+)?|[-+]?(INF|INFINITY|NAN)|[.]))*$","i")) ||
+(?type=vcfc:CharacterType && !REGEX(STR(?raw),"^([^,]|(%[0-9A-Fa-f]{2})+)(,([^,]|(%[0-9A-Fa-f]{2})+))*$")) || ?type=vcfc:FlagType)
+}
+}
+
+2026-11-25 08:37:54.237 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:54.238 - INFO: Query planning done in 2 ms
+2026-11-25 08:37:54.896 - INFO: Result has size 0 x 4
+2026-11-25 08:37:54.897 - INFO: Done processing query and sending result, total time was 661 ms
+2026-11-25 08:37:54.898 - INFO: 
+2026-11-25 08:37:54.898 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:54.899 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?this WHERE {
+{ { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/vcf-core/vocab#FormatKey> . } }
+{
+?call vcfc:hasFormatKey ?this ; vcfc:formatRaw ?raw .
+?this vcfc:fieldIndex ?i ; vcfc:declaredBy/vcfc:fieldId ?key .
+BIND(REPLACE(STR(?raw),CONCAT("^([^:]*:){",STR(?i-1),"}([^:]*).*$"),"$2") AS ?expected)
+FILTER(?key != ?expected || ?i > (STRLEN(STR(?raw)) - STRLEN(REPLACE(STR(?raw), ":", "")) + 1))
+}
+}
+
+2026-11-25 08:37:54.899 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:54.904 - INFO: Query planning done in 6 ms
+2026-11-25 08:37:55.024 - INFO: Result has size 0 x 7
+2026-11-25 08:37:55.025 - INFO: Done processing query and sending result, total time was 127 ms
+2026-11-25 08:37:55.026 - INFO: 
+2026-11-25 08:37:55.026 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:55.029 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?this WHERE {
+{ { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/vcf-core/vocab#Genotype> . } }
+{
+?this vcfc:genotypeString ?raw ; vcfc:hasAlleleCall ?call .
+?call vcfc:callIndex ?index ; vcfc:isNoCall ?missing .
+BIND(REPLACE(STR(?raw),"^[|/]","") AS ?gt)
+BIND(REPLACE(?gt,CONCAT("^([^|/]*[|/]){",STR(?index),"}([^|/]*).*$"),"$2") AS ?token)
+OPTIONAL { ?call vcfc:calledAllele/vcfc:alleleIndex ?allele }
+OPTIONAL { ?call vcfc:phaseIndicator ?phase }
+BIND(IF(?index=0,IF(REGEX(STR(?raw),"^[|/]"),SUBSTR(STR(?raw),1,1),IF(CONTAINS(STR(?raw),"/"),"/","|")),REPLACE(?gt,CONCAT("^([^|/]*[|/]){",STR(?index-1),"}[^|/]*([|/]).*$"),"$2")) AS ?expectedPhase)
+FILTER (?missing != (?token=".") || (?missing && BOUND(?allele)) || (!?missing && (!BOUND(?allele) || STR(?allele)!=?token)) || (BOUND(?phase) && ?phase!=?expectedPhase) || ?index >= (STRLEN(STR(?gt)) - STRLEN(REPLACE(STR(?gt), "[|/]", "")) + 1))
+}
+}
+
+2026-11-25 08:37:55.029 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:55.041 - INFO: Query planning done in 15 ms
+2026-11-25 08:37:55.105 - INFO: Result has size 0 x 11
+2026-11-25 08:37:55.105 - INFO: Done processing query and sending result, total time was 78 ms
+2026-11-25 08:37:55.106 - INFO: 
+2026-11-25 08:37:55.106 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:55.107 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?this WHERE {
+{ { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/vcf-core/vocab#Genotype> . } }
+{
+?this vcfc:genotypeString ?raw ; vcfc:ploidy ?ploidy .
+BIND(REPLACE(STR(?raw),"^[|/]","") AS ?gt)
+{ SELECT ?this (COUNT(DISTINCT ?call) AS ?n) WHERE { ?this vcfc:genotypeString ?raw . OPTIONAL { ?this vcfc:hasAlleleCall ?call } } GROUP BY ?this }
+FILTER (?ploidy != ?n || ?ploidy != (STRLEN(STR(?gt)) - STRLEN(REPLACE(STR(?gt), "[|/]", "")) + 1))
+}
+}
+
+2026-11-25 08:37:55.107 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:55.115 - INFO: Query planning done in 9 ms
+2026-11-25 08:37:55.129 - INFO: Result has size 0 x 5
+2026-11-25 08:37:55.130 - INFO: Done processing query and sending result, total time was 23 ms
+2026-11-25 08:37:55.130 - INFO: 
+2026-11-25 08:37:55.130 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:55.131 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?this WHERE {
+{ { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/vcf-core/vocab#Genotype> . } }
+{
+?this vcfc:hasAlleleCall ?a,?b . ?a vcfc:callIndex ?i . ?b vcfc:callIndex ?i . FILTER(?a!=?b)
+}
+}
+
+2026-11-25 08:37:55.131 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:55.139 - INFO: Query planning done in 8 ms
+2026-11-25 08:37:55.146 - INFO: Result has size 0 x 4
+2026-11-25 08:37:55.146 - INFO: Done processing query and sending result, total time was 15 ms
+2026-11-25 08:37:55.147 - INFO: 
+2026-11-25 08:37:55.147 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:55.149 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?this WHERE {
+{ { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/vcf-core/vocab#StructuredHeaderLine> . } }
+{
+?this vcfc:hasAttribute ?a . ?a vcfc:attributeKey ?key ; vcfc:attributeValue ?value .
+OPTIONAL { ?this vcfc:fieldId ?fieldId }
+OPTIONAL { ?this vcfc:contigId ?contigId }
+OPTIONAL { ?this vcfc:filterId ?filterId }
+OPTIONAL { ?this vcfc:altId ?altId }
+OPTIONAL { ?this vcfc:fieldNumber ?number }
+OPTIONAL { ?this vcfc:fieldType ?type }
+FILTER ((?key="ID" && ((BOUND(?fieldId) && ?value!=?fieldId) || (BOUND(?contigId) && ?value!=?contigId) || (BOUND(?filterId) && ?value!=?filterId) || (BOUND(?altId) && ?value!=?altId))) ||
+(?key="Number" && BOUND(?number) && ?value!=?number) ||
+(?key="Type" && BOUND(?type) && ?value!=REPLACE(STRAFTER(STR(?type),"#"),"Type$","")))
+}
+}
+
+2026-11-25 08:37:55.149 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:55.159 - INFO: Query planning done in 11 ms
+2026-11-25 08:37:55.179 - INFO: Result has size 0 x 10
+2026-11-25 08:37:55.179 - INFO: Done processing query and sending result, total time was 32 ms
+2026-11-25 08:37:55.180 - INFO: 
+2026-11-25 08:37:55.180 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:55.181 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+      SELECT DISTINCT ?this WHERE {
+{ { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/vcf-core/vocab#VCFHeader> . } }
+{
+        ?this vcfc:hasHeaderLine ?left, ?right .
+        ?left vcfc:lineIndex ?index .
+        ?right vcfc:lineIndex ?index .
+        FILTER (?left != ?right)
+      }
+}
+
+2026-11-25 08:37:55.181 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:55.187 - INFO: Query planning done in 7 ms
+2026-11-25 08:37:55.194 - INFO: Result has size 0 x 4
+2026-11-25 08:37:55.194 - INFO: Done processing query and sending result, total time was 14 ms
+2026-11-25 08:37:55.195 - INFO: 
+2026-11-25 08:37:55.195 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:55.196 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+      SELECT DISTINCT ?this WHERE {
+{ { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/vcf-core/vocab#VCFHeader> . } }
+{
+        ?this vcfc:hasHeaderLine ?line .
+        ?line a vcfc:FileFormatHeaderLine ; vcfc:lineIndex ?index .
+        FILTER (?index != 1)
+      }
+}
+
+2026-11-25 08:37:55.196 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:55.200 - INFO: Query planning done in 4 ms
+2026-11-25 08:37:55.202 - INFO: Result has size 0 x 3
+2026-11-25 08:37:55.202 - INFO: Done processing query and sending result, total time was 6 ms
+2026-11-25 08:37:55.203 - INFO: 
+2026-11-25 08:37:55.203 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:55.204 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+      SELECT DISTINCT ?this WHERE {
+{ { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/vcf-core/vocab#VCFHeader> . } }
+{
+        ?this vcfc:hasHeaderLine ?left, ?right .
+        ?left a ?type ; vcfc:hasAttribute ?leftAttribute .
+        ?right a ?type ; vcfc:hasAttribute ?rightAttribute .
+        ?leftAttribute vcfc:attributeKey "ID" ; vcfc:attributeValue ?id .
+        ?rightAttribute vcfc:attributeKey "ID" ; vcfc:attributeValue ?id .
+        FILTER (?left != ?right)
+        FILTER (?type IN (vcfc:INFOHeaderLine, vcfc:FORMATHeaderLine,
+                          vcfc:FILTERHeaderLine, vcfc:ALTHeaderLine,
+                          vcfc:MetaHeaderLine, vcfc:SampleHeaderLine,
+                          vcfc:PedigreeHeaderLine, vcfc:ContigHeaderLine))
+      }
+}
+
+2026-11-25 08:37:55.204 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:55.205 - INFO: Using the greedy query planner for a large connected component
+2026-11-25 08:37:55.213 - INFO: Query planning done in 9 ms
+2026-11-25 08:37:55.233 - INFO: Result has size 0 x 7
+2026-11-25 08:37:55.234 - INFO: Done processing query and sending result, total time was 30 ms
+2026-11-25 08:37:55.234 - INFO: 
+2026-11-25 08:37:55.234 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:55.235 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?this WHERE {
+{ { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/vcf-core/vocab#VCFFile> . } }
+{
+?this vcfc:fileFormat ?version ; vcfc:hasHeader/vcfc:hasHeaderLine ?line .
+?line a vcfc:FileFormatHeaderLine ; vcfc:headerValue ?value . FILTER (?value != ?version)
+}
+}
+
+2026-11-25 08:37:55.235 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:55.241 - INFO: Query planning done in 7 ms
+2026-11-25 08:37:55.249 - INFO: Result has size 0 x 5
+2026-11-25 08:37:55.250 - INFO: Done processing query and sending result, total time was 15 ms
+2026-11-25 08:37:55.250 - INFO: 
+2026-11-25 08:37:55.250 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:55.252 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?this WHERE {
+{ { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/vcf-core/vocab#RecordIdentifier> . } }
+{
+?record vcfc:hasIdentifier ?this ; vcfc:recordId ?raw . ?this vcfc:componentIndex ?i ; vcfc:identifierValue ?v .
+BIND(REPLACE(STR(?raw),CONCAT("^([^;]*;){",STR(?i-1),"}([^;]*).*$"),"$2") AS ?expected)
+FILTER(STR(?raw)="." || ?v!=?expected || ?i>(STRLEN(STR(?raw)) - STRLEN(REPLACE(STR(?raw), ";", "")) + 1))
+}
+}
+
+2026-11-25 08:37:55.252 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:55.255 - INFO: Query planning done in 4 ms
+2026-11-25 08:37:55.257 - INFO: Result has size 0 x 6
+2026-11-25 08:37:55.257 - INFO: Done processing query and sending result, total time was 6 ms
+2026-11-25 08:37:55.258 - INFO: 
+2026-11-25 08:37:55.258 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:55.258 - INFO: Processing the following SPARQL query:
+SELECT DISTINCT ?part WHERE { ?partSubject <https://w3id.org/vcf-core/vocab#chrom> ?part }
+2026-11-25 08:37:55.258 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:55.258 - INFO: Query planning done in 0 ms
+2026-11-25 08:37:55.259 - INFO: Result has size 1 x 2
+2026-11-25 08:37:55.259 - INFO: Done processing query and sending result, total time was 1 ms
+2026-11-25 08:37:55.261 - INFO: 
+2026-11-25 08:37:55.261 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:55.275 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?this WHERE {
+{ { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/vcf-core/vocab#InfoFieldValue> . } }
+{
+  ?record <https://w3id.org/vcf-core/vocab#chrom> "chr1" .
+?this vcfc:declaredBy ?d ; vcfc:fieldValue ?raw . ?d vcfc:fieldNumber ?number .
+?record vcfc:hasCall ?c ; vcfc:alt ?alt .
+{ ?c vcfc:hasInfoValue ?this }
+UNION { ?c vcfc:hasSampleCall ?sample . ?sample vcfc:hasFormatValue ?this 
+  OPTIONAL { ?sample vcfc:hasGenotype/vcfc:ploidy ?ploidy }
+  OPTIONAL { ?sample vcfc:hasFormatValue ?laa . ?laa vcfc:declaredBy/vcfc:fieldId "LAA" ; vcfc:fieldValue ?local }
+}
+BIND(IF(STR(?alt)=".",0,(STRLEN(STR(?alt)) - STRLEN(REPLACE(STR(?alt), ",", "")) + 1)) AS ?n)
+BIND(COALESCE(?ploidy,2) AS ?p)
+BIND(IF(!BOUND(?local) || STR(?local)="." || STR(?local)="",0,(STRLEN(STR(?local)) - STRLEN(REPLACE(STR(?local), ",", "")) + 1)) AS ?l)
+BIND(IF(?number="LG",?l+1,?n+1) AS ?alleleN)
+BIND(IF(REGEX(?number,"^[0-9]+$"),xsd:integer(?number),IF(?number="A",?n,IF(?number="R",?n+1,IF(?number="P",?p,IF(?number="LA",?l,IF(?number="LR",?l+1,IF(?number IN ("G","LG"),IF(?p=1,((?alleleN + 0))/1,IF(?p=2,((?alleleN + 0) * (?alleleN + 1))/2,IF(?p=3,((?alleleN + 0) * (?alleleN + 1) * (?alleleN + 2))/6,IF(?p=4,((?alleleN + 0) * (?alleleN + 1) * (?alleleN + 2) * (?alleleN + 3))/24,IF(?p=5,((?alleleN + 0) * (?alleleN + 1) * (?alleleN + 2) * (?alleleN + 3) * (?alleleN + 4))/120,IF(?p=6,((?alleleN + 0) * (?alleleN + 1) * (?alleleN + 2) * (?alleleN + 3) * (?alleleN + 4) * (?alleleN + 5))/720,IF(?p=7,((?alleleN + 0) * (?alleleN + 1) * (?alleleN + 2) * (?alleleN + 3) * (?alleleN + 4) * (?alleleN + 5) * (?alleleN + 6))/5040,IF(?p=8,((?alleleN + 0) * (?alleleN + 1) * (?alleleN + 2) * (?alleleN + 3) * (?alleleN + 4) * (?alleleN + 5) * (?alleleN + 6) * (?alleleN + 7))/40320,-1)))))))),-1))))))) AS ?expected)
+BIND(IF(STR(?raw)="",0,(STRLEN(STR(?raw)) - STRLEN(REPLACE(STR(?raw), ",", "")) + 1)) AS ?actual)
+FILTER(STR(?raw)!="." && ?expected>=0 && ?expected!=?actual)
+}
+}
+
+2026-11-25 08:37:55.275 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:55.390 - INFO: Query planning done in 129 ms
+2026-11-25 08:37:55.394 - INFO: Result has size 0 x 19
+2026-11-25 08:37:55.395 - INFO: Done processing query and sending result, total time was 133 ms
+2026-11-25 08:37:55.395 - INFO: 
+2026-11-25 08:37:55.395 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:55.409 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?this WHERE {
+{ { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/vcf-core/vocab#InfoFieldValue> . } }
+{
+  FILTER NOT EXISTS { ?record <https://w3id.org/vcf-core/vocab#chrom> ?partValue }
+?this vcfc:declaredBy ?d ; vcfc:fieldValue ?raw . ?d vcfc:fieldNumber ?number .
+?record vcfc:hasCall ?c ; vcfc:alt ?alt .
+{ ?c vcfc:hasInfoValue ?this }
+UNION { ?c vcfc:hasSampleCall ?sample . ?sample vcfc:hasFormatValue ?this 
+  OPTIONAL { ?sample vcfc:hasGenotype/vcfc:ploidy ?ploidy }
+  OPTIONAL { ?sample vcfc:hasFormatValue ?laa . ?laa vcfc:declaredBy/vcfc:fieldId "LAA" ; vcfc:fieldValue ?local }
+}
+BIND(IF(STR(?alt)=".",0,(STRLEN(STR(?alt)) - STRLEN(REPLACE(STR(?alt), ",", "")) + 1)) AS ?n)
+BIND(COALESCE(?ploidy,2) AS ?p)
+BIND(IF(!BOUND(?local) || STR(?local)="." || STR(?local)="",0,(STRLEN(STR(?local)) - STRLEN(REPLACE(STR(?local), ",", "")) + 1)) AS ?l)
+BIND(IF(?number="LG",?l+1,?n+1) AS ?alleleN)
+BIND(IF(REGEX(?number,"^[0-9]+$"),xsd:integer(?number),IF(?number="A",?n,IF(?number="R",?n+1,IF(?number="P",?p,IF(?number="LA",?l,IF(?number="LR",?l+1,IF(?number IN ("G","LG"),IF(?p=1,((?alleleN + 0))/1,IF(?p=2,((?alleleN + 0) * (?alleleN + 1))/2,IF(?p=3,((?alleleN + 0) * (?alleleN + 1) * (?alleleN + 2))/6,IF(?p=4,((?alleleN + 0) * (?alleleN + 1) * (?alleleN + 2) * (?alleleN + 3))/24,IF(?p=5,((?alleleN + 0) * (?alleleN + 1) * (?alleleN + 2) * (?alleleN + 3) * (?alleleN + 4))/120,IF(?p=6,((?alleleN + 0) * (?alleleN + 1) * (?alleleN + 2) * (?alleleN + 3) * (?alleleN + 4) * (?alleleN + 5))/720,IF(?p=7,((?alleleN + 0) * (?alleleN + 1) * (?alleleN + 2) * (?alleleN + 3) * (?alleleN + 4) * (?alleleN + 5) * (?alleleN + 6))/5040,IF(?p=8,((?alleleN + 0) * (?alleleN + 1) * (?alleleN + 2) * (?alleleN + 3) * (?alleleN + 4) * (?alleleN + 5) * (?alleleN + 6) * (?alleleN + 7))/40320,-1)))))))),-1))))))) AS ?expected)
+BIND(IF(STR(?raw)="",0,(STRLEN(STR(?raw)) - STRLEN(REPLACE(STR(?raw), ",", "")) + 1)) AS ?actual)
+FILTER(STR(?raw)!="." && ?expected>=0 && ?expected!=?actual)
+}
+}
+
+2026-11-25 08:37:55.409 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:55.621 - INFO: Query planning done in 225 ms
+2026-11-25 08:37:55.627 - INFO: Result has size 0 x 20
+2026-11-25 08:37:55.627 - INFO: Done processing query and sending result, total time was 231 ms
+2026-11-25 08:37:55.628 - INFO: 
+2026-11-25 08:37:55.628 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:55.629 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?this WHERE {
+{ { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/vcf-core/vocab#InfoFieldValue> . } }
+{
+?this vcfc:declaredBy/vcfc:fieldType ?type ; vcfc:fieldValue ?raw .
+FILTER(STR(?raw)!=".")
+FILTER((?type=vcfc:IntegerType && !REGEX(STR(?raw),"^([+-]?[0-9]+|[.])(,([+-]?[0-9]+|[.]))*$")) ||
+(?type=vcfc:FloatType && !REGEX(STR(?raw),"^([-+]?[0-9]*[.]?[0-9]+([eE][-+]?[0-9]+)?|[-+]?(INF|INFINITY|NAN)|[.])(,([-+]?[0-9]*[.]?[0-9]+([eE][-+]?[0-9]+)?|[-+]?(INF|INFINITY|NAN)|[.]))*$","i")) ||
+(?type=vcfc:CharacterType && !REGEX(STR(?raw),"^([^,]|(%[0-9A-Fa-f]{2})+)(,([^,]|(%[0-9A-Fa-f]{2})+))*$")) || ?type=vcfc:FlagType)
+}
+}
+
+2026-11-25 08:37:55.629 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:55.630 - INFO: Query planning done in 2 ms
+2026-11-25 08:37:55.631 - INFO: Result has size 0 x 4
+2026-11-25 08:37:55.631 - INFO: Done processing query and sending result, total time was 3 ms
+2026-11-25 08:37:55.632 - INFO: 
+2026-11-25 08:37:55.632 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:55.633 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?this WHERE {
+{ { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/vcf-core/vocab#LocalAlleleSet> . } }
+{
+?sample vcfc:hasGenotype/vcfc:hasLocalAlleleSet ?this ; vcfc:hasFormatValue ?fv . ?fv vcfc:declaredBy/vcfc:fieldId "LAA" ; vcfc:fieldValue ?raw .
+?this vcfc:hasLocalAlleleMembership ?member . ?member vcfc:localIndex ?i ; vcfc:localAllele/vcfc:alleleIndex ?a .
+BIND(REPLACE(STR(?raw),CONCAT("^([^,]*,){",STR(?i-1),"}([^,]*).*$"),"$2") AS ?expected)
+FILTER(STR(?a)!=?expected || ?i>(STRLEN(STR(?raw)) - STRLEN(REPLACE(STR(?raw), ",", "")) + 1))
+}
+}
+
+2026-11-25 08:37:55.633 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:55.661 - INFO: Query planning done in 29 ms
+2026-11-25 08:37:55.664 - INFO: Result has size 0 x 11
+2026-11-25 08:37:55.664 - INFO: Done processing query and sending result, total time was 32 ms
+2026-11-25 08:37:55.665 - INFO: 
+2026-11-25 08:37:55.665 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:55.666 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?this WHERE {
+{ { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/vcf-core/vocab#FormatValueVector> . } }
+{
+?this vcfc:valueEncoding vcfc:VCFTextVector ; (vcfc:encodedValues) ?raw .
+?matrix vcfc:hasFormatValueVector ?this ; vcfc:appliesToSampleSet ?set .
+{ SELECT ?this ?set (COUNT(DISTINCT ?sample) AS ?n) WHERE { ?set vcfc:hasSample ?sample } GROUP BY ?this ?set }
+FILTER((STRLEN(STR(?raw)) - STRLEN(REPLACE(STR(?raw), "\t", "")) + 1) != ?n)
+}
+}
+
+2026-11-25 08:37:55.666 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:55.671 - INFO: Query planning done in 6 ms
+2026-11-25 08:37:55.681 - INFO: Result has size 0 x 5
+2026-11-25 08:37:55.681 - INFO: Done processing query and sending result, total time was 16 ms
+2026-11-25 08:37:55.682 - INFO: 
+2026-11-25 08:37:55.682 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:55.683 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?this WHERE {
+{ { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/vcf-core/vocab#PaddingInterpretation> . } }
+{
+?record vcfc:hasPaddingInterpretation ?this ; vcfc:pos ?pos ; vcfc:ref ?ref .
+?this vcfc:paddingRule ?rule ; vcfc:paddingBaseCount ?count .
+OPTIONAL { ?this vcfc:paddingSide ?side }
+OPTIONAL { ?this vcfc:paddingAnchorPosition ?anchor }
+BIND(?rule IN (vcfc:SimpleIndelPadding, vcfc:SymbolicAllelePadding, vcfc:PositionOnePadding) AS ?determined)
+BIND(IF(?side = vcfc:PaddingBefore, ?pos, ?pos + STRLEN(STR(?ref)) - 1) AS ?expected)
+FILTER((?determined && (?count != 1 || !BOUND(?side) || !BOUND(?anchor) || ?anchor != ?expected))
+    || (!?determined && (?count != 0 || BOUND(?side) || BOUND(?anchor)))
+    || (?rule = vcfc:PositionOnePadding && (?side != vcfc:PaddingAfter || ?pos != 1)))
+}
+}
+
+2026-11-25 08:37:55.683 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:55.688 - INFO: Query planning done in 6 ms
+2026-11-25 08:37:55.689 - INFO: Result has size 0 x 10
+2026-11-25 08:37:55.690 - INFO: Done processing query and sending result, total time was 7 ms
+2026-11-25 08:37:55.690 - INFO: 
+2026-11-25 08:37:55.690 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:55.691 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+      SELECT DISTINCT ?this WHERE {
+{ { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/vcf-core/vocab#VCFFile> . } }
+{
+        ?this vcfc:hasRecord ?record .
+        FILTER NOT EXISTS {
+          ?this vcfc:hasHeader/vcfc:hasHeaderLine ?contig .
+          ?contig a vcfc:ContigHeaderLine .
+        }
+      }
+}
+
+2026-11-25 08:37:55.691 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:55.697 - INFO: Query planning done in 6 ms
+2026-11-25 08:37:55.702 - INFO: Result has size 0 x 3
+2026-11-25 08:37:55.702 - INFO: Done processing query and sending result, total time was 11 ms
+2026-11-25 08:37:55.703 - INFO: 
+2026-11-25 08:37:55.703 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:55.703 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+      SELECT DISTINCT ?this WHERE {
+{ { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/vcf-core/vocab#VCFFile> . } }
+{
+        ?this vcfc:hasRecord ?record .
+        FILTER NOT EXISTS { ?this vcfc:referenceGenome ?reference }
+      }
+}
+
+2026-11-25 08:37:55.703 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:55.706 - INFO: Query planning done in 2 ms
+2026-11-25 08:37:55.708 - INFO: Result has size 1 x 3
+2026-11-25 08:37:55.708 - INFO: Done processing query and sending result, total time was 5 ms
+2026-11-25 08:37:55.709 - INFO: 
+2026-11-25 08:37:55.709 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:55.710 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+      SELECT DISTINCT ?this WHERE {
+{ { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/vcf-core/vocab#VCFRecord> . } }
+{
+        ?this vcfc:pos ?pos ; vcfc:chromosome ?contig .
+        ?contig vcfc:contigLength ?length .
+        FILTER (?pos > ?length + 1)
+      }
+}
+
+2026-11-25 08:37:55.710 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:55.714 - INFO: Query planning done in 5 ms
+2026-11-25 08:37:55.720 - INFO: Result has size 0 x 4
+2026-11-25 08:37:55.720 - INFO: Done processing query and sending result, total time was 10 ms
+2026-11-25 08:37:55.721 - INFO: 
+2026-11-25 08:37:55.721 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:55.721 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?this WHERE {
+{ { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/vcf-core/vocab#ReferenceBlock> . } }
+{
+?sample vcfc:hasReferenceBlock ?this ; vcfc:hasFormatValue ?fv . ?fv vcfc:declaredBy/vcfc:fieldId "LEN" ; vcfc:fieldValue ?raw .
+?record vcfc:pos ?pos ; vcfc:hasCall/vcfc:hasSampleCall ?sample .
+?this vcfc:referenceBlockLength ?length ; vcfc:endPosition ?end . FILTER(?length!=xsd:integer(?raw) || ?end!=?pos+?length-1)
+}
+}
+
+2026-11-25 08:37:55.721 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:55.773 - INFO: Query planning done in 52 ms
+2026-11-25 08:37:55.795 - INFO: Result has size 0 x 10
+2026-11-25 08:37:55.795 - INFO: Done processing query and sending result, total time was 74 ms
+2026-11-25 08:37:55.796 - INFO: 
+2026-11-25 08:37:55.796 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:55.797 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+      SELECT DISTINCT ?this WHERE {
+{ { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/vcf-core/vocab#SampleCall> . } }
+{
+        ?this ^vcfc:hasSampleCall/vcfc:formatRaw ?format .
+        FILTER (REGEX(STR(?format), "(^|:)(LAD|LADF|LADR|LEC|LGL|LGP|LPL|LPP)(:|$)") &&
+                (!REGEX(STR(?format), "(^|:)LAA(:|$)") ||
+                 (!REGEX(STR(?format), "(^|:)GT(:|$)") && !REGEX(STR(?format), "^LAA(:|$)")) ||
+                 (REGEX(STR(?format), "(^|:)GT(:|$)") && !REGEX(STR(?format), "^GT:LAA(:|$)"))))
+      }
+}
+
+2026-11-25 08:37:55.797 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:55.801 - INFO: Query planning done in 5 ms
+2026-11-25 08:37:55.824 - INFO: Result has size 0 x 3
+2026-11-25 08:37:55.824 - INFO: Done processing query and sending result, total time was 28 ms
+2026-11-25 08:37:55.825 - INFO: 
+2026-11-25 08:37:55.825 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:55.826 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+      SELECT DISTINCT ?this WHERE {
+{ { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/vcf-core/vocab#SampleCall> . } }
+{
+        ?this vcfc:hasFormatValue ?ps, ?psl .
+        ?ps vcfc:declaredBy/vcfc:fieldId "PS" ; vcfc:fieldValue ?psValue .
+        FILTER (STR(?psValue) != ".")
+        ?psl vcfc:declaredBy/vcfc:fieldId "PSL" ; vcfc:fieldValue ?pslValue .
+        FILTER (STR(?pslValue) != ".")
+      }
+}
+
+2026-11-25 08:37:55.826 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:55.863 - INFO: Query planning done in 38 ms
+2026-11-25 08:37:55.869 - INFO: Result has size 0 x 7
+2026-11-25 08:37:55.869 - INFO: Done processing query and sending result, total time was 44 ms
+2026-11-25 08:37:55.870 - INFO: 
+2026-11-25 08:37:55.870 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:55.871 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?this WHERE {
+{ { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/vcf-core/vocab#FieldValueItem> . } }
+{
+?field vcfc:hasValueItem ?this ; vcfc:declaredBy/vcfc:fieldType vcfc:IntegerType .
+?this vcfc:itemValue ?v . FILTER(STR(?v)!="." && (xsd:integer(?v) < -2147483640 || xsd:integer(?v)>2147483647))
+}
+}
+
+2026-11-25 08:37:55.871 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:55.876 - INFO: Query planning done in 6 ms
+2026-11-25 08:37:56.031 - INFO: Result has size 0 x 4
+2026-11-25 08:37:56.031 - INFO: Done processing query and sending result, total time was 161 ms
+2026-11-25 08:37:56.032 - INFO: 
+2026-11-25 08:37:56.032 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:56.033 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+      SELECT DISTINCT ?this WHERE {
+{ { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/vcf-core/vocab#VCFFile> . } }
+{
+        ?this vcfc:hasRecord/vcfc:hasCall ?call .
+        ?call vcfc:formatRaw ?format .
+        FILTER (REGEX(STR(?format), "(^|:)GT(:|$)") && !REGEX(STR(?format), "^GT(:|$)"))
+      }
+}
+
+2026-11-25 08:37:56.033 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:56.038 - INFO: Query planning done in 6 ms
+2026-11-25 08:37:56.048 - INFO: Result has size 0 x 4
+2026-11-25 08:37:56.048 - INFO: Done processing query and sending result, total time was 16 ms
+2026-11-25 08:37:56.049 - INFO: 
+2026-11-25 08:37:56.049 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:56.050 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+      SELECT DISTINCT ?this WHERE {
+{ { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/vcf-core/vocab#VCFFile> . } }
+{
+        ?this vcfc:hasRecord ?left, ?right .
+        ?left vcfc:recordIndex ?index .
+        ?right vcfc:recordIndex ?index .
+        FILTER (?left != ?right)
+      }
+}
+
+2026-11-25 08:37:56.050 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:56.058 - INFO: Query planning done in 8 ms
+2026-11-25 08:37:56.063 - INFO: Result has size 0 x 4
+2026-11-25 08:37:56.064 - INFO: Done processing query and sending result, total time was 14 ms
+2026-11-25 08:37:56.065 - INFO: 
+2026-11-25 08:37:56.065 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:56.065 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+      SELECT DISTINCT ?this WHERE {
+{ { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/vcf-core/vocab#VCFFile> . } }
+{
+        ?this vcfc:hasSampleSet ?set .
+        ?set vcfc:hasSample ?left, ?right .
+        FILTER (?left != ?right)
+        { ?left vcfc:sampleName ?name . ?right vcfc:sampleName ?name }
+        UNION
+        { ?left vcfc:sampleIndex ?index . ?right vcfc:sampleIndex ?index }
+      }
+}
+
+2026-11-25 08:37:56.065 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:56.120 - INFO: Query planning done in 55 ms
+2026-11-25 08:37:56.129 - INFO: Result has size 0 x 6
+2026-11-25 08:37:56.129 - INFO: Done processing query and sending result, total time was 64 ms
+2026-11-25 08:37:56.130 - INFO: 
+2026-11-25 08:37:56.130 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:56.131 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+      SELECT DISTINCT ?this WHERE {
+{ { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/vcf-core/vocab#VCFFile> . } }
+{
+        {
+          SELECT ?this ?id WHERE {
+            ?this vcfc:hasRecord ?record .
+            ?record vcfc:recordId ?id .
+            FILTER (STR(?id) != ".")
+          } GROUP BY ?this ?id HAVING (COUNT(?record) > 1)
+        }
+      }
+}
+
+2026-11-25 08:37:56.131 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:56.135 - INFO: Query planning done in 5 ms
+2026-11-25 08:37:56.151 - INFO: Result has size 0 x 2
+2026-11-25 08:37:56.151 - INFO: Done processing query and sending result, total time was 21 ms
+2026-11-25 08:37:56.152 - INFO: 
+2026-11-25 08:37:56.152 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:56.153 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+      SELECT DISTINCT ?this WHERE {
+{ { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/vcf-core/vocab#VCFFile> . } }
+{
+        {
+          ?this vcfc:hasRecord ?earlier .
+          ?earlier vcfc:recordIndex ?earlierIndex ; vcfc:chrom ?chrom ; vcfc:pos ?earlierPos .
+          BIND (?earlierIndex + 1 AS ?laterIndex)
+          ?later vcfc:recordIndex ?laterIndex ; vcfc:chrom ?chrom ; vcfc:pos ?laterPos .
+          ?this vcfc:hasRecord ?later .
+          FILTER (?earlierPos > ?laterPos)
+        } UNION {
+          {
+            ?this vcfc:hasRecord ?end .
+            ?end vcfc:recordIndex ?endIndex ; vcfc:chrom ?chrom ; vcfc:pos ?endPos .
+            BIND (?endIndex + 1 AS ?afterIndex)
+            OPTIONAL {
+              ?after vcfc:recordIndex ?afterIndex ; vcfc:chrom ?chrom .
+              ?this vcfc:hasRecord ?after .
+            }
+            FILTER (!BOUND(?after))
+          }
+          {
+            ?this vcfc:hasRecord ?start .
+            ?start vcfc:recordIndex ?startIndex ; vcfc:chrom ?chrom ; vcfc:pos ?startPos .
+            BIND (?startIndex - 1 AS ?beforeIndex)
+            OPTIONAL {
+              ?before vcfc:recordIndex ?beforeIndex ; vcfc:chrom ?chrom .
+              ?this vcfc:hasRecord ?before .
+            }
+            FILTER (!BOUND(?before))
+          }
+          FILTER (?endIndex < ?startIndex && ?endPos > ?startPos)
+        }
+      }
+}
+
+2026-11-25 08:37:56.153 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:56.194 - INFO: Query planning done in 42 ms
+2026-11-25 08:37:56.236 - INFO: Result has unknown size (not computed yet)
+2026-11-25 08:37:56.237 - INFO: Done processing query and sending result, total time was 84 ms
+2026-11-25 08:37:56.238 - INFO: 
+2026-11-25 08:37:56.238 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:56.239 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+      SELECT DISTINCT ?this WHERE {
+{ { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/vcf-core/vocab#VCFFile> . } }
+{
+        {
+          SELECT ?this ?chrom (MIN(?index) AS ?low) (MAX(?index) AS ?high) WHERE {
+            ?this vcfc:hasRecord ?record .
+            ?record vcfc:recordIndex ?index ; vcfc:chrom ?chrom .
+          } GROUP BY ?this ?chrom
+        }
+        ?this vcfc:hasRecord ?middle .
+        ?middle vcfc:recordIndex ?middleIndex ; vcfc:chrom ?otherChrom .
+        FILTER (?otherChrom != ?chrom && ?middleIndex > ?low && ?middleIndex < ?high)
+      }
+}
+
+2026-11-25 08:37:56.239 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:56.249 - INFO: Query planning done in 11 ms
+2026-11-25 08:37:56.255 - INFO: Result has size 0 x 7
+2026-11-25 08:37:56.256 - INFO: Done processing query and sending result, total time was 18 ms
+2026-11-25 08:37:56.256 - INFO: 
+2026-11-25 08:37:56.257 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:56.257 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+      SELECT DISTINCT ?this WHERE {
+{ { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/vcf-core/vocab#VCFFile> . } }
+{
+        ?this vcfc:hasRecord/vcfc:hasCall ?expandedCall, ?condensedCall .
+        ?expandedCall vcfc:hasSampleCall ?sampleCall .
+        ?condensedCall vcfc:hasCallMatrix ?matrix .
+      }
+}
+
+2026-11-25 08:37:56.257 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:56.268 - INFO: Query planning done in 11 ms
+2026-11-25 08:37:56.275 - INFO: Result has size 0 x 7
+2026-11-25 08:37:56.275 - INFO: Done processing query and sending result, total time was 18 ms
+2026-11-25 08:37:56.276 - INFO: 
+2026-11-25 08:37:56.276 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:56.277 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?this WHERE {
+{ { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/vcf-core/vocab#FieldValueItem> . } }
+{
+?field vcfc:hasValueItem ?this ; vcfc:fieldValue ?raw .
+{ SELECT ?this ?field (COUNT(DISTINCT ?item) AS ?n) (COUNT(DISTINCT ?idx) AS ?indices) WHERE { ?field vcfc:hasValueItem ?item . ?item vcfc:valueIndex ?idx } GROUP BY ?this ?field }
+FILTER(?n != ?indices || ?n != IF(STR(?raw)="",0,(STRLEN(STR(?raw)) - STRLEN(REPLACE(STR(?raw), ",", "")) + 1)))
+}
+}
+
+2026-11-25 08:37:56.277 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:56.284 - INFO: Query planning done in 7 ms
+2026-11-25 08:37:56.320 - INFO: Result has size 0 x 5
+2026-11-25 08:37:56.320 - INFO: Done processing query and sending result, total time was 43 ms
+2026-11-25 08:37:56.321 - INFO: 
+2026-11-25 08:37:56.321 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:56.323 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?this WHERE {
+{ { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/vcf-core/vocab#FieldValueItem> . } }
+{
+?field vcfc:hasValueItem ?this ; vcfc:fieldValue ?raw .
+?this vcfc:valueIndex ?idx ; vcfc:itemValue ?value .
+BIND(REPLACE(STR(?raw),CONCAT("^([^,]*,){",STR(?idx),"}([^,]*).*$"),"$2") AS ?token)
+FILTER (?idx >= (STRLEN(STR(?raw)) - STRLEN(REPLACE(STR(?raw), ",", "")) + 1) || (STR(?value)!=?token && !(isNumeric(?value) && xsd:double(?value)=xsd:double(?token))))
+}
+}
+
+2026-11-25 08:37:56.323 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:56.330 - INFO: Query planning done in 8 ms
+2026-11-25 08:37:56.411 - INFO: Result has size 0 x 6
+2026-11-25 08:37:56.411 - INFO: Done processing query and sending result, total time was 89 ms
+2026-11-25 08:37:56.412 - INFO: 
+2026-11-25 08:37:56.412 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:56.414 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+SELECT DISTINCT ?this WHERE {
+{ { ?this <https://w3id.org/vcf-core/vocab#alleleKind> ?targetObject . } }
+{
+  ?this vcfc:alleleKind ?kind ; vcfc:alleleValue ?raw .
+  BIND (STR(?raw) AS ?value)
+  BIND (?value IN ("<*>", "<NON_REF>") AS ?unspecified)
+  BIND (REGEX(?value, "^<.+>$") AS ?bracketed)
+  FILTER (
+       (?value = "." && ?kind != vcfc:MissingAllele)
+    || (?kind = vcfc:MissingAllele && ?value != ".")
+    || (?value = "*" && ?kind != vcfc:OverlappingDeletionAllele)
+    || (?kind = vcfc:OverlappingDeletionAllele && ?value != "*")
+    || (?unspecified && ?kind != vcfc:UnspecifiedAllele)
+    || (?kind = vcfc:UnspecifiedAllele && !?unspecified)
+    || (?bracketed && !?unspecified && ?kind != vcfc:SymbolicAllele)
+    || (?kind = vcfc:SymbolicAllele && (!?bracketed || ?unspecified))
+    || (REGEX(?value, "^[ACGTNacgtn]+$") && ?kind != vcfc:BaseSequenceAllele)
+    || (?kind = vcfc:BreakendAllele
+        && !(CONTAINS(?value, "[") || CONTAINS(?value, "]") || STRSTARTS(?value, ".") || STRENDS(?value, ".")))
+  )
+}
+}
+
+2026-11-25 08:37:56.414 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:56.419 - INFO: Query planning done in 6 ms
+2026-11-25 08:37:56.436 - INFO: Result has size 0 x 7
+2026-11-25 08:37:56.437 - INFO: Done processing query and sending result, total time was 24 ms
+2026-11-25 08:37:56.438 - INFO: 
+2026-11-25 08:37:56.438 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:56.438 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+SELECT DISTINCT ?this WHERE {
+{ { ?this <https://w3id.org/vcf-core/vocab#contigCount> ?targetObject . } }
+{
+  ?this vcfc:contigCount ?declared .
+  OPTIONAL {
+    SELECT ?this (COUNT(DISTINCT ?line) AS ?counted) WHERE {
+      ?this vcfc:hasHeader/vcfc:hasHeaderLine ?line .
+      ?line a vcfc:ContigHeaderLine ; vcfc:contigId ?identifier .
+    } GROUP BY ?this
+  }
+  FILTER (?declared != COALESCE(?counted, 0))
+}
+}
+
+2026-11-25 08:37:56.438 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:56.446 - INFO: Query planning done in 8 ms
+2026-11-25 08:37:56.453 - INFO: Result has size 0 x 4
+2026-11-25 08:37:56.453 - INFO: Done processing query and sending result, total time was 15 ms
+2026-11-25 08:37:56.454 - INFO: 
+2026-11-25 08:37:56.454 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:56.454 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+SELECT DISTINCT ?this WHERE {
+{ { ?this <https://w3id.org/vcf-core/vocab#phasingStatus> ?targetObject . } }
+{
+  ?this vcfc:phasingStatus ?status ; vcfc:genotypeString ?raw .
+  BIND (CONTAINS(STR(?raw), "|") AS ?pipe)
+  BIND (CONTAINS(STR(?raw), "/") AS ?slash)
+  BIND (IF(?pipe && ?slash, vcfc:MixedPhasing, IF(?pipe, vcfc:Phased, vcfc:Unphased)) AS ?expected)
+  FILTER (?status != ?expected)
+}
+}
+
+2026-11-25 08:37:56.454 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:56.459 - INFO: Query planning done in 5 ms
+2026-11-25 08:37:56.469 - INFO: Result has size 0 x 7
+2026-11-25 08:37:56.469 - INFO: Done processing query and sending result, total time was 15 ms
+2026-11-25 08:37:56.470 - INFO: 
+2026-11-25 08:37:56.470 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-11-25 08:37:56.471 - INFO: Processing the following SPARQL query:
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX faldo: <http://biohackathon.org/resource/faldo#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX so: <http://purl.obolibrary.org/obo/SO_>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vcfr: <https://w3id.org/vcf-rdfizer/shapes#>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+PREFIX vcfc: <https://w3id.org/vcf-core/vocab#>
+SELECT DISTINCT ?this WHERE {
+{ { ?this <https://w3id.org/vcf-core/vocab#forAllele> ?targetObject . } }
+{
+  ?this vcfc:forAllele ?allele ; vcfc:valueIndex ?item .
+  ?field vcfc:hasValueItem ?this ; vcfc:declaredBy ?declaration .
+  ?declaration vcfc:fieldNumber ?number ; vcfc:fieldId ?key .
+  ?allele vcfc:alleleIndex ?alleleIndex .
+  # Tuple keys carry several items per allele (VCF 4.4 CIPOS and kin), so
+  # their position is not the allele index.
+  FILTER (STR(?number) IN ("A", "R") && !(STR(?key) IN ("CIPOS", "CIEND", "CILEN", "CICN")))
+  FILTER (?alleleIndex != IF(STR(?number) = "A", ?item + 1, ?item))
+}
+}
+
+2026-11-25 08:37:56.471 - INFO: Requested media types of the result are: "application/sparql-results+json"
+2026-11-25 08:37:56.487 - INFO: Query planning done in 16 ms
+2026-11-25 08:37:57.435 - INFO: Result has size 0 x 9
+2026-11-25 08:37:57.436 - INFO: Done processing query and sending result, total time was 966 ms

@@ -1,0 +1,146 @@
+{
+  "runtime_environment": "docker-volume",
+  "source_rdf_path": "/home/ubuntu/vrdev-test/v333-ae/core_outputs/09_awkward_inputs/awkward_high_ploidy/out/awkward_high_ploidy/awkward_high_ploidy.nt.gz",
+  "output_name": "awkward_high_ploidy",
+  "container_result": {
+    "exit_code": 0,
+    "methods": {
+      "hdt": {
+        "exit_code": 0,
+        "wall_seconds": 0.017921149730682373,
+        "user_seconds": null,
+        "sys_seconds": null,
+        "max_rss_kb": 19284,
+        "output_path": "/home/ubuntu/vrdev-test/v333-ae/core_outputs/09_awkward_inputs/awkward_high_ploidy/out/awkward_high_ploidy/awkward_high_ploidy.hdt",
+        "output_size_bytes": 6271,
+        "source": "partitioned_generated",
+        "details": {
+          "source_file_count": 1,
+          "source_paths": [
+            "/home/ubuntu/vrdev-test/v333-ae/core_outputs/09_awkward_inputs/awkward_high_ploidy/out/awkward_high_ploidy/awkward_high_ploidy.nt.gz"
+          ],
+          "chunk_count": 1,
+          "chunk_input_bytes": 48766,
+          "record_count": 350,
+          "target_chunk_bytes": 536870912,
+          "min_chunk_bytes": 134217728,
+          "max_chunk_bytes": 1073741824,
+          "chunk_stream_seconds": 0.000860181637108326,
+          "chunks": [
+            {
+              "chunk_id": 0,
+              "path": "chunk-00000.nt",
+              "start_record": 0,
+              "end_record": 350,
+              "start_uncompressed_byte": 0,
+              "end_uncompressed_byte": 48766,
+              "record_count": 350,
+              "payload_bytes": 48766,
+              "write_seconds": 0.0006263628602027893
+            }
+          ],
+          "merge_rounds": 0,
+          "index_path": "/home/ubuntu/vrdev-test/v333-ae/core_outputs/09_awkward_inputs/awkward_high_ploidy/out/awkward_high_ploidy/awkward_high_ploidy.hdt.index.v1-1",
+          "index_size_bytes": 1007,
+          "index_status": "ready",
+          "index_warning": null,
+          "validation": {
+            "valid": true,
+            "source_triples": 350,
+            "decoded_triples": 350,
+            "expected_triples": 350,
+            "count_match": true,
+            "validator": "hdt2rdf",
+            "timing": {
+              "wall_seconds": 0.0544046750292182,
+              "user_seconds": null,
+              "sys_seconds": null,
+              "max_rss_kb": 19284
+            }
+          },
+          "workspace": "docker-volume",
+          "workspace_cleanup": "removed"
+        }
+      }
+    },
+    "stages": [
+      {
+        "name": "hdt-build-00000",
+        "stage_name": "hdt-build-00000",
+        "exit_code": 0,
+        "wall_seconds": 0.0048055499792099,
+        "output_path": "/work/chunk-00000.hdt",
+        "output_size_bytes": 6271,
+        "workspace_tree_bytes_before": 48766,
+        "workspace_tree_bytes_after": 55037,
+        "workspace_free_bytes_after": 133603893248,
+        "workspace_total_bytes": 203053957120,
+        "workspace_free_bytes_before": 133603901440,
+        "user_seconds": null,
+        "sys_seconds": null,
+        "max_rss_kb": 19156,
+        "max_rss_source": "rusage_children_highwater"
+      },
+      {
+        "name": "hdt-index",
+        "stage_name": "hdt-index",
+        "exit_code": 0,
+        "wall_seconds": 0.013115599751472473,
+        "output_path": "/data/out/awkward_high_ploidy.hdt.index.v1-1",
+        "output_size_bytes": 1007,
+        "workspace_tree_bytes_before": 0,
+        "workspace_tree_bytes_after": 0,
+        "workspace_free_bytes_after": 133603934208,
+        "workspace_total_bytes": 203053957120,
+        "workspace_free_bytes_before": 133603942400,
+        "user_seconds": null,
+        "sys_seconds": null,
+        "max_rss_kb": 19284,
+        "max_rss_source": "rusage_children_highwater"
+      },
+      {
+        "name": "hdt-validate",
+        "stage_name": "hdt-validate",
+        "exit_code": 0,
+        "wall_seconds": 0.0544046750292182,
+        "output_path": "/work/.hdt-validate.validation.json",
+        "output_size_bytes": 147,
+        "workspace_tree_bytes_before": 0,
+        "workspace_tree_bytes_after": 147,
+        "workspace_free_bytes_after": 133603930112,
+        "workspace_total_bytes": 203053957120,
+        "workspace_free_bytes_before": 133603934208,
+        "user_seconds": null,
+        "sys_seconds": null,
+        "max_rss_kb": 19284,
+        "max_rss_source": "rusage_children_highwater"
+      }
+    ],
+    "index_warnings": [],
+    "build_profile": {
+      "chunk_stream_seconds": 0.000860181637108326,
+      "chunk_count": 1,
+      "chunk_input_bytes": 48766,
+      "by_stage_kind": {
+        "hdt-chunk-build": {
+          "stage_count": 1,
+          "wall_seconds": 0.0048055499792099,
+          "max_rss_kb": 19156
+        },
+        "hdt-index": {
+          "stage_count": 1,
+          "wall_seconds": 0.013115599751472473,
+          "max_rss_kb": 19284
+        },
+        "hdt-validate": {
+          "stage_count": 1,
+          "wall_seconds": 0.0544046750292182,
+          "max_rss_kb": 19284
+        }
+      },
+      "merge_rounds": {},
+      "peak_volume_workspace_bytes": 55037,
+      "max_rss_kb": 19284
+    }
+  }
+}
