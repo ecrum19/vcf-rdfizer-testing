@@ -5,7 +5,9 @@
 
 Standard library only, and no network: everything is read from
 benchmark-results/ and benchmarks/use_case/acmg, which hold only the reported
-runs: the v3.1.0 core benchmark, the additional v3.1.0 runs, and the v3.3.1 rerun.
+runs: the v3.1.0 core benchmark, the additional v3.1.0 runs, the v3.3.1 rerun, the
+v3.3.2 rerun of the two native Comunica retrieval cells, and the v3.3.3 rerun of the RQ1
+checks (A-E), which every RQ1 value on the site comes from.
 Superseded attempts are on the repository's legacy branch; reported execution
 failures remain alongside the successful runs. The
 values behind the paper's figures come from the same module make_figures.py
@@ -39,6 +41,19 @@ REVIEW = RESULTS / "vcf-bench-2" / "review-runs"
 #: The use-case arms, regional and large-graph retrieval, and the consumer WGS validation run are
 #: read from here; the v3.1.0 core benchmark and the v3.1.0 mutation rerun are not rerun.
 V331 = {host: RESULTS / host / "v331-rerun" / "results" for host in ("vcf-bench-1", "vcf-bench-2", "vcf-bench-3")}
+#: The native Comunica-HDT and Comunica-COTTAS retrieval cells (one million records), rerun with v3.3.2,
+#: which restarts the endpoint after a timeout or crash. They replace the v3.3.1 native cells, where
+#: one failure stopped the endpoint for every later query. QLever's cells stay the v3.3.1 ones.
+SCALE_V331 = V331["vcf-bench-3"] / "16_scale_retrieval"
+SCALE_V332_NATIVE = RESULTS / "vcf-bench-3" / "v332-comunica" / "results" / "16_scale_retrieval"
+# RQ1 (groups A-E) reports the v3.3.3 rerun: A, C, D and E on vcf-bench-3, B (decoding) on
+# vcf-bench-1 and vcf-bench-2. The native Comunica cells of D stay with the v3.3.2 rerun.
+RQ1_VERSION = "v3.3.3"
+NATIVE_VERSION = "v3.3.2"  # the release behind SCALE_V332_NATIVE
+V333 = RESULTS / "vcf-bench-3" / "v333-ae"
+V333_DECODE = {host: RESULTS / host / "v333-b" for host in ("vcf-bench-1", "vcf-bench-2")}
+VCF_CORE_SHAPES = ("https://w3id.org/vcf-core/vocab#", "vcfc:")
+NATIVE_ENGINES = ("hdt", "cottas")
 ACMG = ROOT / "benchmarks" / "use_case" / "acmg"
 REPO_URL = "https://github.com/ecrum19/vcf-rdfizer-testing"
 
@@ -52,12 +67,10 @@ def rel(path: Path | str) -> str:
 
 
 def live_report_dirs() -> list[Path]:
-    """Every validation report in the core benchmark's live trees on both hosts."""
-    dirs = []
-    for host in ("vcf-bench-1", "vcf-bench-2"):
-        pattern = RESULTS / host / "benchmarks_outputs" / "**" / "reports" / "validation" / "*" / "summary.json"
-        dirs += [Path(p).parent for p in glob.glob(str(pattern), recursive=True)]
-    return sorted(dirs)
+    """Every validation report of group A: the core benchmark's 78 validation runs, as rerun
+    with v3.3.3 on vcf-bench-3 (their inputs reconverted with the core harness)."""
+    pattern = V333 / "core_outputs" / "**" / "reports" / "validation" / "*" / "summary.json"
+    return sorted(Path(p).parent for p in glob.glob(str(pattern), recursive=True))
 
 
 # ---------------------------------------------------------------------------
@@ -127,8 +140,9 @@ def large_graph_agreement() -> dict:
     These retrieval runs are TIMING_ONLY: Q1--Q13 were compared with the VCF,
     but preflight and SHACL were omitted. Count a question once per input path
     only if it agrees in every recorded replicate; retain failures explicitly.
+    The QLever cells of the v3.3.3 rerun, on the v3.1.0 graphs.
     """
-    root = V331["vcf-bench-3"] / "16_scale_retrieval"
+    root = V333 / "scale_outputs" / "16_scale_retrieval"
     groups = defaultdict(list)
     for cell in sorted(root.glob("*__qlever__*")):
         reports = list(cell.glob("out/run_metrics/*/reports/validation/*/summary.json"))
@@ -158,11 +172,17 @@ def large_graph_agreement() -> dict:
 def validation_counts() -> dict:
     """Pass/total for every layer of the core benchmark's validation evidence."""
     comparisons, invariants, rapper, engines = Counter(), Counter(), Counter(), Counter()
-    shacl = []
+    shacl, engine_failures = [], Counter()
     reports = live_report_dirs()
     for report in reports:
         summary = load(report / "summary.json")
-        engines[len(summary.get("engineStatuses") or {})] += 1
+        statuses = summary.get("engineStatuses") or {}
+        engines[len(statuses)] += 1
+        # An engine that failed a preflight check while every answer agreed (in v3.3.3, COTTAS
+        # on the missing-token check of expanded 10,000-record graphs).
+        for engine, status in statuses.items():
+            if status != "PASS" and summary.get("engineAgreement"):
+                engine_failures[engine] += 1
         if (report / "comparison.json").exists():
             comparison = load(report / "comparison.json")
             for result in (comparison.get("queries") or {}).values():
@@ -175,22 +195,23 @@ def validation_counts() -> dict:
         if isinstance(summary.get("shacl"), dict) and "wallSeconds" in summary["shacl"]:
             triples = load(report / "rdf-validation.json").get("tripleCount")
             shacl.append({**summary["shacl"], "triples": triples})
+    # B: every HDT and COTTAS artifact the core benchmark recorded, decoded again with v3.3.3
+    # on the host that built it, and its count compared with the recorded source count.
     decode = Counter()
-    for host in ("vcf-bench-1", "vcf-bench-2"):
-        pattern = RESULTS / host / "benchmarks_outputs" / "**" / "stages" / "compression" / "*.json"
-        for path in glob.glob(str(pattern), recursive=True):
-            stage = load(Path(path))
-            for key, label in (("hdt_conversion", "hdt"), ("cottas_conversion", "cottas")):
-                check = (stage.get(key) or {}).get("validation")
-                if check:
-                    ok = check.get("valid") and check.get("count_match")
-                    decode[(label, bool(ok))] += 1
+    for host, run in V333_DECODE.items():
+        for line in (run / "results.jsonl").read_text(encoding="utf-8").splitlines():
+            check = json.loads(line)
+            decode[(check["format"], bool(check["pass"]))] += 1
     return {
         "validations": len(reports),
         "comparisons": dict(comparisons),
         "invariants": dict(invariants),
         "rapper": dict(rapper),
         "enginesAnswering": {str(k): v for k, v in sorted(engines.items())},
+        "preflightEngineFailures": dict(engine_failures),
+        "version": RQ1_VERSION,
+        "source": rel(V333 / "core_outputs"),
+        "decodeSources": [rel(run) for run in V333_DECODE.values()],
         "decode": {f"{label}:{'pass' if ok else 'fail'}": n for (label, ok), n in decode.items()},
         "shacl": {
             "validations": len(shacl),
@@ -206,12 +227,24 @@ def validation_counts() -> dict:
 
 
 def mutation_profiles() -> dict:
-    """Detection of each mutation under queries only, the core and the full shapes."""
-    robustness = RESULTS / "vcf-bench-1" / "benchmarks_outputs" / "08_robustness"
+    """Detection of each mutation under queries only, the default shapes, VCF Core's full
+    profile, and the full profile with VCF-RDFizer's four agreement constraints.
+
+    The v3.3.3 rerun on vcf-bench-3 (benchmark-results/vcf-bench-3/v333-ae).
+    A shape detection counts only when a mutation adds a violation its control does not
+    have. The full profile ran on QLever and on pyshacl, with the same detections. The
+    v3.1.0 run the paper first reported counted any violation, so it is not used.
+
+    VCF Core's full profile is the full run with VCF-RDFizer's four agreement constraints
+    left out: a mutation counts if the queries detect it or it adds a violation of a VCF Core
+    shape. On the earlier run of the shapes without those constraints
+    (shacl-sparql-qlever/groupE-vcfcore-only) this gives the same 106, mutation by mutation.
+    """
+    base = V333 / "results"
     runs = {
-        "queries": robustness / "mutation_score" / "mutation-score.json",
-        "core": REVIEW / "mutation__core" / "mutation-score.json",
-        "full": robustness / "mutation_score__shacl_full" / "mutation-score.json",
+        "queries": base / "groupE" / "none.json",
+        "core": base / "groupE" / "core.json",
+        "full": base / "groupE" / "full_qlever.json",
     }
     scores, detected = {}, defaultdict(dict)
     for profile, path in runs.items():
@@ -221,30 +254,72 @@ def mutation_profiles() -> dict:
             key = f"{mutation['id']}|{mutation['representation']}"
             detected[key][profile] = mutation["detected"]
             detected[key]["element"] = mutation["vcfElement"]
+            if profile == "full":
+                by_queries = mutation["detected"] and not mutation.get("detectedByShacl")
+                by_vcf_core = any(str(v[2]).startswith(VCF_CORE_SHAPES)
+                                  for v in mutation.get("newShaclViolations") or [])
+                detected[key]["vcfCore"] = bool(by_queries or by_vcf_core)
+    scores["vcfCore"] = {"detected": sum(row["vcfCore"] for row in detected.values()),
+                         "total": len(detected), "source": rel(runs["full"]),
+                         "derived": "full profile, VCF Core shapes only"}
+    scores = {k: scores[k] for k in ("queries", "core", "vcfCore", "full")}
+    pyshacl = load(base / "groupE" / "full_pyshacl.json")
+    assert {(m["id"], m["representation"], m["detected"]) for m in pyshacl["mutations"]} == {
+        (m["id"], m["representation"], m["detected"]) for m in load(runs["full"])["mutations"]}
     classes = defaultdict(lambda: Counter())
     for key, row in detected.items():
         if not row["queries"]:  # only the classes the queries miss
             mutation_class = key.split("|")[0]
             classes[mutation_class]["total"] += 1
-            for profile in ("core", "full"):
+            for profile in ("core", "vcfCore", "full"):
                 classes[mutation_class][profile] += int(row[profile])
+    controls = {c["representation"]: c["shaclStatus"] for c in load(runs["full"])["controls"]}
     return {
         "scores": scores,
+        "engines": {"pyshaclMinutes": minutes_of(base / "groupE" / "full_pyshacl.time"),
+                    "qleverMinutes": minutes_of(base / "groupE" / "full_qlever.time")},
+        "controls": controls,
         "missedByQueries": [
-            {"class": name, "mutations": c["total"], "core": c["core"], "full": c["full"]}
+            {"class": name, "mutations": c["total"], "core": c["core"], "vcfCore": c["vcfCore"], "full": c["full"]}
             for name, c in sorted(classes.items())
         ],
+        "complete": complete_shacl(base / "complete_shacl"),
     }
 
 
+def minutes_of(time_file: Path) -> float:
+    """Wall time from a /usr/bin/time -v report, in minutes."""
+    clock = re.search(r"Elapsed \(wall clock\) time \(h:mm:ss or m:ss\): (\S+)", time_file.read_text()).group(1)
+    seconds = 0.0
+    for part in clock.split(":"):
+        seconds = seconds * 60 + float(part)
+    return round(seconds / 60, 1)
+
+
+def complete_shacl(run: Path) -> dict:
+    """The full profile's SPARQL constraints on the complete HG005 VCF graph, on QLever."""
+    report = load(run / "report.json")
+    return {"constraints": report["constraintCount"],
+            "passed": sum(c["status"] == "PASS" for c in report["constraints"]),
+            "violations": report["bySeverity"].get("Violation", 0),
+            "warnings": report["bySeverity"].get("Warning", 0),
+            "triples": report["inputTriples"], "typing": report["rdfsTypingTriples"],
+            "indexMinutes": round(report["indexSeconds"] / 60), "queryMinutes": round(report["querySeconds"] / 60),
+            "wallMinutes": minutes_of(run / "run.time"),
+            "peakGb": round(int(re.search(r"Maximum resident set size \(kbytes\): (\d+)",
+                                          (run / "run.time").read_text()).group(1)) / 1e6, 1),
+            "parts": max(c.get("parts") or 0 for c in report["constraints"]),
+            "source": rel(run)}
+
+
 def real_genome() -> dict:
-    """The consumer WGS validation run: NG131FQA1I's first 250,000 records, validated by v3.3.1.
+    """The consumer WGS validation run: NG131FQA1I's first 250,000 records, validated by v3.3.3.
 
     The paired comparison on QLever, with the default shapes checked in record batches. The
-    v3.1.0 runs on the same slice, which the supplement cites for the oracle's corrections,
-    are on the legacy branch.
+    v3.3.1 run (v331-rerun) gave the same result. The v3.1.0 runs on the same slice, which the
+    supplement cites for the oracle's corrections, are on the legacy branch.
     """
-    report = Path(glob.glob(str(V331["vcf-bench-2"] / "consumer_wgs__NG131FQA1I__first250000" / "out"
+    report = Path(glob.glob(str(V333 / "results" / "consumer_wgs__NG131FQA1I__first250000" / "out"
                                 / "run_metrics" / "*" / "reports" / "validation" / "NG131FQA1I_first250000"))[0])
     shacl = load(report / "shacl.json")
     sample, records = re.fullmatch(r"(.+)_first(\d+)", report.name).groups()
@@ -333,14 +408,27 @@ def regional() -> dict:
     return out
 
 
+def scale_cells() -> list[Path]:
+    """The reported retrieval cells: QLever from the v3.3.1 rerun, native Comunica from the v3.3.2 rerun."""
+    v331 = [c for c in SCALE_V331.glob("*__*__core__r*") if c.name.split("__")[1] not in NATIVE_ENGINES]
+    return sorted(v331 + list(SCALE_V332_NATIVE.glob("*__*__core__r*")), key=lambda c: c.name)
+
+
+def scale_rows() -> list[tuple[Path, dict]]:
+    """retrieval.csv rows of the reported cells, each with the file it came from."""
+    rows = [(SCALE_V331 / "retrieval.csv", r) for r in fd.tidy(SCALE_V331 / "retrieval.csv")
+            if r["engine"] not in NATIVE_ENGINES]
+    return rows + [(SCALE_V332_NATIVE / "retrieval.csv", r) for r in fd.tidy(SCALE_V332_NATIVE / "retrieval.csv")]
+
+
 def scale() -> dict:
-    path = V331["vcf-bench-3"] / "16_scale_retrieval" / "retrieval.csv"
     rows = []
-    for row in fd.tidy(path):
+    for path, row in scale_rows():
         status = row["statuses"]
-        # A successful wrapper exit need not be a completed query response.
-        # In particular, native HDT Q5 left a truncated !TIMEDOUT! response.
-        if row["engine"] != "qlever" and status == "PASS":
+        # A successful wrapper exit need not be a completed query response: v3.3.1
+        # recorded native HDT Q5's truncated !TIMEDOUT! response as a pass. v3.3.2
+        # records a timeout as a failure, which is named a timeout here as well.
+        if row["engine"] != "qlever":
             responses = list(path.parent.glob(
                 f"{row['scale']}__{row['engine']}__*/out/run_metrics/*/reports/validation/*/raw/"
                 f"{row['engine']}/{row['query_id']}.sparql.json"))
@@ -348,17 +436,20 @@ def scale() -> dict:
                 raise ValueError(f"Missing native query response: {row['engine']} {row['query_id']}")
             for response in responses:
                 raw = response.read_text(encoding="utf-8")
-                try:
-                    json.loads(raw)["results"]["bindings"]
-                except (json.JSONDecodeError, KeyError):
-                    status = "TIMEOUT" if "!TIMEDOUT!" in raw else "INVALID_RESULT"
+                if "!TIMEDOUT!" in raw:
+                    status = "TIMEOUT"
+                elif status == "PASS":
+                    try:
+                        json.loads(raw)["results"]["bindings"]
+                    except (json.JSONDecodeError, KeyError):
+                        status = "INVALID_RESULT"
         rows.append({
             "scale": row["scale"], "engine": row["engine"], "artifact": row["artifact"],
             "query": row["query_id"], "status": status, "reportedStatus": row["statuses"],
             "seconds": float(row["median_query_seconds"]) if row["median_query_seconds"] and status == "PASS" else None,
             "setup": float(row["median_setup_seconds"]) if row["median_setup_seconds"] else None,
         })
-    return {"rows": rows, "source": rel(path)}
+    return {"rows": rows, "source": rel(SCALE_V331), "nativeSource": rel(SCALE_V332_NATIVE)}
 
 
 def sparql_binding_multiset(result: dict) -> Counter:
@@ -388,13 +479,12 @@ def scale_comparison() -> dict:
     successes or failures. Query totals follow the paper's sum-of-medians rule;
     decoding and indexing use separate replicate medians (not a single timed run).
     """
-    root = V331["vcf-bench-3"] / "16_scale_retrieval"
     groups = defaultdict(list)
     references = {}
-    for cell in sorted(root.glob("*__qlever__nt_gz__*")):
+    for cell in sorted(SCALE_V331.glob("*__qlever__nt_gz__*")):
         report = next(cell.glob("out/run_metrics/*/reports/validation/*/summary.json")).parent
         references.setdefault(cell.name.split("__")[0], report)
-    for cell in sorted(root.glob("*__*__core__r*")):
+    for cell in scale_cells():
         scale_id, engine, artifact_id, _, _ = cell.name.split("__")
         artifact = {"nt_gz": "nt.gz"}.get(artifact_id, artifact_id)
         report = next(cell.glob("out/run_metrics/*/reports/validation/*/summary.json")).parent
@@ -419,6 +509,9 @@ def scale_comparison() -> dict:
                 status = "TIMEOUT"
             elif "Connection refused" in error or "Connection reset by peer" in error:
                 status = "ENDPOINT_UNAVAILABLE"
+            elif "endpoint was lost" in error:
+                # v3.3.2: the engine died during this query, and the endpoint was restarted for the next one.
+                status = "CRASHED"
             elif timing["status"] != "PASS":
                 status = "EXECUTION_FAILED"
             else:
@@ -434,6 +527,7 @@ def scale_comparison() -> dict:
             queries.append({"query": q, "label": label, "status": status,
                             "reportedStatus": timing["status"], "answerAgrees": agrees,
                             "seconds": float(timing["wall_seconds"]), "error": error,
+                            "restartSeconds": execution.get("endpointRestartSeconds"),
                             "source": rel(response)})
         groups[(scale_id, engine, artifact)].append({
             "source": rel(report), "status": summary["status"],
@@ -479,7 +573,8 @@ def scale_comparison() -> dict:
                     stages.append({"artifact": artifact, "stage": stage, "seconds": seconds,
                                    "minSeconds": min(values), "maxSeconds": max(values),
                                    "replicates": len(runs), "sources": [r["source"] for r in runs]})
-    return {"cells": cells, "graphs": graphs, "wholeStages": stages, "source": rel(root)}
+    return {"cells": cells, "graphs": graphs, "wholeStages": stages,
+            "source": rel(SCALE_V331), "nativeSource": rel(SCALE_V332_NATIVE)}
 
 
 def qlever_cost_by_size() -> list[dict]:
@@ -1042,6 +1137,20 @@ def facts(d: dict) -> dict[str, str]:
     out["faults"] = f"{scores['queries']['total']:,}"
     out["faultsMissed"] = f"{scores['queries']['total'] - scores['queries']['detected']:,}"
     out["faultClasses"] = words(len(mutation["missedByQueries"]))
+    # The release whose validator produced group E and the complete-graph SHACL run.
+    out["shaclVersion"] = RQ1_VERSION
+    out["rq1Version"] = RQ1_VERSION
+    out["nativeVersion"] = NATIVE_VERSION
+    out["faultsVcfCore"] = words(scores["vcfCore"]["detected"] - scores["queries"]["detected"])
+    out["faultsAgreement"] = words(scores["full"]["detected"] - scores["vcfCore"]["detected"])
+    out["shaclPyshaclMinutes"] = f"{mutation['engines']['pyshaclMinutes']:.1f}"
+    out["shaclQleverMinutes"] = f"{mutation['engines']['qleverMinutes']:.1f}"
+    complete = mutation["complete"]
+    out["completeShaclConstraints"] = str(complete["constraints"])
+    out["completeShaclTriples"] = f"{complete['triples'] / 1e6:.1f}M"
+    out["completeShaclIndexMinutes"] = str(complete["indexMinutes"])
+    out["completeShaclQueryMinutes"] = str(complete["queryMinutes"])
+    out["completeShaclPeakGb"] = f"{complete['peakGb']:.1f}"
     out["shaclMaxTriples"] = millions(v["shacl"]["maxTriples"])
     out["realSample"] = real["sample"]
     out["realRecords"] = f"{real['records']:,}"

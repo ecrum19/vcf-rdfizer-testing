@@ -37,7 +37,7 @@ class SiteDataMatchesThePaper(unittest.TestCase):
         preflight checks assert graph properties and may have no oracle code."""
         groups = {g["id"]: g for g in self.data["queries"]["groups"]}
         self.assertEqual(set(groups), {"validation", "preflight", "usecase", "converters", "regional",
-                                       "shacl-core", "shacl-consistency", "shacl-sparql"})
+                                       "shacl-core", "shacl-consistency", "shacl-sparql", "shacl-agreement"})
         self.assertEqual(len(groups["validation"]["items"]), 13)
         self.assertEqual(len(groups["converters"]["items"]), 8)
         self.assertEqual(len(groups["regional"]["items"]), 5)
@@ -96,16 +96,18 @@ class SiteDataMatchesThePaper(unittest.TestCase):
         files = [len({Path(q["from"][0]["path"]).name for q in item["sparql"]}) for item in preflight]
         self.assertEqual((len(preflight), sum(files)), (8, 14))
         self.assertEqual({k for k, g in groups.items() if g.get("paper")},
-                         {"preflight", "shacl-core", "shacl-consistency", "shacl-sparql"})
+                         {"preflight", "shacl-core", "shacl-consistency", "shacl-sparql", "shacl-agreement"})
 
     def test_every_shape_shows_its_constraints_and_text(self):
-        """Every node shape of the three profiles the validator runs, each with its exact
+        """Every node shape of the four shape files the validator runs, each with its exact
         Turtle text and line range at both releases."""
         groups = {g["id"]: g for g in self.data["queries"]["groups"] if g.get("kind") == "shacl"}
         self.assertEqual({k: len(g["items"]) for k, g in groups.items()},
-                         {"shacl-core": 53, "shacl-consistency": 24, "shacl-sparql": 6})
+                         {"shacl-core": 53, "shacl-consistency": 24, "shacl-sparql": 6, "shacl-agreement": 4})
         for group in groups.values():
-            self.assertEqual([f["rev"] for f in group["file"]], ["v3.1.0", "v3.3.1"])
+            # The agreement constraints are new in v3.3.3, shown at the commit its runs used.
+            expected = ["5a584e1"] if group["id"] == "shacl-agreement" else ["v3.1.0", "v3.3.1"]
+            self.assertEqual([f["rev"] for f in group["file"]], expected)
             for item in group["items"]:
                 self.assertIn(item["label"], item["text"], item["id"])
                 self.assertTrue(item["summary"] and item["constraints"], item["id"])
@@ -162,7 +164,7 @@ class SiteDataMatchesThePaper(unittest.TestCase):
     def test_mutation_scores(self):
         scores = self.data["fidelity"]["mutation"]["scores"]
         self.assertEqual({k: (s["detected"], s["total"]) for k, s in scores.items()},
-                         {"queries": (96, 113), "core": (96, 113), "full": (113, 113)})
+                         {"queries": (96, 113), "core": (96, 113), "vcfCore": (106, 113), "full": (113, 113)})
         missed = self.data["fidelity"]["mutation"]["missedByQueries"]
         self.assertEqual(len(missed), 10)
         self.assertEqual(sum(m["mutations"] for m in missed), 17)
@@ -223,9 +225,9 @@ class SiteDataMatchesThePaper(unittest.TestCase):
     def test_native_timeout_is_not_counted_as_an_answer(self):
         rows = self.data["retrieval"]["scale"]["rows"]
         q5 = next(r for r in rows if r["engine"] == "hdt" and r["query"] == "q05_sample_genotype_counts")
-        self.assertEqual((q5["reportedStatus"], q5["status"], q5["seconds"]), ("PASS", "TIMEOUT", None))
-        self.assertEqual(self.data["facts"]["nativeHdtAnswered"], "four")
-        self.assertEqual(self.data["facts"]["nativeCottasAnswered"], "five")
+        self.assertEqual((q5["reportedStatus"], q5["status"], q5["seconds"]), ("EXECUTION_FAILED", "TIMEOUT", None))
+        self.assertEqual(self.data["facts"]["nativeHdtAnswered"], "seven")
+        self.assertEqual(self.data["facts"]["nativeCottasAnswered"], "ten")
 
     def test_use_case_carriers(self):
         arms = self.data["usecase"]["arms"]
@@ -266,15 +268,22 @@ class SiteDataMatchesThePaper(unittest.TestCase):
                           ("r1000000", "qlever", "hdt"), ("r1000000", "qlever", "cottas")})
         hdt, cottas = [next(c for c in cells if c["scale"] == "r1000000" and c["engine"] == e)
                       for e in ("hdt", "cottas")]
+        # The v3.3.2 rerun: the endpoint restarts after a timeout or crash, so every question has an outcome.
         self.assertEqual([q["status"] for q in hdt["queries"]],
-                         ["PASS"] * 4 + ["TIMEOUT"] + ["ENDPOINT_UNAVAILABLE"] * 8)
+                         ["PASS"] * 4 + ["TIMEOUT"] * 2 + ["PASS"] * 3 + ["TIMEOUT"] * 4)
         self.assertEqual([q["status"] for q in cottas["queries"]],
-                         ["PASS"] * 5 + ["EXECUTION_FAILED"] + ["ENDPOINT_UNAVAILABLE"] * 7)
-        for cell, seconds in ((hdt, 8889.5), (cottas, 751.4)):
+                         ["PASS"] * 5 + ["CRASHED"] + ["PASS"] * 2 + ["CRASHED", "TIMEOUT"] + ["PASS"] * 3)
+        for cell in (hdt, cottas):
+            self.assertEqual(cell["runs"][0]["image"].split("@")[0].rsplit(":", 1)[-1], "3.3.2")
+            failed = [i for i, q in enumerate(cell["queries"]) if q["status"] != "PASS"]
+            restarted = {i for i, q in enumerate(cell["runs"][0]["queries"]) if q["restartSeconds"]}
+            # The restart happens before the next question and is recorded on it.
+            self.assertEqual(restarted, {i + 1 for i in failed if i + 1 < 13})
+        for cell, seconds in ((hdt, 9461.9), (cottas, 1817.0)):
             self.assertAlmostEqual(sum(q["seconds"] for q in cell["queries"] if q["status"] == "PASS"), seconds, delta=0.05)
             self.assertTrue(all(q["answerAgrees"] for r in cell["runs"] for q in r["queries"] if q["status"] == "PASS"))
         self.assertAlmostEqual(hdt["queries"][4]["seconds"], 3600.1, delta=0.05)
-        self.assertAlmostEqual(cottas["queries"][5]["seconds"], 437.3, delta=0.05)
+        self.assertAlmostEqual(cottas["queries"][5]["seconds"], 442.0, delta=0.05)
 
     def test_native_changed_answer_is_not_counted_as_agreement(self):
         """Raw-response equality matters even when the process exit was successful."""
@@ -289,7 +298,7 @@ class SiteDataMatchesThePaper(unittest.TestCase):
         with patch.object(Path, "read_text", changed_answer):
             cells = build_site_data.scale_comparison()["cells"]
         hdt = next(c for c in cells if c["scale"] == "r1000000" and c["engine"] == "hdt")
-        self.assertEqual((hdt["completed"], hdt["queries"][2]["status"]), (3, "MISMATCH"))
+        self.assertEqual((hdt["completed"], hdt["queries"][2]["status"]), (6, "MISMATCH"))
 
     def test_whole_input_costs_follow_paper_aggregation(self):
         comparison = self.data["retrieval"]["scaleComparison"]
@@ -406,6 +415,8 @@ class SiteDataMatchesThePaper(unittest.TestCase):
             "campaignVersion": "v3.1.0", "cells": "143", "questions": "thirteen",
             "comparisonsEqual": "1,006", "comparisons": "1,014", "comparisonsOther": "eight", "faults": "113", "faultsMissed": "17",
             "faultClasses": "ten", "realTriples": "58.2M",
+            "shaclVersion": "v3.3.3", "rq1Version": "v3.3.3", "nativeVersion": "v3.3.2", "faultsVcfCore": "ten", "faultsAgreement": "seven", "completeShaclConstraints": "44",
+            "completeShaclTriples": "657.4M", "completeShaclIndexMinutes": "45", "completeShaclQueryMinutes": "132",
             "genes": "81", "requesters": "three", "cohort": "104", "restrictedGenes": "28",
             "wholeGenomeAgreement": "equals", "wholeGenomeFold": "400", "wholeGenomeIndexMinutes": "46",
             "dataEdits": "three of four", "rdfRules": "72 lines (policy.ttl 41, carriers.rq 31)",

@@ -1801,7 +1801,7 @@
    ],
    "path": "vcf_rdfizer_data/shacl/vcf-core-consistency.shacl.ttl",
    "title": "SHACL shapes: the consistency profile (deeper)",
-   "intro": "Checks that related values agree, for example GT text with ploidy and called alleles, or REF and ALT text with their allele resources. With the core and vocabulary-sparql profiles it forms the full set (--shacl-profile full), run in fault injection on small fixtures only: each constraint is a SPARQL query, which the validator runs on the whole graph, and the cost grows faster than the graph.",
+   "intro": "Checks that related values agree, for example GT text with ploidy and called alleles, or REF and ALT text with their allele resources. With the core and vocabulary-sparql profiles and VCF-RDFizer's agreement constraints it forms the full set (--shacl-profile full). Each constraint is a SPARQL query. Since v3.3.3 each runs once over a QLever index of the whole graph, which validated the complete HG005 VCF. In fault injection the full set ran in pyshacl and on QLever with the same detections.",
    "paper": "one of the two deeper SHACL profiles"
   },
   {
@@ -1814,8 +1814,20 @@
    ],
    "path": "vcf_rdfizer_data/shacl/vcf-core-vocabulary-sparql.shacl.ttl",
    "title": "SHACL shapes: the vocabulary-sparql profile (deeper)",
-   "intro": "Checks properties across a file, such as unique header-line, record and sample indices, unique record IDs, nondecreasing positions within each contig, and that a graph does not mix the expanded and condensed sample representations. Part of the full set, run in fault injection on small fixtures only. The vocabulary keeps these SPARQL constraints apart so that validators without SPARQL support can apply the core profile.",
+   "intro": "Checks properties across a file, such as unique header-line, record and sample indices, unique record IDs, nondecreasing positions within each contig, and that a graph does not mix the expanded and condensed sample representations. Part of the full set. Since v3.3.3, four of these constraints (record order, contig contiguity, duplicate IDs, field cardinality) run as equivalent queries that scale to large graphs, pinned to the published text by digest. The vocabulary keeps these SPARQL constraints apart so that validators without SPARQL support can apply the core profile.",
    "paper": "one of the two deeper SHACL profiles"
+  },
+  {
+   "id": "shacl-agreement",
+   "rq": "RQ1",
+   "kind": "shacl",
+   "tags": [
+    "5a584e1"
+   ],
+   "path": "vcf_rdfizer_data/shacl/vcf-rdfizer-agreement.shacl.ttl",
+   "title": "SHACL shapes: VCF-RDFizer's agreement constraints (full profile)",
+   "intro": "Four SPARQL constraints added in v3.3.3 for derived values no VCF Core shape reads: an allele's kind against its text, the contig count against the ##contig lines, a Number=A or Number=R value item against the allele its position names, and the phasing status against the GT text. Each follows the converter's own rule, so a correct conversion cannot fail it. Fault injection showed that nothing checked these values, and these constraints detect the seven query-missed faults that VCF Core's shapes do not. Shown at the commit the v3.3.3 runs used.",
+   "paper": "VCF-RDFizer's four agreement constraints"
   },
   {
    "id": "usecase",

@@ -95,7 +95,7 @@ function table(columns, rows) {
 
 const ARTIFACT_LABEL = { "nt.gz": "N-Triples.gz", hdt: "HDT", cottas: "COTTAS" };
 const SCALE_OUTCOME = {
-  PASS: "Answer agrees", TIMEOUT: "Timeout", EXECUTION_FAILED: "Execution failed",
+  PASS: "Answer agrees", TIMEOUT: "Timeout", CRASHED: "Engine crashed", EXECUTION_FAILED: "Execution failed",
   ENDPOINT_UNAVAILABLE: "Endpoint unavailable", NOT_RUN: "Not run", MISMATCH: "Answer differs", MIXED: "Mixed outcomes",
 };
 const scalePath = (cell) => cell.engine === "qlever" ? `QLever ← ${ARTIFACT_LABEL[cell.artifact]}` : `Native ${ARTIFACT_LABEL[cell.artifact]}`;
@@ -106,7 +106,7 @@ function scaleQueryRows() {
     graph: scaleGraph(cell), path: scalePath(cell), replicates: cell.replicates,
     completed: cell.completed == null ? "Not run" : `${cell.completed}/${cell.total}`,
     question: q.label.split(" ")[0], outcome: SCALE_OUTCOME[q.status] || q.status,
-    symbol: { PASS: "✓", TIMEOUT: "T", EXECUTION_FAILED: "×", ENDPOINT_UNAVAILABLE: "–", NOT_RUN: "·" }[q.status] || "?",
+    symbol: { PASS: "✓", TIMEOUT: "T", CRASHED: "×", EXECUTION_FAILED: "×", ENDPOINT_UNAVAILABLE: "–", NOT_RUN: "·" }[q.status] || "?",
   })));
 }
 const archivedQueryLink = (r) => r.sources.length
@@ -118,19 +118,20 @@ const archivedQueryLink = (r) => r.sources.length
 const CHARTS = {
   mutationScores: {
     title: "Detection of injected faults by validation layer",
-    help: "{faults} targeted changes to coordinates, alleles, filters, metadata, phasing, sample indexes and relationships were injected into a converted graph. Bars give the number detected by the source-comparison queries alone, with the default SHACL profile, and with all shape profiles.",
+    help: "{faults} targeted changes to coordinates, alleles, filters, metadata, phasing, sample indexes and relationships were injected into a converted graph. Bars give the number detected by the source-comparison queries alone, with the default SHACL profile, with VCF Core's full profile, and with the full profile including VCF-RDFizer's four agreement constraints. A shape detects a fault only when it reports a violation the uncorrupted control graph does not.",
     rows: () => {
       const s = D.fidelity.mutation.scores;
       return [
         { layer: "Source-comparison queries", detected: s.queries.detected, total: s.queries.total },
         { layer: "Queries and default SHACL profile", detected: s.core.detected, total: s.core.total },
-        { layer: "Queries and all shape profiles", detected: s.full.detected, total: s.full.total },
+        { layer: "Queries and VCF Core's full profile", detected: s.vcfCore.detected, total: s.vcfCore.total },
+        { layer: "Queries and the full profile", detected: s.full.detected, total: s.full.total },
       ];
     },
     columns: [{ key: "layer", label: "Layer" }, { key: "detected", label: "Detected", num: true }, { key: "total", label: "Injected", num: true }],
     spec(t, rows) {
       return {
-        data: { values: rows }, height: 120,
+        data: { values: rows }, height: 160,
         encoding: {
           y: { field: "layer", type: "nominal", sort: null, title: null },
           x: { field: "detected", type: "quantitative", scale: { domain: [0, rows[0].total] }, title: "Faults detected" },
@@ -147,11 +148,12 @@ const CHARTS = {
 
   mutationClasses: {
     title: "The {faultClasses} mutation classes not detected by the source-comparison queries",
-    help: "Each row is a mutation class that the source-comparison queries do not detect. Cells give the number of its mutations detected by each shape profile. The default profile checks cardinality and datatypes and detects none of them; the full profile set adds uniqueness and value-agreement constraints.",
-    caption: "The full profile set requires self-joins over the graph; {campaignVersion} applies it only on request and only to small inputs.",
+    help: "Each row is a mutation class that the source-comparison queries do not detect. Cells give the number of its mutations detected by each shape profile. The default profile checks cardinality and datatypes and detects none of them. VCF Core's full profile adds uniqueness and value-agreement constraints. VCF-RDFizer {shaclVersion} adds four constraints for derived values no VCF Core shape reads: allele kind, contig count, per-allele value links and phasing status.",
+    caption: "Since {shaclVersion} the full profile's SPARQL constraints run once each over a QLever index, so the profile has no graph-size limit.",
     rows: () => D.fidelity.mutation.missedByQueries.flatMap((m) => [
       { class: m.class.replace(/_/g, " "), profile: "Default profile", caught: m.core, mutations: m.mutations },
-      { class: m.class.replace(/_/g, " "), profile: "All shape profiles", caught: m.full, mutations: m.mutations },
+      { class: m.class.replace(/_/g, " "), profile: "VCF Core full profile", caught: m.vcfCore, mutations: m.mutations },
+      { class: m.class.replace(/_/g, " "), profile: "Full profile", caught: m.full, mutations: m.mutations },
     ]),
     columns: [{ key: "class", label: "Mutation class" }, { key: "profile", label: "Shape profile" }, { key: "caught", label: "Detected", num: true }, { key: "mutations", label: "Mutations", num: true }],
     spec(t, rows) {
@@ -160,7 +162,7 @@ const CHARTS = {
         transform: [{ calculate: "datum.caught / datum.mutations", as: "share" }],
         encoding: {
           y: { field: "class", type: "nominal", title: null },
-          x: { field: "profile", type: "nominal", title: null, sort: ["Default profile", "All shape profiles"], axis: { orient: "top", labelAngle: 0 } },
+          x: { field: "profile", type: "nominal", title: null, sort: ["Default profile", "VCF Core full profile", "Full profile"], axis: { orient: "top", labelAngle: 0 } },
           tooltip: [{ field: "class", title: "Mutation class" }, { field: "profile", title: "Shape profile" }, { field: "caught", title: "Detected" }, { field: "mutations", title: "Mutations" }],
         },
         layer: [
@@ -580,7 +582,7 @@ const CHARTS = {
   scaleCompletion: {
     title: "Same questions, different engines: completion at scale",
     help: "Each cell is one of the {questions} source-comparison questions. QLever cells combine all recorded replicates: an answer must match the source VCF in every run. Completed native answers are checked against the source-verified QLever answers. Native means Comunica over HDT or COTTAS (DuckDB). Hover for timings and open the table for raw responses.",
-    caption: "QLever decodes each input to N-Triples and builds its own index; native engines query the compressed stores directly. QLever: {scaleQleverRuns} runs per tested path; native engines: {scaleNativeRuns} each. A dash means the endpoint became unavailable; a dot means not run. The full validation suite was omitted.",
+    caption: "QLever decodes each input to N-Triples and builds its own index; native engines query the compressed stores directly. QLever: {scaleQleverRuns} runs per tested path; native engines: {scaleNativeRuns} each, with the endpoint restarted after a timeout or crash so that every question has its own outcome. A dot means not run. The full validation suite was omitted.",
     ownWidth: true,
     rows: scaleQueryRows,
     columns: [{ key: "graph", label: "Graph" }, { key: "path", label: "Engine ← input" },
@@ -591,7 +593,7 @@ const CHARTS = {
       const questions = [...new Set(rows.map((r) => r.question))];
       const paths = [...new Set(rows.map((r) => r.path))];
       const outcomes = Object.values(SCALE_OUTCOME).filter((o) => rows.some((r) => r.outcome === o));
-      const colors = { "Answer agrees": t.series[0], Timeout: t.series[3], "Execution failed": t.series[1],
+      const colors = { "Answer agrees": t.series[0], Timeout: t.series[3], "Engine crashed": t.series[1], "Execution failed": t.series[1],
         "Endpoint unavailable": t.context, "Not run": t.grid, "Answer differs": t.series[1], "Mixed outcomes": t.series[3] };
       return {
         data: { values: rows }, spacing: 20,
@@ -622,9 +624,9 @@ const CHARTS = {
 
   nativeQueryCosts: {
     title: "Time per question at {midTriples} triples",
-    help: "Same HG005 subset and same questions on vcf-bench-3. QLever points are medians with the replicate range; native engines have {scaleNativeRuns} run each, with a Node heap setting of {scaleNativeHeapMb} MB. Timeouts and failed executions show time spent without a complete answer. Indexing and decoding are excluded. Requests to an already unavailable endpoint are omitted from this timing plot.",
-    caption: "Circles are completed, agreeing answers; triangles are unsuccessful executions. HDT reaches the per-query time limit; COTTAS stops when its engine crashes. Subsequent questions have no usable endpoint. Partial native workloads must not be compared with a full-workload total.",
-    rows: () => scaleQueryRows().filter((r) => r.scale === "r1000000" && ["PASS", "TIMEOUT", "EXECUTION_FAILED", "MISMATCH"].includes(r.status))
+    help: "Same HG005 subset and same questions on vcf-bench-3. QLever points are medians with the replicate range; native engines have {scaleNativeRuns} run each, with a Node heap setting of {scaleNativeHeapMb} MB. Timeouts and crashes show time spent without a complete answer. Indexing, decoding and endpoint restarts are excluded.",
+    caption: "Circles are completed, agreeing answers; triangles are unsuccessful executions. HDT reaches the per-query time limit on six questions. COTTAS runs out of memory on two and reaches the limit on one. The endpoint was restarted after each, so the next question still ran. Partial native workloads must not be compared with a full-workload total.",
+    rows: () => scaleQueryRows().filter((r) => r.scale === "r1000000" && ["PASS", "TIMEOUT", "CRASHED", "EXECUTION_FAILED", "MISMATCH"].includes(r.status))
       .map((r) => ({ ...r, completion: r.status === "PASS" ? "Answered" : "No complete answer" })),
     columns: [{ key: "label", label: "Question" }, { key: "path", label: "Engine ← input" },
       { key: "outcome", label: "Outcome" }, { key: "seconds", label: "Elapsed", num: true, format: (v) => secs(v) },
@@ -777,7 +779,7 @@ function renderKpis() {
     .filter((o) => o.tool === "vcf-rdfizer" && o.question === q.id).every((o) => o.status === "PASS")).length;
   const kpis = [
     ["RQ1", `${num(v.comparisons.PASS)} / ${num(applicableComparisons(v))}`, fill("applicable SPARQL results agreed exactly with their source-derived counterparts; {comparisonsOther} more verified not applicable")],
-    ["RQ1", `${m.queries.detected} · ${m.core.detected} · ${m.full.detected}`, `of ${m.full.total} injected faults detected: source-comparison queries · with the default SHACL profile · with all shape profiles`],
+    ["RQ1", `${m.queries.detected} · ${m.core.detected} · ${m.full.detected}`, `of ${m.full.total} injected faults detected: source-comparison queries · with the default SHACL profile · with the full profile`],
     ["RQ2", `${agreeing} / ${arms.length} scenarios`, "with identical requester-specific match sets from the RDF and conventional workflows"],
     ["RQ3", `${ownPassed} / ${D.converters.questions.length}`, fill("content questions matched the source-derived oracle on both inputs; {converterAllPass} was the only converter to match all")],
     ["RQ3", `${millions(largest)} triples`, "largest graph queried; QLever query time remained approximately linear in graph size"],
@@ -800,7 +802,10 @@ function renderEvidence() {
     { check: "N-Triples syntax (rapper)", passed: `${num(v.rapper.PASS ?? 0)} / ${num(total(v.rapper))}`, what: "The serialization parses as N-Triples" },
     { check: `Source-comparison queries (${D.facts.qRange})`, passed: `${num(v.comparisons.PASS)} / ${num(applicableComparisons(v))}`, what: fill("Applicable normalized answers agree; {comparisonsOther} further genotype comparisons are verified not applicable") },
     { check: "Internal consistency", passed: `${num(v.invariants.PASS)} / ${num(total(v.invariants))}`, what: "For example, transitions plus transversions equal biallelic SNVs" },
-    { check: "Engines per validation run", passed: Object.entries(v.enginesAnswering).map(([k, n]) => `${n} runs with ${k}`).join("; "), what: "Every answering engine agrees; multiple-engine runs test agreement across engines" },
+    { check: "Engines per validation run", passed: Object.entries(v.enginesAnswering).map(([k, n]) => `${n} runs with ${k}`).join("; "),
+      what: "Every answering engine agrees; multiple-engine runs test agreement across engines" +
+        Object.entries(v.preflightEngineFailures || {}).map(([engine, n]) =>
+          `. In ${num(n)} runs, ${engine === "cottas" ? "COTTAS" : engine} answered every query but timed out on one preflight check`).join("") },
     { check: "Default SHACL shapes", passed: `${v.shacl.validations} runs; ${v.shacl.violations} violations`, what: `On graphs up to ${D.facts.shaclMaxTriples} triples; ${secs(v.shacl.seconds[0])}–${secs(v.shacl.seconds[1])} per run` },
   ];
   document.getElementById("evidenceTable").innerHTML = table(
@@ -814,7 +819,7 @@ function renderEvidence() {
   const verdict = (s) => `<span class="status ${s === "PASS" ? "pass" : "fail"}">${esc(s === "PASS" ? "equal" : "mismatch")}</span>`;
   const sh = real.shacl;
   document.getElementById("realGenomeTable").innerHTML =
-    `<p class="table-meta">${num(real.triples)} triples, queried on QLever with the ${esc(D.facts.useCaseVersion)} validator. ` +
+    `<p class="table-meta">${num(real.triples)} triples, queried on QLever with the ${esc(D.facts.rq1Version)} validator. ` +
     `Default shapes: ${num(sh.batches)} record batches (${sh.minutes} min), ${num(sh.violations)} violations and ${num(sh.advisories)} non-blocking recommendations.</p>` +
     table([{ key: "query", label: "Question", format: (q) => pretty(q) },
       { key: "status", label: "SPARQL result and source-derived answer", html: (r) => verdict(r.status) }], real.queries);
@@ -826,8 +831,9 @@ function renderEvidence() {
     { key: "replicates", label: "Runs", num: true },
     { key: "passed", label: "Queries agreeing in every run", format: (v, r) => `${v} / ${r.total}`, num: true },
   ], large.rows);
-  const sources = [real.source, large.source, ...Object.values(D.fidelity.mutation.scores).map((s) => s.source)];
-  document.getElementById("fidelitySource").innerHTML = `Sources: the core benchmark's validation and compression reports; ` +
+  const sources = [...new Set([real.source, large.source, ...Object.values(D.fidelity.mutation.scores).map((s) => s.source), D.fidelity.mutation.complete.source])];
+  document.getElementById("fidelitySource").innerHTML = `Sources: the ${esc(v.version)} rerun's validation reports (<a href="https://github.com/ecrum19/vcf-rdfizer-testing/tree/main/${esc(v.source)}"><code>${esc(v.source)}</code></a>) ` +
+    `and decoding checks (${v.decodeSources.map((s) => `<a href="https://github.com/ecrum19/vcf-rdfizer-testing/tree/main/${esc(s)}"><code>${esc(s)}</code></a>`).join(", ")}); ` +
     sources.map((source) => `<a href="https://github.com/ecrum19/vcf-rdfizer-testing/tree/main/${esc(source)}"><code>${esc(source)}</code></a>`).join("; ") + ".";
 }
 
@@ -1467,7 +1473,8 @@ async function main() {
   renderHosts();
   document.getElementById("retrievalSource").textContent = "Sources: 18_converter_comparison; 04_scaling_records, " +
     "03_sample_representation, 01_storage_mode and 05_corpus_breadth, through scripts/figure_data.py; 13_query_cost and the " +
-    "N-Triples-only rerun (vcf-bench-2/nt-only); 14_regional_access and 16_scale_retrieval from the v3.3.1 rerun.";
+    "N-Triples-only rerun (vcf-bench-2/nt-only); 14_regional_access and 16_scale_retrieval from the v3.3.1 rerun, " +
+    "with the native Comunica cells of 16_scale_retrieval from the v3.3.2 rerun (vcf-bench-3/v332-comunica).";
   wireModal();
   wireQueryCatalogs();
   wirePolicyView();
