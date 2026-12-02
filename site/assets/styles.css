@@ -163,21 +163,33 @@ summary:hover > .anchor-link, h3:hover > .anchor-link, .anchor-link:focus-visibl
 .section-intro { color: var(--muted); margin: 0.5rem 0 0.8rem; }
 .subhead { margin: 1rem 0 0.4rem; font-size: 1.05rem; }
 
+/* Six cards: three per row on a wide screen, two on a tablet, one on a phone. */
 .kpi-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 0.7rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
 }
+@media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .kpi-grid { grid-template-columns: minmax(0, 1fr); } }
 .kpi {
+  display: flex; flex-direction: column; gap: 0.35rem;
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 0.75rem 0.9rem;
+  padding: 0.85rem 1rem 0.9rem;
   box-shadow: var(--shadow);
 }
-.kpi .kpi-tag { color: var(--faint); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 0.2rem; }
-.kpi .value { font-size: 1.6rem; font-weight: 700; line-height: 1.1; }
-.kpi .label { color: var(--muted); font-size: 0.88rem; margin-top: 0.2rem; }
+.kpi p { margin: 0; }
+.kpi-head { display: flex; align-items: center; gap: 0.5rem; }
+.kpi-head .rq-tag { min-width: 0; font-size: 0.72rem; padding: 0.05rem 0.4rem; }
+.kpi-name { color: var(--muted); font-size: 0.86rem; font-weight: 600; }
+.kpi-value { font-size: 1.75rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.kpi-unit { font-size: 1rem; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+.kpi-note { color: var(--muted); font-size: 0.9rem; line-height: 1.4; }
+.kpi-breakdown { margin: 0.1rem 0 0; display: grid; gap: 0.15rem; font-size: 0.86rem; }
+.kpi-breakdown div { display: flex; justify-content: space-between; gap: 0.75rem; border-top: 1px solid var(--grid); padding-top: 0.15rem; }
+.kpi-breakdown dt { color: var(--muted); }
+.kpi-breakdown dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
 
 .chart-grid {
   display: grid;
