@@ -13,12 +13,13 @@ section (`#rq1-checks`, which the paper links to).
 Groups:
 
 - **validation**: Q1–Q13, run in every validation run. VCF-RDFizer v3.1.0 for the core benchmark, v3.3.1 for later runs. Q11 and the oracle behind Q9 and Q10 differ between the two releases, and both versions are shown.
-- **preflight**: the integrity checks run before the comparisons.
-- **shacl-core**, **shacl-consistency**, **shacl-sparql**: the three SHACL profiles. Each names one shapes file
+- **preflight**: the structural validator's preflight checks, run before the comparisons.
+- **shacl-core**, **shacl-consistency**, **shacl-sparql**, **shacl-agreement**: the default SHACL shapes and the three sets of
+  SHACL-SPARQL constraints. Each names one shapes file
   in `notes.json` rather than listing items; the script turns every node shape in it into an item with its
   exact Turtle text and its constraints in words, and refuses to write if the shapes it cut out do not add up
-  to the file's graph. The default (`core`) profile runs whenever shapes are enabled; `full` adds the other
-  two. The shapes are identical in v3.1.0 and v3.3.1.
+  to the file's graph. The default profile (`core`) applies the default shapes whenever shapes are enabled. The full SHACL
+  profile (`full`) adds the 44 SHACL-SPARQL constraints. The shapes are identical in v3.1.0 and v3.3.1.
 - **usecase**: the linked workflow's carriers and rare-variant queries. The comparator is the conventional workflow.
 - **converters**: Q1–Q8 ported to each converter's vocabulary (experiment 18).
 - **regional**: R1–R5 and the VCF-side readers (experiment 14).

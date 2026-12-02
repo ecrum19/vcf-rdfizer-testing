@@ -99,7 +99,7 @@ const SCALE_OUTCOME = {
   ENDPOINT_UNAVAILABLE: "Endpoint unavailable", NOT_RUN: "Not run", MISMATCH: "Answer differs", MIXED: "Mixed outcomes",
 };
 const scalePath = (cell) => cell.engine === "qlever" ? `QLever ← ${ARTIFACT_LABEL[cell.artifact]}` : `Native ${ARTIFACT_LABEL[cell.artifact]}`;
-const scaleGraph = (cell) => `${cell.scale === "whole" ? "Complete HG005" : "HG005 subset"} · ${num(cell.records)} records · ${millions(cell.triples)} triples`;
+const scaleGraph = (cell) => `${cell.scale === "whole" ? "Complete HG005 VCF" : "HG005 slice"} · ${num(cell.records)} records · ${millions(cell.triples)} triples`;
 function scaleQueryRows() {
   return D.retrieval.scaleComparison.cells.flatMap((cell) => cell.queries.map((q) => ({
     ...q, scale: cell.scale, engine: cell.engine, artifact: cell.artifact,
@@ -147,15 +147,15 @@ const CHARTS = {
   },
 
   mutationClasses: {
-    title: "The {faultClasses} mutation classes not detected by the source-comparison queries",
-    help: "Each row is a mutation class that the source-comparison queries do not detect. Cells give the number of its mutations detected by each set of shapes. The default SHACL shapes check cardinality and datatypes and detect none of them. All vcfcv shapes add the vcfcv SHACL-SPARQL constraints for value agreement, index uniqueness and record order. The full SHACL profile adds VCF-RDFizer's four agreement constraints ({shaclVersion}) for derived values no vcfcv shape reads: allele kind, contig count, per-allele value links and phasing status.",
+    title: "The {faultClasses} fault classes not detected by the source-comparison queries",
+    help: "Each row is a fault class that the source-comparison queries do not detect. Cells give the number of its faults detected by each set of shapes. The default SHACL shapes check cardinality and datatypes and detect none of them. All vcfcv shapes add the vcfcv SHACL-SPARQL constraints for value agreement, index uniqueness and record order. The full SHACL profile adds VCF-RDFizer's four agreement constraints ({shaclVersion}) for derived values no vcfcv shape reads: allele kind, contig count, per-allele value links and phasing status.",
     caption: "In {shaclVersion}, the SHACL-SPARQL constraints run once each over a QLever index, so they have no graph-size limit.",
     rows: () => D.fidelity.mutation.missedByQueries.flatMap((m) => [
       { class: m.class.replace(/_/g, " "), profile: "Default SHACL shapes", caught: m.core, mutations: m.mutations },
       { class: m.class.replace(/_/g, " "), profile: "All vcfcv shapes", caught: m.vcfCore, mutations: m.mutations },
       { class: m.class.replace(/_/g, " "), profile: "Full SHACL profile", caught: m.full, mutations: m.mutations },
     ]),
-    columns: [{ key: "class", label: "Mutation class" }, { key: "profile", label: "Shape profile" }, { key: "caught", label: "Detected", num: true }, { key: "mutations", label: "Mutations", num: true }],
+    columns: [{ key: "class", label: "Fault class" }, { key: "profile", label: "Shapes" }, { key: "caught", label: "Detected", num: true }, { key: "mutations", label: "Faults", num: true }],
     spec(t, rows) {
       return {
         data: { values: rows }, height: 300,
@@ -163,7 +163,7 @@ const CHARTS = {
         encoding: {
           y: { field: "class", type: "nominal", title: null },
           x: { field: "profile", type: "nominal", title: null, sort: ["Default SHACL shapes", "All vcfcv shapes", "Full SHACL profile"], axis: { orient: "top", labelAngle: 0 } },
-          tooltip: [{ field: "class", title: "Mutation class" }, { field: "profile", title: "Shape profile" }, { field: "caught", title: "Detected" }, { field: "mutations", title: "Mutations" }],
+          tooltip: [{ field: "class", title: "Fault class" }, { field: "profile", title: "Shapes" }, { field: "caught", title: "Detected" }, { field: "mutations", title: "Faults" }],
         },
         layer: [
           { mark: { type: "rect", stroke: t.surface, strokeWidth: 2, cornerRadius: 3 },
@@ -624,7 +624,7 @@ const CHARTS = {
   scaleCompletion: {
     title: "Same questions, different engines: completion at scale",
     help: "Each cell is one of the {questions} source-comparison questions. QLever cells combine all recorded replicates: an answer must match the source VCF in every run. Completed native answers are checked against the source-verified QLever answers. Native means Comunica over HDT or COTTAS (DuckDB). Hover for timings and open the table for raw responses.",
-    caption: "QLever decodes each input to N-Triples and builds its own index; native engines query the compressed stores directly. QLever: {scaleQleverRuns} runs per tested path; native engines: {scaleNativeRuns} each, with the endpoint restarted after a timeout or crash so that every question has its own outcome. A dot means not run. The full validation suite was omitted.",
+    caption: "QLever decodes each input to N-Triples and builds its own index, and native engines query the compressed stores directly. QLever ran {scaleQleverRuns} runs per tested path and the native engines {scaleNativeRuns} each, with the endpoint restarted after a timeout or crash so that every question has its own outcome. A dot means not run. The preflight checks and SHACL shapes were omitted.",
     ownWidth: true,
     // QLever was run on the 1M-record subset from N-Triples only, by design: HDT and COTTAS
     // inputs to QLever were measured on the complete VCF. Those two never-run paths are left
@@ -672,7 +672,7 @@ const CHARTS = {
 
   nativeQueryCosts: {
     title: "Time per question at {midTriples} triples",
-    help: "Same HG005 subset and same questions on vcf-bench-3. QLever points are medians with the replicate range; native engines have {scaleNativeRuns} run each, with a Node heap setting of {scaleNativeHeapMb} MB. Timeouts and crashes show time spent without a complete answer. Indexing, decoding and endpoint restarts are excluded.",
+    help: "Same HG005 slice and same questions on vcf-bench-3. QLever points are medians with the replicate range, and native engines have {scaleNativeRuns} run each, with a Node heap setting of {scaleNativeHeapMb} MB. Timeouts and crashes show time spent without a complete answer. Indexing, decoding and endpoint restarts are excluded.",
     caption: "Circles are completed, agreeing answers; triangles are unsuccessful executions. HDT reaches the per-query time limit on six questions. COTTAS runs out of memory on two and reaches the limit on one. The endpoint was restarted after each, so the next question still ran. Partial native workloads must not be compared with a full-workload total.",
     rows: () => scaleQueryRows().filter((r) => r.scale === "r1000000" && ["PASS", "TIMEOUT", "CRASHED", "EXECUTION_FAILED", "MISMATCH"].includes(r.status))
       .map((r) => ({ ...r, completion: r.status === "PASS" ? "Answered" : "No complete answer" })),
@@ -705,7 +705,7 @@ const CHARTS = {
   },
 
   wholeArtifactCosts: {
-    title: "Complete HG005: decoding, indexing and QLever queries",
+    title: "Complete HG005 VCF: decoding, indexing and QLever queries",
     help: "Same complete VCF and same {questions} queries, with each input format decoded to N-Triples before QLever indexing. Decoding and index construction are medians across the recorded runs; query time is the sum of per-question medians, as in the supplementary table. The stacked length is the sum of these summaries, not an observed single-run total. The table also gives each stage's observed run range.",
     caption: "Input format mainly changes decoding cost. Indexed query totals differ by only {artifactSpread}. These times start from existing RDF artifacts and exclude their original construction, source-VCF parsing and other validation overhead.",
     rows: () => D.retrieval.scaleComparison.wholeStages.map((r) => ({ ...r, input: ARTIFACT_LABEL[r.artifact], minutes: r.seconds / 60 })),

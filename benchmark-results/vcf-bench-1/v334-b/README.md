@@ -1,4 +1,4 @@
-# RQ1 group B decode check with VCF-RDFizer v3.3.4 (vcf-bench-1)
+# RQ1 group B, artifact decoding, with VCF-RDFizer v3.3.4 (vcf-bench-1)
 
 Run 2026-11-30 in `~/vrdev-test/v334-b` on vcf-bench-1.
 

@@ -34,13 +34,17 @@ N-Triples-only rerun, which used v3.1.0.
 
 The evidence is VCF-RDFizer's validation layer, run against graphs whose
 correct content is known from the source VCF:
-- **Source comparison.** Thirteen SPARQL queries (Q1–Q13) are answered from the
-  graph and again, independently, from the VCF with cyvcf2 (and bcftools for
-  exact FILTER text). Answers must be equal after normalization. Fourteen
-  preflight checks run first. Table S5 defines the queries.
-- **Structural validation.** SHACL shapes check structure the queries do not
-  observe: the default profile (cardinality, datatypes) and two deeper profiles
-  (uniqueness, value agreement).
+- **Content validator.** Thirteen source-comparison queries (Q1–Q13) are answered
+  from the graph and again, independently, from the VCF by the oracle (cyvcf2, and
+  bcftools for exact FILTER text). Answers must be equal after normalization.
+  Table S5 defines the queries.
+- **Structural validator.** Checks of the graph itself, which the queries do not
+  observe: fourteen preflight checks (SPARQL queries, run first), the default SHACL
+  shapes (53 *vcfcv* node shapes, cardinality and datatypes) and the 44
+  SHACL-SPARQL constraints (value agreement, index uniqueness and record order,
+  and VCF-RDFizer's four agreement constraints). The default profile (`core`)
+  applies the default shapes, and the full SHACL profile (`full`) adds the
+  SHACL-SPARQL constraints.
 - **Engines.** QLever, which builds its own index from the decoded graph, and
   three Comunica engines: over N-Triples, over HDT, and over COTTAS through a
   DuckDB-backed engine.
@@ -101,8 +105,8 @@ coordinates, alleles, filters, metadata, phasing, sample indexes and
 relationships. Two controls must still pass. It counts which corruptions each
 layer detects:
 - **Queries only:** `08`'s `mutation_score` cell.
-- **Queries and all three shape profiles:** `08`'s `mutation_score__shacl_full`.
-- **Queries and the default profile:** a rerun outside the core benchmark on
+- **Queries and the full SHACL profile:** `08`'s `mutation_score__shacl_full`.
+- **Queries and the default SHACL shapes:** a rerun outside the core benchmark on
   vcf-bench-2, with the same release (`review-runs/mutation__core`, with a
   queries-only control, `mutation__none`).
 
@@ -530,7 +534,7 @@ tool's command line has no mode for it. They ran from the v3.3.1 rerun:
     once each, under a one-hour ceiling per query.
 
 **Analysis.**
-- **The thirteen core queries, without SHACL.** Each cell reports
+- **The thirteen source-comparison queries, without preflight checks or SHACL.** Each cell reports
   `TIMING_ONLY` instead of a validation verdict, but every answer is still
   compared with cyvcf2 (`answersAgree`).
 - **Query time and setup are reported separately.** Setup is index build and

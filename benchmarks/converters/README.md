@@ -32,7 +32,7 @@ Each question gets one of these outcomes:
 The script refuses to run when a question in scope has neither a query nor a recorded reason, so a
 missing port cannot be reported as a missing capability.
 
-**Why Q01–Q08 only.** The validator asks 13 questions. Q09 and Q10 count the VCF Core predicates
+**Why Q01–Q08 only.** The validator asks 13 questions. Q09 and Q10 count the *vcfcv* predicates
 and classes, and Q11–Q13 hash VCF-RDFizer's own record IRIs into their digests. None of the five has
 a counterpart in another vocabulary. Q01–Q08 ask about the VCF's content: record density, variant
 shape, Ti/Tv, FILTER values, genotype classes, AC/AN from genotypes, file metadata, and header lines.

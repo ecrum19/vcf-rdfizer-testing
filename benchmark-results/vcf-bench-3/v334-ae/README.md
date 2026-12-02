@@ -31,12 +31,12 @@ runs `run_v334_ae.sh`, whose `preflight.sh` checks everything again before any s
 
 | Stage | Group | What |
 | --- | --- | --- |
-| `groupE` | E | The release's mutation harness: queries only, + core shapes, + full profile on pyshacl, + full profile on QLever |
+| `groupE` | E | The release's fault-injection harness: queries only, + default SHACL shapes, + full SHACL profile on pyshacl, + full SHACL profile on QLever |
 | `consumer_wgs` | C | NG131FQA1I, first 250,000 records, converted and validated with the reported command |
 | `bridge` | | 100,000 HG005 records converted with v3.3.4; sorted triples compared with v3.1.0's (`661578e7…`) |
 | `scale_retrieval` | D | `16_scale_retrieval.sh` on the reported v3.1.0 graphs in `~/vcf-rdfizer-testing/scale_store` (read only): QLever from N-Triples, HDT and COTTAS on the complete graph, and from N-Triples on 1M records, 3 reps each |
 | `comunica_native` | D | `16_scale_retrieval.sh r1000000` with `BM_SCALE_CELLS="hdt:hdt cottas:cottas"`, 1 rep, 24 GB Node heap: the v3.3.2 rerun's cells, now with v3.3.4 |
-| `complete_shacl` | E | The full profile's 44 SPARQL constraints on the complete HG005 graph (`complete_sparql.py`, QLever 20 GB) |
+| `complete_shacl` | E | The full SHACL profile's 44 SHACL-SPARQL constraints on the complete HG005 VCF's graph (`complete_sparql.py`, QLever 20 GB) |
 | `core_<NN>` | A | The five families behind A's 78 validation runs (`00` environment, `09 11 12 13 06`), run with `run_all.sh biomedsem <NN>`: converted and validated with v3.3.4 |
 
 Group B runs separately on vcf-bench-1 and vcf-bench-2 (`~/vrdev-test/v334-b`): each of the
@@ -74,7 +74,7 @@ complete-graph cells (55,579 entries: 0 added, 0 removed, 0 changed).
 
 | Stage | Group | v3.3.4 result | Earlier result |
 | --- | --- | --- | --- |
-| `core_<NN>` | A | 78 validation runs. 77 PASS and 1 `EXECUTION_FAILED` in the first attempt (below). With that run counted through its first rerun: 1,006 of 1,014 query comparisons equal and the other 8 not applicable (no genotypes), 1,160/1,160 invariants, 78/78 rapper checks, 0 default-shape violations in 60 runs, and all engines agree in the 25 four-engine runs. The missing-token preflight on COTTAS took 25–32 s in the 16 equivalence runs | v3.3.3: 72 PASS, 6 MISMATCH (that preflight timed out on COTTAS). v3.1.0: 78/78, 1,006 equal |
+| `core_<NN>` | A | 78 validation runs. 77 PASS and 1 `EXECUTION_FAILED` in the first attempt (below). With that run counted through its first rerun: 1,006 of 1,014 query comparisons equal and the other 8 not applicable (no genotypes), 1,160/1,160 internal consistency checks, 78/78 N-Triples syntax checks (rapper), 0 default-shape violations in 60 runs, and all engines agree in the 25 four-engine runs. The missing-token preflight on COTTAS took 25–32 s in the 16 equivalence runs | v3.3.3: 72 PASS, 6 MISMATCH (that preflight timed out on COTTAS). v3.1.0: 78/78, 1,006 equal |
 | `groupE` | E | 96, 96 and 113 of 113 faults (queries, default shapes, full SHACL profile), and 106 with all vcfcv shapes. pyshacl 25.9 min, QLever 9.4 min. Condensed control passes, expanded control fails only `GenotypeAlleleAgreementShape` (the haploid phase indicator) | same detections (v3.3.3: 27.2 and 9.8 min) |
 | `consumer_wgs` | C | PASS, 13/13, 58,231,176 triples, SHACL in 117 batches, 0 violations, 46 recommendations, 86 min, available memory at least 19.9 GB | same (v3.3.3: 87 min, 20.0 GB) |
 | `bridge` | | 100,000 HG005 records: 17,098,746 sorted triples, sha256 `661578e7…94ed`, equal to v3.1.0 | equal |
@@ -96,7 +96,7 @@ worker had crashed twice on the runner's service-description request (`[400] …
 serialized`, then `ERR_HTTP_HEADERS_SENT`). The runner restarted the endpoint and the remaining
 queries ran, but the run stopped before its answers were compared. The same run passed with v3.3.3.
 `run_v334_rerun09.sh` ran it 3 more times with the same command: each passed in about 35 s, with
-13/13 comparisons, 15/15 invariants, SHACL and no endpoint error. The results site and the paper
+13/13 comparisons, 15/15 internal consistency checks, SHACL and no endpoint error. The results site and the paper
 count this run through its first rerun, and say so.
 
 **Not part of RQ1.** `09_awkward_inputs/link__rsid-dbsnp` and `link__gene-demo` exited 1 because

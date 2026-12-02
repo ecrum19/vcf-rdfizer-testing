@@ -39,7 +39,7 @@ tool commit and image digest that produced it.
 ## Reading the retrieval cells
 
 Every cell is `TIMING_ONLY` by construction: it answers the thirteen core
-queries rather than the whole validation suite, so it carries no validation
+source-comparison queries without the preflight checks and SHACL shapes, so it carries no validation
 verdict. Each query is still compared with the cyvcf2 oracle, and
 `answersAgree` in the cell's `summary.json` is the flag to check before quoting a
 timing. The dataset the figures read is built with:
