@@ -336,13 +336,15 @@ class SiteDataMatchesThePaper(unittest.TestCase):
     def test_whole_input_costs_follow_paper_aggregation(self):
         comparison = self.data["retrieval"]["scaleComparison"]
         self.assertEqual(len(comparison["wholeStages"]), 9)
-        expected = {"nt.gz": (186.6, 880.8, 646.4), "hdt": (971.2, 887.8, 644.8),
-                    "cottas": (603.3, 891.3, 643.9)}
+        # Table S18: the v3.3.4 runs (decode median, index median, sum of per-question medians).
+        expected = {"nt.gz": (188.5, 842.3, 639.0), "hdt": (967.8, 842.1, 637.6),
+                    "cottas": (582.4, 844.6, 636.6)}
         for artifact, values in expected.items():
             stages = [s for s in comparison["wholeStages"] if s["artifact"] == artifact]
             self.assertEqual(tuple(round(s["seconds"], 1) for s in stages), values)
             cell = next(c for c in comparison["cells"] if c["scale"] == "whole" and c["engine"] == "qlever" and c["artifact"] == artifact)
             self.assertEqual(stages[-1]["seconds"], sum(q["seconds"] for q in cell["queries"]))
+            self.assertEqual({run["image"] for run in cell["runs"]}, {"ecrum19/vcf-rdfizer:3.3.4"})
             for stage in stages:
                 self.assertEqual((stage["replicates"], len(stage["sources"])), (3, 3))
                 self.assertTrue(all((build_site_data.ROOT / source).exists() for source in stage["sources"]))
@@ -410,9 +412,10 @@ class SiteDataMatchesThePaper(unittest.TestCase):
         self.assertEqual(executions, 11160)
         whole = [row for row in r["scale"]["rows"]
                  if row["scale"] == "whole" and row["engine"] == "qlever" and row["artifact"] == "nt.gz"]
-        self.assertAlmostEqual(sum(row["seconds"] for row in whole), 646.4, delta=0.1)
+        self.assertAlmostEqual(sum(row["seconds"] for row in whole), 639.0, delta=0.1)
         per_million = [round(row["perMillion"], 2) for row in r["costBySize"]]
-        self.assertEqual(per_million, [1.13, 1.0, 0.97, 0.98])
+        self.assertEqual(per_million, [1.13, 1.0, 0.95, 0.97])
+        self.assertEqual(r["scale"]["version"], "v3.3.4")
 
     def test_break_even(self):
         """The minimal setup crosses over after about eleven questions; with HDT, 44 (Section S9.4)."""

@@ -6,9 +6,8 @@
 Standard library only, and no network: everything is read from
 benchmark-results/ and benchmarks/use_case/acmg, which hold only the reported
 runs: the v3.1.0 core benchmark, the additional v3.1.0 runs, the v3.3.1 rerun, and the
-v3.3.4 rerun of the RQ1 checks (A-E), which the site's RQ1 values come from. D's QLever runs
-on the complete HG005 VCF stay the v3.3.1 ones, and A reads the v3.3.3 rerun until the v3.3.4
-rerun of its validation runs is archived (see CORE_RUN).
+v3.3.4 rerun of the RQ1 checks (A-E), which the site's RQ1 values and large-graph retrieval
+times come from. D also compares the v3.3.1 answers on the complete HG005 VCF.
 Superseded attempts are on the repository's legacy branch; reported execution
 failures remain alongside the successful runs. The
 values behind the paper's figures come from the same module make_figures.py
@@ -34,21 +33,23 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import figure_data as fd  # noqa: E402
+sys.path.insert(0, str(ROOT / "benchmarks" / "analysis"))
+import scale_retrieval  # noqa: E402  (the aggregation behind each archived retrieval.csv)
 from turtle_text import statement_text, turtle_statements  # noqa: E402
 
 RESULTS = fd.RESULTS
 REVIEW = RESULTS / "vcf-bench-2" / "review-runs"
 #: The rerun with the published v3.3.1 of every result a pre-release build first produced, per host.
-#: The use-case arms and regional and large-graph retrieval are read from here. The v3.1.0 core
-#: benchmark and the v3.1.0 mutation rerun are not rerun.
+#: The use-case arms and regional retrieval are read from here, and D's v3.3.1 answers on the
+#: complete HG005 VCF. The v3.1.0 core benchmark and the v3.1.0 mutation rerun are not rerun.
 V331 = {host: RESULTS / host / "v331-rerun" / "results" for host in ("vcf-bench-1", "vcf-bench-2", "vcf-bench-3")}
 SCALE_V331 = V331["vcf-bench-3"] / "16_scale_retrieval"
 # RQ1 (groups A-E) reports the v3.3.4 rerun: B (decoding) on vcf-bench-1 and vcf-bench-2, and A, C,
 # D and E on vcf-bench-3. D's one-million-record cells, QLever and native Comunica, are v3.3.4's.
 # Its native cells replace the v3.3.1 ones, where one failure stopped the endpoint for every later
 # query: since v3.3.2 the runner restarts the endpoint after a timeout or crash. D's QLever cells on
-# the complete HG005 VCF ran with both v3.3.1 (SCALE_V331, also the large-graph retrieval timings)
-# and v3.3.4 (SCALE_WHOLE_V334), which give byte-identical normalized answers.
+# the complete HG005 VCF ran with both v3.3.1 (SCALE_V331) and v3.3.4 (SCALE_WHOLE_V334), which give
+# byte-identical normalized answers. The large-graph retrieval times are v3.3.4's (SCALE_QLEVER).
 RQ1_VERSION = "v3.3.4"
 V334 = RESULTS / "vcf-bench-3" / "v334-ae"
 V334_DECODE = {host: RESULTS / host / "v334-b" for host in ("vcf-bench-1", "vcf-bench-2")}
@@ -56,6 +57,8 @@ SCALE_V334 = V334 / "scale_outputs" / "16_scale_retrieval"
 SCALE_WHOLE_V334 = V334 / "scale_outputs_whole" / "16_scale_retrieval"
 SCALE_NATIVE = V334 / "native_outputs" / "16_scale_retrieval"
 NATIVE_VERSION = RQ1_VERSION  # the release behind SCALE_NATIVE
+SCALE_QLEVER = (SCALE_V334, SCALE_WHOLE_V334)  # the QLever cells behind the large-graph retrieval times
+SCALE_VERSION = RQ1_VERSION  # the release behind SCALE_QLEVER and SCALE_NATIVE
 COMPLETE_GRAPH_VERSIONS = ("v3.3.1", RQ1_VERSION)  # the releases behind D's complete-VCF QLever cells
 # A: the core benchmark's 78 validation runs, their inputs reconverted with its harness and
 # validated with v3.3.4.
@@ -484,16 +487,24 @@ def regional() -> dict:
     return out
 
 
+def qlever_scale_cells() -> list[Path]:
+    """The v3.3.4 QLever cells on one million records and on the complete HG005 VCF."""
+    return sorted((c for d in SCALE_QLEVER for c in d.glob("*__qlever__*__core__r*")), key=lambda c: c.name)
+
+
 def scale_cells() -> list[Path]:
-    """The reported retrieval cells: QLever from the v3.3.1 rerun, native Comunica from the v3.3.4 rerun."""
-    v331 = [c for c in SCALE_V331.glob("*__*__core__r*") if c.name.split("__")[1] not in NATIVE_ENGINES]
-    return sorted(v331 + list(SCALE_NATIVE.glob("*__*__core__r*")), key=lambda c: c.name)
+    """The reported retrieval cells: QLever and native Comunica, both from the v3.3.4 rerun."""
+    return sorted(qlever_scale_cells() + list(SCALE_NATIVE.glob("*__*__core__r*")), key=lambda c: c.name)
 
 
-def scale_rows() -> list[tuple[Path, dict]]:
-    """retrieval.csv rows of the reported cells, each with the file it came from."""
-    rows = [(SCALE_V331 / "retrieval.csv", r) for r in fd.tidy(SCALE_V331 / "retrieval.csv")
-            if r["engine"] not in NATIVE_ENGINES]
+def scale_rows() -> list[tuple[Path | None, dict]]:
+    """Per-query retrieval rows of the reported cells, each with the retrieval.csv it came from.
+
+    The one-million-record QLever cells have no retrieval.csv, so the QLever rows are aggregated
+    from the cells with the function that wrote each archived retrieval.csv.
+    """
+    qlever = scale_retrieval.aggregate([r for c in qlever_scale_cells() for r in scale_retrieval.cell_rows(c)])
+    rows = [(None, {k: str(v) for k, v in r.items()}) for r in qlever]
     return rows + [(SCALE_NATIVE / "retrieval.csv", r) for r in fd.tidy(SCALE_NATIVE / "retrieval.csv")]
 
 
@@ -525,7 +536,8 @@ def scale() -> dict:
             "seconds": float(row["median_query_seconds"]) if row["median_query_seconds"] and status == "PASS" else None,
             "setup": float(row["median_setup_seconds"]) if row["median_setup_seconds"] else None,
         })
-    return {"rows": rows, "source": rel(SCALE_V331), "nativeSource": rel(SCALE_NATIVE)}
+    return {"rows": rows, "sources": [rel(d) for d in SCALE_QLEVER], "nativeSource": rel(SCALE_NATIVE),
+            "version": SCALE_VERSION}
 
 
 def sparql_binding_multiset(result: dict) -> Counter:
@@ -557,7 +569,7 @@ def scale_comparison() -> dict:
     """
     groups = defaultdict(list)
     references = {}
-    for cell in sorted(SCALE_V331.glob("*__qlever__nt_gz__*")):
+    for cell in (c for c in qlever_scale_cells() if "__qlever__nt_gz__" in c.name):
         report = next(cell.glob("out/run_metrics/*/reports/validation/*/summary.json")).parent
         references.setdefault(cell.name.split("__")[0], report)
     for cell in scale_cells():
@@ -650,7 +662,8 @@ def scale_comparison() -> dict:
                                    "minSeconds": min(values), "maxSeconds": max(values),
                                    "replicates": len(runs), "sources": [r["source"] for r in runs]})
     return {"cells": cells, "graphs": graphs, "wholeStages": stages,
-            "source": rel(SCALE_V331), "nativeSource": rel(SCALE_NATIVE)}
+            "sources": [rel(d) for d in SCALE_QLEVER], "nativeSource": rel(SCALE_NATIVE),
+            "version": SCALE_VERSION}
 
 
 def qlever_cost_by_size() -> list[dict]:
@@ -1301,6 +1314,7 @@ def facts(d: dict) -> dict[str, str]:
     out["completeGraphVersion"] = COMPLETE_GRAPH_VERSIONS[0]
     out["completeGraphVersions"] = listing(list(COMPLETE_GRAPH_VERSIONS))
     out["nativeVersion"] = NATIVE_VERSION
+    out["scaleVersion"] = SCALE_VERSION
     out["faultsVcfCore"] = words(scores["vcfCore"]["detected"] - scores["queries"]["detected"])
     out["faultsAgreement"] = words(scores["full"]["detected"] - scores["vcfCore"]["detected"])
     out["shaclPyshaclMinutes"] = f"{mutation['engines']['pyshaclMinutes']:.1f}"
