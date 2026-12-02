@@ -9,7 +9,8 @@ The ECCB paper's previously untracked template files are included here as well.
 Run records retired from `main` on 2026-10-10, when `main` was reduced to
 what the BioMedSem 2026 manuscript reports, are under `benchmark-results/`, at
 the paths they had on `main`. [`benchmark-results/README.md`](benchmark-results/README.md) says what
-each one is and which statement in the supplement still cites it.
+each one is and which statement in the supplement still cites it. The earlier
+reruns that the v3.3.4 rerun of the RQ1 checks replaced on 2026-12-02 are there too.
 
 The documentation below is retained as historical context for these files.
 

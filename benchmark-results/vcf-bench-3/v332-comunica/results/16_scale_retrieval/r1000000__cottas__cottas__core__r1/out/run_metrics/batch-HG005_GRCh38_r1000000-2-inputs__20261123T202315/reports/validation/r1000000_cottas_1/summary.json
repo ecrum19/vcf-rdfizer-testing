@@ -1,0 +1,165 @@
+{
+  "benchmark": {
+    "engineQuerySeconds": {
+      "cottas": 6836.588424033485
+    },
+    "engineSetupSeconds": {
+      "cottas": 6.5312029384076595
+    },
+    "oracleSeconds": 130.99079050775617
+  },
+  "datasetId": "r1000000_cottas_1",
+  "engine": "cottas",
+  "engines": [
+    "cottas"
+  ],
+  "error": null,
+  "normalizationFailures": {},
+  "preflight": {},
+  "queryExecutions": {
+    "q01_record_density_1mb": {
+      "engine": "cottas",
+      "exitCode": 0,
+      "query": "/opt/vcf-rdfizer/validation/queries/common/q01_record_density_1mb.rq",
+      "rawResult": "/data/validation/raw/cottas/q01_record_density_1mb.sparql.json",
+      "resourceMetrics": null,
+      "status": "PASS",
+      "stderr": "/data/validation/raw/cottas/q01_record_density_1mb.stderr.txt",
+      "wallSeconds": 50.653147120028734
+    },
+    "q02_variant_shape_counts": {
+      "engine": "cottas",
+      "exitCode": 0,
+      "query": "/opt/vcf-rdfizer/validation/queries/common/q02_variant_shape_counts.rq",
+      "rawResult": "/data/validation/raw/cottas/q02_variant_shape_counts.sparql.json",
+      "resourceMetrics": null,
+      "status": "PASS",
+      "stderr": "/data/validation/raw/cottas/q02_variant_shape_counts.stderr.txt",
+      "wallSeconds": 140.91008133348078
+    },
+    "q03_titv": {
+      "engine": "cottas",
+      "exitCode": 0,
+      "query": "/opt/vcf-rdfizer/validation/queries/common/q03_titv.rq",
+      "rawResult": "/data/validation/raw/cottas/q03_titv.sparql.json",
+      "resourceMetrics": null,
+      "status": "PASS",
+      "stderr": "/data/validation/raw/cottas/q03_titv.stderr.txt",
+      "wallSeconds": 133.07547798659652
+    },
+    "q04_filter_distribution": {
+      "engine": "cottas",
+      "exitCode": 0,
+      "query": "/opt/vcf-rdfizer/validation/queries/common/q04_filter_distribution.rq",
+      "rawResult": "/data/validation/raw/cottas/q04_filter_distribution.sparql.json",
+      "resourceMetrics": null,
+      "status": "PASS",
+      "stderr": "/data/validation/raw/cottas/q04_filter_distribution.stderr.txt",
+      "wallSeconds": 45.87645795755088
+    },
+    "q05_sample_genotype_counts": {
+      "engine": "cottas",
+      "exitCode": 0,
+      "query": "/opt/vcf-rdfizer/validation/queries/expanded/q05_sample_genotype_counts.rq",
+      "rawResult": "/data/validation/raw/cottas/q05_sample_genotype_counts.sparql.json",
+      "resourceMetrics": null,
+      "status": "PASS",
+      "stderr": "/data/validation/raw/cottas/q05_sample_genotype_counts.stderr.txt",
+      "wallSeconds": 362.51887404639274
+    },
+    "q06_ac_an_distribution": {
+      "engine": "cottas",
+      "error": "cottas endpoint was lost during the query (IncompleteRead(70 bytes read)); it is restarted before the next query. See cottas-server.log for the cause",
+      "exitCode": 1,
+      "query": "/opt/vcf-rdfizer/validation/queries/expanded/q06_ac_an_distribution.rq",
+      "rawResult": "/data/validation/raw/cottas/q06_ac_an_distribution.sparql.json",
+      "resourceMetrics": null,
+      "status": "EXECUTION_FAILED",
+      "stderr": "/data/validation/raw/cottas/q06_ac_an_distribution.stderr.txt",
+      "wallSeconds": 442.03150988090783
+    },
+    "q07_file_metadata": {
+      "endpointRestartSeconds": 6.530407497659326,
+      "engine": "cottas",
+      "exitCode": 0,
+      "query": "/opt/vcf-rdfizer/validation/queries/common/q07_file_metadata.rq",
+      "rawResult": "/data/validation/raw/cottas/q07_file_metadata.sparql.json",
+      "resourceMetrics": null,
+      "status": "PASS",
+      "stderr": "/data/validation/raw/cottas/q07_file_metadata.stderr.txt",
+      "wallSeconds": 2.866550497710705
+    },
+    "q08_header_line_census": {
+      "engine": "cottas",
+      "exitCode": 0,
+      "query": "/opt/vcf-rdfizer/validation/queries/common/q08_header_line_census.rq",
+      "rawResult": "/data/validation/raw/cottas/q08_header_line_census.sparql.json",
+      "resourceMetrics": null,
+      "status": "PASS",
+      "stderr": "/data/validation/raw/cottas/q08_header_line_census.stderr.txt",
+      "wallSeconds": 2.0046099852770567
+    },
+    "q09_predicate_census": {
+      "engine": "cottas",
+      "error": "cottas endpoint was lost during the query (IncompleteRead(74 bytes read)); it is restarted before the next query. See cottas-server.log for the cause",
+      "exitCode": 1,
+      "query": "/opt/vcf-rdfizer/validation/queries/common/q09_predicate_census.rq",
+      "rawResult": "/data/validation/raw/cottas/q09_predicate_census.sparql.json",
+      "resourceMetrics": null,
+      "status": "EXECUTION_FAILED",
+      "stderr": "/data/validation/raw/cottas/q09_predicate_census.stderr.txt",
+      "wallSeconds": 977.595814615488
+    },
+    "q10_class_census": {
+      "endpointRestartSeconds": 7.071273443289101,
+      "engine": "cottas",
+      "error": "query exceeded 3600s (the endpoint ended its response with !TIMEDOUT!)",
+      "exitCode": 124,
+      "query": "/opt/vcf-rdfizer/validation/queries/common/q10_class_census.rq",
+      "rawResult": "/data/validation/raw/cottas/q10_class_census.sparql.json",
+      "resourceMetrics": null,
+      "status": "EXECUTION_FAILED",
+      "stderr": "/data/validation/raw/cottas/q10_class_census.stderr.txt",
+      "wallSeconds": 3600.0073323240504
+    },
+    "q11_record_digest": {
+      "endpointRestartSeconds": 6.454981901682913,
+      "engine": "cottas",
+      "exitCode": 0,
+      "query": "/opt/vcf-rdfizer/validation/queries/common/q11_record_digest.rq",
+      "rawResult": "/data/validation/raw/cottas/q11_record_digest.sparql.json",
+      "resourceMetrics": null,
+      "status": "PASS",
+      "stderr": "/data/validation/raw/cottas/q11_record_digest.stderr.txt",
+      "wallSeconds": 185.07395572587848
+    },
+    "q12_info_value_digest": {
+      "engine": "cottas",
+      "exitCode": 0,
+      "query": "/opt/vcf-rdfizer/validation/queries/common/q12_info_value_digest.rq",
+      "rawResult": "/data/validation/raw/cottas/q12_info_value_digest.sparql.json",
+      "resourceMetrics": null,
+      "status": "PASS",
+      "stderr": "/data/validation/raw/cottas/q12_info_value_digest.stderr.txt",
+      "wallSeconds": 502.628554626368
+    },
+    "q13_format_value_digest": {
+      "engine": "cottas",
+      "exitCode": 0,
+      "query": "/opt/vcf-rdfizer/validation/queries/expanded/q13_format_value_digest.rq",
+      "rawResult": "/data/validation/raw/cottas/q13_format_value_digest.sparql.json",
+      "resourceMetrics": null,
+      "status": "PASS",
+      "stderr": "/data/validation/raw/cottas/q13_format_value_digest.stderr.txt",
+      "wallSeconds": 391.3460579337552
+    }
+  },
+  "representation": "expanded",
+  "sourceFormat": "cottas",
+  "status": "EXECUTION_FAILED",
+  "temporaryRdf": {
+    "cleanupConfirmed": true,
+    "decompressedInsideContainer": true,
+    "persisted": false
+  }
+}

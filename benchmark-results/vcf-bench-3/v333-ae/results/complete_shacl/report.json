@@ -1,0 +1,500 @@
+{
+  "engine": "qlever",
+  "constraintCount": 44,
+  "inputTriples": 657428470,
+  "rdfsTypingTriples": 420628115,
+  "indexSeconds": 2694.218782413751,
+  "setupSeconds": 2696.237764478661,
+  "index": {
+    "memoryLimitGb": 20,
+    "commands": {
+      "index": [
+        "/opt/qlever/bin/qlever-index",
+        "-i",
+        "/work/qlever-shacl-index/shacl",
+        "-f",
+        "-",
+        "-F",
+        "nt",
+        "-m",
+        "20G"
+      ],
+      "server": [
+        "/opt/qlever/bin/qlever-server",
+        "-i",
+        "/work/qlever-shacl-index/shacl",
+        "-p",
+        "7019",
+        "-m",
+        "20G",
+        "-s",
+        "7200s"
+      ]
+    },
+    "buildStatus": "QLever binaries linked cleanly at image build time."
+  },
+  "querySeconds": 7938.69038981013,
+  "constraints": [
+    {
+      "id": "c00",
+      "shape": "https://w3id.org/vcf-core/vocab#AlleleCountAgreementShape",
+      "message": "A materialized ALT collection must contain every ALT allele.",
+      "severity": "Violation",
+      "equivalent": null,
+      "status": "PASS",
+      "focusNodes": 0,
+      "wallSeconds": 57.23840859066695
+    },
+    {
+      "id": "c01",
+      "shape": "https://w3id.org/vcf-core/vocab#AlleleRawAgreementShape",
+      "message": "REF/ALT components must agree with their raw columns and indices.",
+      "severity": "Violation",
+      "equivalent": null,
+      "status": "PASS",
+      "focusNodes": 0,
+      "wallSeconds": 76.62683941423893
+    },
+    {
+      "id": "c02",
+      "shape": "https://w3id.org/vcf-core/vocab#AssemblyContigAgreementShape",
+      "message": "A bracketed CHROM must agree with its parsed assembly contig and must not also name a declared contig.",
+      "severity": "Violation",
+      "equivalent": null,
+      "status": "PASS",
+      "focusNodes": 0,
+      "wallSeconds": 8.76173551660031
+    },
+    {
+      "id": "c03",
+      "shape": "https://w3id.org/vcf-core/vocab#ComponentIdentifierShape",
+      "message": "Individual record identifiers must be unique across records.",
+      "severity": "Violation",
+      "equivalent": null,
+      "status": "PASS",
+      "focusNodes": 0,
+      "wallSeconds": 0.009642234072089195
+    },
+    {
+      "id": "c04",
+      "shape": "https://w3id.org/vcf-core/vocab#FieldAritySparqlShape",
+      "message": "fieldArity must agree with the lossless fieldNumber token.",
+      "severity": "Violation",
+      "equivalent": null,
+      "status": "PASS",
+      "focusNodes": 0,
+      "wallSeconds": 0.00588104035705328
+    },
+    {
+      "id": "c05",
+      "shape": "https://w3id.org/vcf-core/vocab#FilterRawShape",
+      "message": "Parsed filter failures must agree with FILTER or FT.",
+      "severity": "Violation",
+      "equivalent": null,
+      "status": "PASS",
+      "focusNodes": 0,
+      "wallSeconds": 0.005237852223217487
+    },
+    {
+      "id": "c06",
+      "shape": "https://w3id.org/vcf-core/vocab#FixedArityAgreementShape",
+      "message": "Fixed Number and fieldNumberInteger must agree.",
+      "severity": "Violation",
+      "equivalent": null,
+      "status": "PASS",
+      "focusNodes": 0,
+      "wallSeconds": 0.0030233925208449364
+    },
+    {
+      "id": "c07",
+      "shape": "https://w3id.org/vcf-core/vocab#FormatFieldValueCardinalityShape",
+      "message": "Field cardinality must agree with Number, alleles and ploidy.",
+      "severity": "Violation",
+      "equivalent": "field-cardinality-sample-optionals-in-format-branch",
+      "parts": 23,
+      "status": "PASS",
+      "focusNodes": 0,
+      "wallSeconds": 2009.73167973198
+    },
+    {
+      "id": "c08",
+      "shape": "https://w3id.org/vcf-core/vocab#FormatFieldValueLexicalShape",
+      "message": "Field values must match their declared VCF type.",
+      "severity": "Violation",
+      "equivalent": null,
+      "status": "PASS",
+      "focusNodes": 0,
+      "wallSeconds": 896.096945756115
+    },
+    {
+      "id": "c09",
+      "shape": "https://w3id.org/vcf-core/vocab#FormatKeyRawAgreementShape",
+      "message": "Declared FORMAT keys must agree with the FORMAT column order.",
+      "severity": "Violation",
+      "equivalent": null,
+      "status": "PASS",
+      "focusNodes": 0,
+      "wallSeconds": 153.4425296774134
+    },
+    {
+      "id": "c10",
+      "shape": "https://w3id.org/vcf-core/vocab#GenotypeAlleleAgreementShape",
+      "message": "Each parsed GT allele and phase indicator must match its source position.",
+      "severity": "Violation",
+      "equivalent": null,
+      "status": "PASS",
+      "focusNodes": 0,
+      "wallSeconds": 62.51424177736044
+    },
+    {
+      "id": "c11",
+      "shape": "https://w3id.org/vcf-core/vocab#GenotypeCallAgreementShape",
+      "message": "GT text, ploidy, call indices and called alleles must agree.",
+      "severity": "Violation",
+      "equivalent": null,
+      "status": "PASS",
+      "focusNodes": 0,
+      "wallSeconds": 10.251934053376317
+    },
+    {
+      "id": "c12",
+      "shape": "https://w3id.org/vcf-core/vocab#GenotypeIndexUniqueShape",
+      "message": "GT call indices must be unique.",
+      "severity": "Violation",
+      "equivalent": null,
+      "status": "PASS",
+      "focusNodes": 0,
+      "wallSeconds": 2.3446820750832558
+    },
+    {
+      "id": "c13",
+      "shape": "https://w3id.org/vcf-core/vocab#HeaderDeclarationAgreementShape",
+      "message": "Header attributes must agree with their parsed declaration properties.",
+      "severity": "Violation",
+      "equivalent": null,
+      "status": "PASS",
+      "focusNodes": 0,
+      "wallSeconds": 0.023430597968399525
+    },
+    {
+      "id": "c14",
+      "shape": "https://w3id.org/vcf-core/vocab#HeaderOrderingSparqlShape",
+      "message": "Header-line indices must be unique within a VCF header.",
+      "severity": "Violation",
+      "equivalent": null,
+      "status": "PASS",
+      "focusNodes": 0,
+      "wallSeconds": 0.007195514626801014
+    },
+    {
+      "id": "c15",
+      "shape": "https://w3id.org/vcf-core/vocab#HeaderOrderingSparqlShape",
+      "message": "The fileformat header line must have lineIndex 1.",
+      "severity": "Violation",
+      "equivalent": null,
+      "status": "PASS",
+      "focusNodes": 0,
+      "wallSeconds": 0.004409996792674065
+    },
+    {
+      "id": "c16",
+      "shape": "https://w3id.org/vcf-core/vocab#HeaderOrderingSparqlShape",
+      "message": "Structured header-line ID attributes must be unique within their header type.",
+      "severity": "Violation",
+      "equivalent": null,
+      "status": "PASS",
+      "focusNodes": 0,
+      "wallSeconds": 0.025369245558977127
+    },
+    {
+      "id": "c17",
+      "shape": "https://w3id.org/vcf-core/vocab#HeaderVersionAgreementShape",
+      "message": "File and fileformat header versions must agree.",
+      "severity": "Violation",
+      "equivalent": null,
+      "status": "PASS",
+      "focusNodes": 0,
+      "wallSeconds": 0.00833320152014494
+    },
+    {
+      "id": "c18",
+      "shape": "https://w3id.org/vcf-core/vocab#IdentifierRawShape",
+      "message": "Parsed ID components must agree with their raw ID column.",
+      "severity": "Violation",
+      "equivalent": null,
+      "status": "PASS",
+      "focusNodes": 0,
+      "wallSeconds": 0.004128853790462017
+    },
+    {
+      "id": "c19",
+      "shape": "https://w3id.org/vcf-core/vocab#InfoFieldValueCardinalityShape",
+      "message": "Field cardinality must agree with Number, alleles and ploidy.",
+      "severity": "Violation",
+      "equivalent": "field-cardinality-sample-optionals-in-format-branch",
+      "parts": 23,
+      "status": "PASS",
+      "focusNodes": 0,
+      "wallSeconds": 1997.4605423510075
+    },
+    {
+      "id": "c20",
+      "shape": "https://w3id.org/vcf-core/vocab#InfoFieldValueLexicalShape",
+      "message": "Field values must match their declared VCF type.",
+      "severity": "Violation",
+      "equivalent": null,
+      "status": "PASS",
+      "focusNodes": 0,
+      "wallSeconds": 886.6210794653744
+    },
+    {
+      "id": "c21",
+      "shape": "https://w3id.org/vcf-core/vocab#LocalMembershipShape",
+      "message": "Local membership order must agree with sample LAA and record-global ALT indices.",
+      "severity": "Violation",
+      "equivalent": null,
+      "status": "PASS",
+      "focusNodes": 0,
+      "wallSeconds": 0.03203700017184019
+    },
+    {
+      "id": "c22",
+      "shape": "https://w3id.org/vcf-core/vocab#MatrixDimensionShape",
+      "message": "VCFTextVector must have exactly one position per sample.",
+      "severity": "Violation",
+      "equivalent": null,
+      "status": "PASS",
+      "focusNodes": 0,
+      "wallSeconds": 0.004568783566355705
+    },
+    {
+      "id": "c23",
+      "shape": "https://w3id.org/vcf-core/vocab#PaddingInterpretationAgreementShape",
+      "message": "A padding interpretation must agree with its rule, and its anchor must follow from POS and side.",
+      "severity": "Violation",
+      "equivalent": null,
+      "status": "PASS",
+      "focusNodes": 0,
+      "wallSeconds": 0.005077853798866272
+    },
+    {
+      "id": "c24",
+      "shape": "https://w3id.org/vcf-core/vocab#RecommendedHeaderSparqlShape",
+      "message": "VCF 4.5 recommends contig declarations for files with records.",
+      "severity": "Warning",
+      "equivalent": null,
+      "status": "PASS",
+      "focusNodes": 0,
+      "wallSeconds": 0.09796600975096226
+    },
+    {
+      "id": "c25",
+      "shape": "https://w3id.org/vcf-core/vocab#RecommendedHeaderSparqlShape",
+      "message": "VCF 4.5 recommends reference metadata for files with records.",
+      "severity": "Warning",
+      "equivalent": null,
+      "status": "PASS",
+      "focusNodes": 1,
+      "wallSeconds": 0.17910861037671566
+    },
+    {
+      "id": "c26",
+      "shape": "https://w3id.org/vcf-core/vocab#RecordContigBoundSparqlShape",
+      "message": "POS must not exceed the declared contig length plus one.",
+      "severity": "Violation",
+      "equivalent": null,
+      "status": "PASS",
+      "focusNodes": 0,
+      "wallSeconds": 0.6560758342966437
+    },
+    {
+      "id": "c27",
+      "shape": "https://w3id.org/vcf-core/vocab#ReferenceBlockExtentShape",
+      "message": "A sample reference block must agree with FORMAT LEN and record POS.",
+      "severity": "Violation",
+      "equivalent": null,
+      "status": "PASS",
+      "focusNodes": 0,
+      "wallSeconds": 0.04501406196504831
+    },
+    {
+      "id": "c28",
+      "shape": "https://w3id.org/vcf-core/vocab#SampleCallLocalAlleleSparqlShape",
+      "message": "A local-allele FORMAT key requires LAA, positioned after GT when GT is present.",
+      "severity": "Violation",
+      "equivalent": null,
+      "status": "PASS",
+      "focusNodes": 0,
+      "wallSeconds": 25.67148493975401
+    },
+    {
+      "id": "c29",
+      "shape": "https://w3id.org/vcf-core/vocab#SampleCallLocalAlleleSparqlShape",
+      "message": "PS and PSL must not both be populated for the same sample call.",
+      "severity": "Violation",
+      "equivalent": null,
+      "status": "PASS",
+      "focusNodes": 0,
+      "wallSeconds": 0.044005319476127625
+    },
+    {
+      "id": "c30",
+      "shape": "https://w3id.org/vcf-core/vocab#TypedFieldIntegerBoundsShape",
+      "message": "VCF Integer values must fit the permitted signed 32-bit range.",
+      "severity": "Violation",
+      "equivalent": null,
+      "status": "PASS",
+      "focusNodes": 0,
+      "wallSeconds": 215.28879249747843
+    },
+    {
+      "id": "c31",
+      "shape": "https://w3id.org/vcf-core/vocab#VCFFileOrderingSparqlShape",
+      "message": "GT must be the first FORMAT key when it is present.",
+      "severity": "Violation",
+      "equivalent": null,
+      "status": "PASS",
+      "focusNodes": 0,
+      "wallSeconds": 9.175389977172017
+    },
+    {
+      "id": "c32",
+      "shape": "https://w3id.org/vcf-core/vocab#VCFFileOrderingSparqlShape",
+      "message": "Record indices must be unique within a VCF file.",
+      "severity": "Violation",
+      "equivalent": null,
+      "status": "PASS",
+      "focusNodes": 0,
+      "wallSeconds": 1.8950365465134382
+    },
+    {
+      "id": "c33",
+      "shape": "https://w3id.org/vcf-core/vocab#VCFFileOrderingSparqlShape",
+      "message": "Sample names and sample indices must be unique within a VCF file's SampleSet.",
+      "severity": "Violation",
+      "equivalent": null,
+      "status": "PASS",
+      "focusNodes": 0,
+      "wallSeconds": 0.015585406683385372
+    },
+    {
+      "id": "c34",
+      "shape": "https://w3id.org/vcf-core/vocab#VCFFileOrderingSparqlShape",
+      "message": "Non-missing record ID strings must be unique within a VCF file.",
+      "severity": "Violation",
+      "equivalent": "record-id-unique-grouped",
+      "status": "PASS",
+      "focusNodes": 0,
+      "wallSeconds": 17.055996011011302
+    },
+    {
+      "id": "c35",
+      "shape": "https://w3id.org/vcf-core/vocab#VCFFileOrderingSparqlShape",
+      "message": "Record positions must be nondecreasing within a CHROM block.",
+      "severity": "Violation",
+      "equivalent": "pos-nondecreasing-neighbours-and-segments",
+      "status": "PASS",
+      "focusNodes": 0,
+      "wallSeconds": 9.083209532313049
+    },
+    {
+      "id": "c36",
+      "shape": "https://w3id.org/vcf-core/vocab#VCFFileOrderingSparqlShape",
+      "message": "Records for one CHROM must form a contiguous record-index block.",
+      "severity": "Violation",
+      "equivalent": "chrom-contiguous-index-ranges",
+      "status": "PASS",
+      "focusNodes": 0,
+      "wallSeconds": 13.45178665034473
+    },
+    {
+      "id": "c37",
+      "shape": "https://w3id.org/vcf-core/vocab#VCFFileOrderingSparqlShape",
+      "message": "A VCF RDF graph must not mix expanded sample calls and condensed call matrices.",
+      "severity": "Violation",
+      "equivalent": null,
+      "status": "PASS",
+      "focusNodes": 0,
+      "wallSeconds": 0.010234947316348553
+    },
+    {
+      "id": "c38",
+      "shape": "https://w3id.org/vcf-core/vocab#ValueItemCountShape",
+      "message": "A materialized field list must contain each source item exactly once.",
+      "severity": "Violation",
+      "equivalent": null,
+      "status": "PASS",
+      "focusNodes": 0,
+      "wallSeconds": 39.502216290682554
+    },
+    {
+      "id": "c39",
+      "shape": "https://w3id.org/vcf-core/vocab#ValueItemRawAgreementShape",
+      "message": "Value items must agree with raw field tokens and contiguous zero-based indices.",
+      "severity": "Violation",
+      "equivalent": null,
+      "status": "PASS",
+      "focusNodes": 0,
+      "wallSeconds": 103.8965627970174
+    },
+    {
+      "id": "c40",
+      "shape": "https://w3id.org/vcf-rdfizer/shapes#AlleleKindAgreementShape",
+      "message": "An allele's kind must agree with its lexical form (missing, overlapping deletion, symbolic, unspecified, breakend or base sequence).",
+      "severity": "Violation",
+      "equivalent": null,
+      "status": "PASS",
+      "focusNodes": 0,
+      "wallSeconds": 16.830195446498692
+    },
+    {
+      "id": "c41",
+      "shape": "https://w3id.org/vcf-rdfizer/shapes#ContigCountAgreementShape",
+      "message": "A file's contig count must equal its number of identified ##contig header lines.",
+      "severity": "Violation",
+      "equivalent": null,
+      "status": "PASS",
+      "focusNodes": 0,
+      "wallSeconds": 0.015519725158810616
+    },
+    {
+      "id": "c42",
+      "shape": "https://w3id.org/vcf-rdfizer/shapes#PhasingStatusAgreementShape",
+      "message": "A genotype's phasing status must agree with its GT string: mixed if it holds both '|' and '/', phased if it holds only '|', unphased otherwise.",
+      "severity": "Violation",
+      "equivalent": null,
+      "status": "PASS",
+      "focusNodes": 0,
+      "wallSeconds": 8.695835724473
+    },
+    {
+      "id": "c43",
+      "shape": "https://w3id.org/vcf-rdfizer/shapes#ValueItemAlleleAgreementShape",
+      "message": "A Number=A or Number=R value item must point at the allele its position names: ALT i + 1 for item i of Number=A, allele i for Number=R.",
+      "severity": "Violation",
+      "equivalent": null,
+      "status": "PASS",
+      "focusNodes": 0,
+      "wallSeconds": 1315.8510572677478
+    }
+  ],
+  "status": "PASS",
+  "rewritten": [
+    "chrom-contiguous-index-ranges",
+    "field-cardinality-sample-optionals-in-format-branch",
+    "pos-nondecreasing-neighbours-and-segments",
+    "record-id-unique-grouped"
+  ],
+  "wallSeconds": 10636.616418099962,
+  "resultCount": 1,
+  "bySeverity": {
+    "Warning": 1
+  },
+  "graph": "/graph/HG005_GRCh38.nt.gz",
+  "shapes": [
+    "/src/vcf_rdfizer_data/shacl/vcf-core-vocabulary.shacl.ttl",
+    "/src/vcf_rdfizer_data/shacl/vcf-core-consistency.shacl.ttl",
+    "/src/vcf_rdfizer_data/shacl/vcf-core-vocabulary-sparql.shacl.ttl",
+    "/src/vcf_rdfizer_data/shacl/vcf-rdfizer-agreement.shacl.ttl"
+  ]
+}

@@ -11,6 +11,12 @@ which `main` replaced with its rerun on 2026-10-10. It sits under
 `benchmarks_outputs__superseded/` with a README; its files are still
 byte-identical to `main` at `66f53577`.
 
+A second set came on 2026-12-02, when the v3.3.4 rerun of the RQ1 checks replaced
+the earlier reruns made for the revision (see
+[Superseded by the v3.3.4 rerun](#superseded-by-the-v334-rerun-2026-12-02)). They are
+at the paths they had on branch `results/v333-rerun`, and every file is byte-identical
+to that branch at commit `3d932a1b`. Most of them were never on `main`.
+
 Each directory is one of four kinds:
 - **pre-release**: produced by a development build. The paper reports a later
   run with a published release.
@@ -86,7 +92,25 @@ validation run below. The README beside them is `main`'s, as it stood before the
 | `vcf-bench-2/v331-rerun/attempt2-arm4-resume-stopped/` | Arm 4's second resume, stopped at the start of govern to clear more space |
 | `vcf-bench-3/v331-rerun/attempt1-exit126/` | The first start of large-graph retrieval, which exited because the script was not executable |
 
-`main`'s `v331-rerun/README.md` on each host describes how each job ran.
+`main`'s `v331-rerun/README.md` on each host describes how each job ran, including the parts of the
+v3.3.1 rerun that the v3.3.4 rerun superseded (next section).
+
+## Superseded by the v3.3.4 rerun (2026-12-02)
+
+The revised manuscript reports every RQ1 check (groups A-E) from the v3.3.4 rerun, in
+`vcf-bench-3/v334-ae/` and `vcf-bench-{1,2}/v334-b/` on `main`. D's queries on the complete
+HG005 VCF are reported from both v3.3.1 and v3.3.4, so they stay on `main`. These earlier runs of
+the same checks moved here, from branch `results/v333-rerun` at `3d932a1b`.
+
+| Path | Kind | What it is | Cited in the supplement for |
+| --- | --- | --- | --- |
+| `vcf-bench-3/v333-ae/` | superseded | The v3.3.3 rerun of groups A, C, D and E (2026-11-27 to 11-29). Same results as v3.3.4, except that in six of A's runs the missing-token preflight query timed out on the COTTAS engine (`MISMATCH`), which v3.3.4 fixed | Missing-token preflight on COTTAS: 1,766 s or the 1,800 s timeout in six of A's runs (Table S20) |
+| `vcf-bench-1/v333-b/`, `vcf-bench-2/v333-b/` | superseded | The v3.3.3 rerun of group B: the 152 recorded HDT and COTTAS artifacts decoded again, 152/152 | |
+| `vcf-bench-3/v332-comunica/` | superseded | The v3.3.2 rerun of D's two native Comunica cells on one million HG005 records (HDT 7/13, COTTAS 10/13), the first with the runner that restarts the endpoint after a timeout or crash | |
+| `vcf-bench-3/shacl-sparql-qlever/` | pre-release | The first runs of group E and of the complete-VCF SHACL check with the full profile's SPARQL constraints on QLever, from the unreleased branch `feature/shacl-sparql-on-qlever` on the 3.3.2 image (2026-11-24/25). Same detections as v3.3.4 | |
+| `vcf-bench-1/18_converter_comparison-r2-rerun/` | superseded | The BioInterchange follow-up on the difficult-input VCFs, run by hand (2026-11-25). `main`'s `18_converter_comparison-bi-followup/` repeats it with a script (`benchmarks/converters/bi_followup.sh`), with the same results, and also compares the five-record VCF | |
+| `vcf-bench-2/v331-rerun/results/consumer_wgs__NG131FQA1I__first250000/`, `vcf-bench-2/v331-rerun/*consumer_wgs*` | superseded | Group C, the consumer WGS validation run, with v3.3.1 (PASS, 13/13, 0 violations in 117 batches). v3.3.4 gave the same result, and the paper reports v3.3.4 only | |
+| `vcf-bench-3/v331-rerun/results/16_scale_retrieval/r1000000__hdt__hdt__core__r1/`, `…/r1000000__cottas__cottas__core__r1/` | superseded | D's native Comunica-HDT and Comunica-COTTAS cells on one million HG005 records with v3.3.1, where the first timeout or crash stopped the endpoint (HDT Q1-Q4, COTTAS Q1-Q5 answered, and a truncated HDT Q5 answer recorded as a pass). The QLever cells of the same run, and its `retrieval.csv`, stay on `main` | Native Comunica endpoint failures (Section S8.3, Table S20) |
 
 ## Reading a file
 

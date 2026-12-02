@@ -1,0 +1,139 @@
+{
+  "engines": {
+    "qlever": {
+      "artifactOrigin": null,
+      "artifactSizeBytes": null,
+      "queries": {
+        "q01_record_density_1mb": {
+          "derived": false,
+          "status": "PASS",
+          "wallSeconds": 1.2675146460533142
+        },
+        "q02_variant_shape_counts": {
+          "derived": false,
+          "status": "PASS",
+          "wallSeconds": 18.779223605059087
+        },
+        "q03_titv": {
+          "derived": false,
+          "status": "PASS",
+          "wallSeconds": 15.14783361647278
+        },
+        "q04_filter_distribution": {
+          "derived": false,
+          "status": "PASS",
+          "wallSeconds": 8.227574666962028
+        },
+        "q05_sample_genotype_counts": {
+          "derived": false,
+          "status": "PASS",
+          "wallSeconds": 87.73538940493017
+        },
+        "q06_ac_an_distribution": {
+          "derived": false,
+          "status": "PASS",
+          "wallSeconds": 99.82793815992773
+        },
+        "q07_file_metadata": {
+          "derived": false,
+          "status": "PASS",
+          "wallSeconds": 0.009215619415044785
+        },
+        "q08_header_line_census": {
+          "derived": false,
+          "status": "PASS",
+          "wallSeconds": 0.0046958960592746735
+        },
+        "q09_predicate_census": {
+          "derived": false,
+          "status": "PASS",
+          "wallSeconds": 7.187378061003983
+        },
+        "q10_class_census": {
+          "derived": false,
+          "status": "PASS",
+          "wallSeconds": 56.37120241485536
+        },
+        "q11_record_digest": {
+          "derived": false,
+          "status": "PASS",
+          "wallSeconds": 51.24045447073877
+        },
+        "q12_info_value_digest": {
+          "derived": false,
+          "status": "PASS",
+          "wallSeconds": 158.61142754834145
+        },
+        "q13_format_value_digest": {
+          "derived": false,
+          "status": "PASS",
+          "wallSeconds": 130.74836056865752
+        }
+      },
+      "querySeconds": 635.1582086784765,
+      "setupSeconds": 834.1499423328787,
+      "slowestQuery": "q12_info_value_digest",
+      "status": "TIMING_ONLY"
+    }
+  },
+  "oracle": {
+    "censusSeconds": 0.0002313600853085518,
+    "perQuerySeconds": {
+      "q01_record_density_1mb": 468.01584571041167,
+      "q02_variant_shape_counts": 468.01584571041167,
+      "q03_titv": 468.01584571041167,
+      "q04_filter_distribution": 468.01584571041167,
+      "q05_sample_genotype_counts": 497.04970359802246,
+      "q06_ac_an_distribution": 497.04970359802246,
+      "q07_file_metadata": 468.01584571041167,
+      "q08_header_line_census": 468.01584571041167,
+      "q09_predicate_census": 468.01584571041167,
+      "q10_class_census": 468.01584571041167,
+      "q11_record_digest": 468.01584571041167,
+      "q12_info_value_digest": 468.01584571041167,
+      "q13_format_value_digest": 497.04970359802246
+    },
+    "phases": {
+      "assemblySeconds": 158.5929529555142,
+      "censusSeconds": 0.0002313600853085518,
+      "readerOpenSeconds": 0.00722130760550499,
+      "sampleBlockSeconds": 29.033857887610793,
+      "scanSeconds": 338.44952933490276
+    },
+    "sampleLevelQueries": [
+      "q05_sample_genotype_counts",
+      "q06_ac_an_distribution",
+      "q13_format_value_digest"
+    ],
+    "totalSeconds": 501.40067525953054,
+    "vcfParseSeconds": 501.4004397056997
+  },
+  "preparation": {
+    "materializationSeconds": 956.2002848610282,
+    "shaclSeconds": null
+  },
+  "queryIds": [
+    "q01_record_density_1mb",
+    "q02_variant_shape_counts",
+    "q03_titv",
+    "q04_filter_distribution",
+    "q05_sample_genotype_counts",
+    "q06_ac_an_distribution",
+    "q07_file_metadata",
+    "q08_header_line_census",
+    "q09_predicate_census",
+    "q10_class_census",
+    "q11_record_digest",
+    "q12_info_value_digest",
+    "q13_format_value_digest"
+  ],
+  "totals": {
+    "engineQuerySeconds": {
+      "qlever": 635.1582086784765
+    },
+    "engineSetupSeconds": {
+      "qlever": 834.1499423328787
+    },
+    "oracleSeconds": 501.40067525953054
+  }
+}

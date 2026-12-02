@@ -1,0 +1,245 @@
+
+[2026-11-28T12:53:37] $ docker version
+Client: Docker Engine - Community
+ Version:           29.8.1
+ API version:       1.56
+ Go version:        go1.26.8
+ Git commit:        4a63305
+ Built:             Tue Sep 15 16:25:26 2026
+ OS/Arch:           linux/amd64
+ Context:           default
+
+Server: Docker Engine - Community
+ Engine:
+  Version:          29.8.1
+  API version:      1.56 (minimum version 1.40)
+  Go version:       go1.26.8
+  Git commit:       464cd50
+  Built:            Tue Sep 15 16:25:26 2026
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          v2.3.5
+  GitCommit:        1294c24a7da8e5a793ed378161673abe94118892
+ runc:
+  Version:          1.5.1
+  GitCommit:        v1.5.1-0-g8f2685a4
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+[exit 0]
+
+[2026-11-28T12:53:38] $ docker image inspect ecrum19/vcf-rdfizer:3.3.3
+[
+    {
+        "Id": "sha256:d3b857819ecd2834016e26f383c3bc81185e7c1f0f985db3184f7da61890b558",
+        "RepoTags": [
+            "ecrum19/vcf-rdfizer:3.3.3"
+        ],
+        "RepoDigests": [
+            "ecrum19/vcf-rdfizer@sha256:d3b857819ecd2834016e26f383c3bc81185e7c1f0f985db3184f7da61890b558"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-11-27T13:05:54.198529999Z",
+        "Config": {
+            "Env": [
+                "PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "JAVA_HOME=/opt/java/openjdk",
+                "LANG=en_US.UTF-8",
+                "LANGUAGE=en_US:en",
+                "LC_ALL=en_US.UTF-8",
+                "JAVA_VERSION=jdk-11.0.33+10",
+                "RMLSTREAMER_JAR=/opt/rmlstreamer/RMLStreamer-v2.5.0-standalone.jar",
+                "JAR=/opt/rmlstreamer/RMLStreamer-v2.5.0-standalone.jar",
+                "HDTC_BIN=/usr/local/bin/hdtc",
+                "HDT_INDEX_MEMORY_LIMIT=512M",
+                "HDT_MERGE_MEMORY_LIMIT=512M",
+                "COTTAS_MERGE_BATCH_ROWS=2048",
+                "RDF2HDT_BIN=/usr/local/bin/rdf2hdt",
+                "HDT2RDF_BIN=/usr/local/bin/hdt2rdf",
+                "COTTAS_PYTHON_BIN=/opt/pycottas-venv/bin/python",
+                "QLEVER_INDEX_BUILDER_BIN=/opt/qlever/bin/qlever-index",
+                "QLEVER_SERVER_BIN=/opt/qlever/bin/qlever-server",
+                "LD_LIBRARY_PATH=/usr/local/lib"
+            ],
+            "Entrypoint": [
+                "/__cacert_entrypoint.sh"
+            ],
+            "WorkingDir": "/work",
+            "Labels": {
+                "org.opencontainers.image.created": "2026-11-27T12:58:49.555Z",
+                "org.opencontainers.image.description": "A Python tool for the semantic conversion of VCF to serialized RDF and various compressed formats (HDT, COTTAS, GZ, BR).",
+                "org.opencontainers.image.licenses": "MIT",
+                "org.opencontainers.image.revision": "566524f62c4a429b59b0c5b011f0fc5e4884cf19",
+                "org.opencontainers.image.source": "https://github.com/ecrum19/VCF-RDFizer",
+                "org.opencontainers.image.title": "VCF-RDFizer",
+                "org.opencontainers.image.url": "https://github.com/ecrum19/VCF-RDFizer",
+                "org.opencontainers.image.version": "3.3.3"
+            }
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 2969280867,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:2a89eb4dbc78f8fe790775a4e807e1355ba2f6b145c8dd7a267a782df1605124",
+                "sha256:758b22fe15be2c330dcead0c1b50476c074e113ec507627c6430337ffc9daa5e",
+                "sha256:7edbb999b31dd178918d0bfcfcd9e85237b7d4ab7c6033e470511a14087f99e6",
+                "sha256:d4736e574e4c52757f395385101bb24e52e2bcfe49ef47584a4320182c220191",
+                "sha256:78eae61a873caeb0200692bbc4ff613a4a059d2b499c4b2a7e5e0db241470e40",
+                "sha256:72c64d2978864730d459d17fdcf87d9aafbbc37882ba1fb04e0b6d8d91313aec",
+                "sha256:cd2844cb51c6655fdd6b42423a53d4769316e099e7b16b0123d8039ec3cb41f9",
+                "sha256:fbe718555fdf6352511f755be4c46e1ec9a26e94ad1eee5be806ca4918aeb94b",
+                "sha256:22f7ff0313f92dcbe82423cdaf90abb2c19a18b76f67cbf5760eef34a6518c50",
+                "sha256:70427a30d28b50c9dbc10ab086e12220924ec4220fb82b83ce638d2093683a9e",
+                "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+                "sha256:1c7e03dd9b7f267a71fdbd162f17f7bccf59defb9e836db3657a950910ab4f15",
+                "sha256:137ea965d0ee67228aa5dbc15587167f51b3a7d7d734209da08e79e4e30c0e4e",
+                "sha256:7a956af48748456b0d1909af624ed4018c7ee537981c668e910b3842da0a512b",
+                "sha256:5f9acb8d680a5daabfccdc706c82bdebfd2c91f5e01e3b74719ba53d4d13c61f",
+                "sha256:6b92be9a69571a4f3169569b25266c09d80f535d59ba6060ba183bb0cc2b5a06",
+                "sha256:cd1b68d78ec9245b87d408442dd48c62eb075f68962eeeee569d323b4835a1d3",
+                "sha256:79b52e776af57f94f64b55d06256e65557a69cfcb19e38a1f9945568d8ba2369",
+                "sha256:f00585ab450f902c5b3abb7b437e5c27b4cc41527c80b1440607f9a1a5349297",
+                "sha256:36badc529a3ad03985d6cce76498f5f19b908b179802c48b1105ce98372a0ba9",
+                "sha256:9cf60609c275d8c19569070c8211dca2310af11a748cb677dbdeba6fda8eac59",
+                "sha256:3f87da9367501b7f750fa7e1ea69a19cb84eaaf25a314c940c4f93e3acba4329",
+                "sha256:6103438bce5345d32309dbe134e7ee94bd3a76a5e03f46f3bf66bd09dce09a48",
+                "sha256:a9e28be319b7e8ead019ca206db3eed492bb022267295934dc63367aab26e951",
+                "sha256:406364d838b80710f7ace2266ee22ccbe7ea003604fcf332d202e3caef453f0c",
+                "sha256:d4681ec99f6852296ac84ed4d6869b6327325cfd068936ca1fbf700eb5731450",
+                "sha256:971bcc239d2d97d86f0caf72cc7e2ee04b147b0c80a3534639ffad5da8976277",
+                "sha256:6636ea0fd3d6e2515f7e5e3e63f494b74f75c3648ff20829498dbc770f003560",
+                "sha256:496a6ad618b7f62b85665e08ce57df4b5c88c9cb52dcb8a6e13421feed615b3c",
+                "sha256:9d51b6cc1632d4194976730f76c996c728fb36dd3b5fac9550114e2f8756d399",
+                "sha256:f201c94c9c908390ef5c9d8d363073c3e5fdd5c44ec3aa1a76bd3c58dbe4696b",
+                "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-11-27T20:47:25.261191933Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:d3b857819ecd2834016e26f383c3bc81185e7c1f0f985db3184f7da61890b558",
+            "size": 1609
+        },
+        "Identity": {
+            "Pull": [
+                {
+                    "Repository": "docker.io/ecrum19/vcf-rdfizer"
+                }
+            ]
+        }
+    }
+]
+[exit 0]
+
+[2026-11-28T12:53:38] $ docker run --rm --label vcf-rdfizer.run=20261128T125337-1196301 --user 1000:1000 -v /home/ubuntu/vrdev-test/v333-ae/VCF-RDFizer/test/test_vcf_files:/data/in:ro -v /home/ubuntu/vrdev-test/v333-ae/core_outputs/12_modes_smoke/phaseA_convert/out/.intermediate/tsv:/data/tsv -v /home/ubuntu/vrdev-test/v333-ae/core_outputs/12_modes_smoke/phaseA_convert/out/run_metrics/test-1k__20261128T125337:/data/metrics ecrum19/vcf-rdfizer:3.3.3 bash -lc 'set -euo pipefail; rm -f /data/metrics/timings/tsv/test-1k.txt; if [[ -x /usr/bin/time ]] && /usr/bin/time --version >/dev/null 2>&1; then /usr/bin/time -v -o /data/metrics/timings/tsv/test-1k.txt -- bash /opt/vcf-rdfizer/vcf_as_tsv.sh /data/in/test-1k.vcf /data/tsv; else { time -p bash /opt/vcf-rdfizer/vcf_as_tsv.sh /data/in/test-1k.vcf /data/tsv; } > /data/metrics/timings/tsv/test-1k.txt 2>&1; fi'
+✅ Wrote: /data/tsv/test-1k.records.tsv
+✅ Wrote: /data/tsv/test-1k.header_lines.tsv
+✅ Wrote: /data/tsv/test-1k.file_metadata.tsv
+[exit 0]
+
+[2026-11-28T12:53:38] $ docker run --rm --label vcf-rdfizer.run=20261128T125337-1196301 --user 1000:1000 -v /home/ubuntu/vrdev-test/v333-ae/VCF-RDFizer/test/test_vcf_files:/data/in:ro -v /home/ubuntu/vrdev-test/v333-ae/core_outputs/12_modes_smoke/phaseA_convert/out/run_metrics/test-1k__20261128T125337/_generated_rules:/data/rules:ro -v /home/ubuntu/vrdev-test/v333-ae/core_outputs/12_modes_smoke/phaseA_convert/out/.intermediate/tsv:/data/tsv:ro -v /home/ubuntu/vrdev-test/v333-ae/core_outputs/12_modes_smoke/phaseA_convert/out:/data/out -v /home/ubuntu/vrdev-test/v333-ae/core_outputs/12_modes_smoke/phaseA_convert/out/run_metrics/test-1k__20261128T125337:/data/metrics -w /data/rules -e JAR=/opt/rmlstreamer/RMLStreamer-v2.5.0-standalone.jar -e IN=/data/rules/test-1k.rules.ttl -e OUT_DIR=/data/out -e OUT_NAME=test-1k -e RDF_STORAGE_MODE=space-optimized -e SPARK_PARTITIONS=8 -e RUN_ID=20261128T125337 -e TIMESTAMP=2026-11-28T12:53:37 -e TSV_EXIT_CODE=0 -e TSV_WALL_SECONDS=0.501269 -e TSV_USER_SECONDS=0.010000 -e TSV_SYS_SECONDS=0.000000 -e TSV_MAX_RSS_KB=7864 -e TSV_OUTPUT_SIZE_BYTES=78511 -e 'TSV_OUTPUT_PATH=/data/tsv/test-1k.records.tsv|/data/tsv/test-1k.header_lines.tsv|/data/tsv/test-1k.file_metadata.tsv' -e IN_VCF=/data/in/test-1k.vcf -e LOGDIR=/data/metrics -e PROGRESS_FILE=/data/metrics/.progress/rmlstreamer-test-1k.jsonl ecrum19/vcf-rdfizer:3.3.3 bash /opt/vcf-rdfizer/run_conversion.sh
+11:53:39,145 INFO  io.rml.framework.Main$                                        - Mapping file: /data/rules/test-1k.rules.ttl
+Job name: RMLStreamer
+Base IRI: /
+Parallelise over local task slots: true
+Maximum parallelism: None
+Post processor: None
+Checkpoint interval: /
+Auto Watermark interval: 50
+Output method: File
+Output file: /data/out/test-1k/.rmlstreamer-parts-test-1k-1
+Kafka broker list: /
+Kafka topic: /
+Kafka topic partition id: /
+Output TCP socket: /
+Function description locations: None
+Discard output: false
+11:53:39,617 WARN  io.rml.framework.core.model.csvw.CSVWDialect                  - Only csvw:delimiter is supported, other dialect options will be ignored!
+11:53:39,625 WARN  io.rml.framework.core.model.csvw.CSVWDialect                  - Only csvw:delimiter is supported, other dialect options will be ignored!
+11:53:39,626 WARN  io.rml.framework.core.model.csvw.CSVWDialect                  - Only csvw:delimiter is supported, other dialect options will be ignored!
+11:53:39,627 WARN  io.rml.framework.core.model.csvw.CSVWDialect                  - Only csvw:delimiter is supported, other dialect options will be ignored!
+11:53:39,628 WARN  io.rml.framework.core.model.csvw.CSVWDialect                  - Only csvw:delimiter is supported, other dialect options will be ignored!
+11:53:39,630 WARN  io.rml.framework.core.model.csvw.CSVWDialect                  - Only csvw:delimiter is supported, other dialect options will be ignored!
+11:53:39,631 WARN  io.rml.framework.core.model.csvw.CSVWDialect                  - Only csvw:delimiter is supported, other dialect options will be ignored!
+11:53:39,632 WARN  io.rml.framework.core.model.csvw.CSVWDialect                  - Only csvw:delimiter is supported, other dialect options will be ignored!
+11:53:39,633 WARN  io.rml.framework.core.model.csvw.CSVWDialect                  - Only csvw:delimiter is supported, other dialect options will be ignored!
+11:53:39,635 WARN  io.rml.framework.core.model.csvw.CSVWDialect                  - Only csvw:delimiter is supported, other dialect options will be ignored!
+11:53:39,637 WARN  io.rml.framework.core.model.csvw.CSVWDialect                  - Only csvw:delimiter is supported, other dialect options will be ignored!
+11:53:39,637 WARN  io.rml.framework.core.model.csvw.CSVWDialect                  - Only csvw:delimiter is supported, other dialect options will be ignored!
+Number of standard stream triple maps: 12
+Total extracted std triple maps: 12
+Number of standard stream triple maps: 0
+Total extracted std triple maps: 0
+11:53:39,702 INFO  io.rml.framework.Main$                                        - Dataset Job Found.
+11:53:39,748 INFO  io.rml.framework.Main$                                        - 2 Triple Maps are found.
+11:53:39,757 INFO  io.rml.framework.Main$                                        - 2 Triple Maps are found.
+11:53:39,758 INFO  io.rml.framework.Main$                                        - 2 Triple Maps are found.
+11:53:39,759 INFO  io.rml.framework.Main$                                        - 3 Triple Maps are found.
+11:53:39,759 INFO  io.rml.framework.Main$                                        - 3 Triple Maps are found.
+11:53:42,973 WARN  org.apache.flink.runtime.webmonitor.WebMonitorUtils           - Log file environment variable 'log.file' is not set.
+11:53:42,973 WARN  org.apache.flink.runtime.webmonitor.WebMonitorUtils           - JobManager log files are unavailable in the web dashboard. Log file location not found in environment variable 'log.file' or configuration key 'web.log.path'.
+11:53:43,631 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+11:53:43,628 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+11:53:43,629 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+11:53:43,629 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+11:53:43,631 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+11:53:43,685 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+11:53:43,690 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+11:53:43,729 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+11:53:43,734 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+11:53:43,733 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+11:53:43,769 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+11:53:43,737 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+11:53:43,782 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+11:53:43,780 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+11:53:43,779 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+11:53:43,787 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+11:53:43,790 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+11:53:43,790 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+11:53:43,792 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+11:53:43,793 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+11:53:43,796 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+11:53:43,796 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+11:53:43,844 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+11:53:43,850 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+11:53:43,876 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+11:53:43,906 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+11:53:43,916 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+11:53:43,908 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+11:53:43,929 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+11:53:43,938 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+11:53:43,979 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+11:53:44,014 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+11:53:44,025 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+11:53:44,029 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+11:53:44,042 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+11:53:44,075 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+11:53:44,088 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+11:53:44,120 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+11:53:44,120 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+11:53:44,189 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+WARNING: metrics header mismatch; backed up to /data/metrics/metrics_csv_bak_20261128T125337.csv and creating new metrics file.
+Done.
+JSON: /data/metrics/stages/conversion/test-1k.json
+CSV:  /data/metrics/metrics.csv
+[exit 0]
+
+[2026-11-28T12:53:51] $ docker volume create vcf-rdfizer-test-1k-1196301-1795866831942272894
+vcf-rdfizer-test-1k-1196301-1795866831942272894
+[exit 0]
+
+[2026-11-28T12:53:51] $ docker run --rm --label vcf-rdfizer.run=20261128T125337-1196301 --mount type=volume,source=vcf-rdfizer-test-1k-1196301-1795866831942272894,target=/work ecrum19/vcf-rdfizer:3.3.3 bash -lc 'chmod 1777 /work'
+[exit 0]
+
+[2026-11-28T12:53:52] $ docker run --rm --label vcf-rdfizer.run=20261128T125337-1196301 --user 1000:1000 --mount type=volume,source=vcf-rdfizer-test-1k-1196301-1795866831942272894,target=/work -v /home/ubuntu/vrdev-test/v333-ae/core_outputs/12_modes_smoke/phaseA_convert/out/test-1k:/data/in:ro -v /home/ubuntu/vrdev-test/v333-ae/core_outputs/12_modes_smoke/phaseA_convert/out/test-1k:/data/out -v /home/ubuntu/vrdev-test/v333-ae/core_outputs/12_modes_smoke/phaseA_convert/out/run_metrics/test-1k__20261128T125337:/data/metrics ecrum19/vcf-rdfizer:3.3.3 python3 /opt/vcf-rdfizer/partitioned_compression.py --source /data/in/test-1k.nt.gz --output-dir /data/out --output-name test-1k --methods hdt,cottas --cottas-indexes spo --target-chunk-bytes 536870912 --min-chunk-bytes 134217728 --max-chunk-bytes 1073741824 --expected-triples 94919 --result-path /data/out/.test-1k.partitioned-results.json --progress-path /data/metrics/.progress/partitioned-test-1k.jsonl --allow-index-failures
+HDT index ready: /data/out/test-1k.hdt.index.v1-1
+[exit 0]
+
+[2026-11-28T12:54:04] $ docker volume rm -f vcf-rdfizer-test-1k-1196301-1795866831942272894
+vcf-rdfizer-test-1k-1196301-1795866831942272894
+[exit 0]

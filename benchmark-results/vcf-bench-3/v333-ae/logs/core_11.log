@@ -1,0 +1,44 @@
+    - biomedsem profile: manuscript configuration; every claim covered
+    -   reps=3 (at scale: 1)  corpus truncated to 250000 records (whole: HG005_GRCh38.vcf.gz)
+
+=== 11_covering_set.sh ===
+
+=== §5.1 covering set on test-1k.vcf ===
+    - row1
+    - row2
+    - row3
+    - row4
+    - row5
+    - row6
+    - row7
+    - row8
+    - row9
+    - row10
+[1m==>[0m Done. Verify coverage with:
+  python3 /home/ubuntu/vrdev-test/v333-ae/harness-core/benchmarks/analysis/datasets.py coverage 11_covering_set
+
+datasets.py coverage re-derives, from the recorded command lines, that every
+option value appears and every option pair is covered — so an edit to the table
+that breaks coverage is caught rather than assumed.
+
+Expect 'Pair coverage: complete'. Exactly three pairs can never be covered, and
+they are excluded by construction rather than by exception: --hdt-strategy
+single cannot sit beside space-optimized storage, beside cottas, or beside
+hdt,cottas. Any OTHER gap is a defect in this table — do not dismiss one as
+'required' without reading hdt_strategy_rejection() in the wrapper, which is the
+only place a combination is actually refused.
+
+Coverage counts only cells that exited 0, so a row that fails shows up as lost
+coverage rather than as an error. Check the per-cell exit codes too.
+
+=== Collecting ===
+09_awkward_inputs: 16 cells — 11 ok, 3 non-zero, 2 skipped
+  /home/ubuntu/vrdev-test/v333-ae/core_outputs/09_awkward_inputs/tidy.csv
+  exit 1: awkward_truncated
+  exit 1: link__gene-demo
+  exit 1: link__rsid-dbsnp
+11_covering_set: 10 cells — 10 ok, 0 non-zero, 0 skipped
+  /home/ubuntu/vrdev-test/v333-ae/core_outputs/11_covering_set/tidy.csv
+
+All selected experiments completed.
+pruned 0 files, 0.0 GB, under /home/ubuntu/vrdev-test/v333-ae/core_outputs/11_covering_set

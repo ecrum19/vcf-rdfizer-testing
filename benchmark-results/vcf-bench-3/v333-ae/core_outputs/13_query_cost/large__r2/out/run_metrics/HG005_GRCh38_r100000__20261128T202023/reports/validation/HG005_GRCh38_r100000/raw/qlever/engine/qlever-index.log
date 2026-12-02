@@ -1,0 +1,43 @@
+2026-11-28 19:41:41.178 - INFO: [1mQLever index builder bfd5741, compiled on Thu Sep  3 17:32:42 UTC 2026 using git hash bfd5741[22m
+2026-11-28 19:41:41.179 - WARN: Implicitly using the parallel parser for a single input file for reasons of backward compatibility; this is deprecated, please use the command-line option --parallel-parsing or -p
+2026-11-28 19:41:41.179 - INFO: Processing triples from single input stream /work/vcf-rdfizer-validation-wv6ue4sc/input.nt (parallel = true) ...
+2026-11-28 19:41:41.179 - INFO: Locale was not specified in settings file, default is en_US
+2026-11-28 19:41:41.179 - INFO: You specified "locale = en_US" and "ignore-punctuation = 0"
+2026-11-28 19:41:41.179 - INFO: By default, integers that cannot be represented by QLever will throw an exception
+2026-11-28 19:41:41.179 - INFO: Parsing input triples and creating partial vocabularies, one per batch ...
+2026-11-28 19:41:46.546 - INFO: Triples parsed: 10,000,000 [average speed 2.0 M/s, last batch 2.0 M/s, fastest 2.0 M/s, slowest 2.0 M/s] 2026-11-28 19:41:51.005 - INFO: Triples parsed: 17,098,746 [average speed 1.8 M/s, last batch 2.0 M/s, fastest 2.0 M/s, slowest 2.0 M/s] 
+2026-11-28 19:41:52.279 - INFO: Number of triples created (including QLever-internal ones): 17,098,746 [may contain duplicates]
+2026-11-28 19:41:52.279 - INFO: Number of partial vocabularies created: 2
+2026-11-28 19:41:52.538 - INFO: Merging partial vocabularies ...
+2026-11-28 19:41:53.905 - INFO: Words merged: 3,529,126 [average speed 2.6 M/s] 
+2026-11-28 19:41:54.187 - INFO: Finished writing compressed internal vocabulary, size = 22.4 MB [uncompressed = 220.7 MB, ratio = 10%]
+2026-11-28 19:41:54.187 - INFO: Number of words in external vocabulary: 3,529,126
+2026-11-28 19:41:54.221 - INFO: Converting triples from local IDs to global IDs ...
+2026-11-28 19:41:54.771 - INFO: Triples converted: 10,000,000 [average speed 18.4 M/s, last batch 18.4 M/s, fastest 18.4 M/s, slowest 18.4 M/s] 2026-11-28 19:41:54.942 - INFO: Triples converted: 17,098,746 [average speed 23.9 M/s, last batch 18.4 M/s, fastest 18.4 M/s, slowest 18.4 M/s] 
+2026-11-28 19:41:55.194 - INFO: Creating permutations SPO and SOP ...
+2026-11-28 19:41:55.700 - INFO: Triples sorted: 10,000,000 [average speed 19.8 M/s, last batch 19.8 M/s, fastest 19.8 M/s, slowest 19.8 M/s] 2026-11-28 19:41:55.990 - INFO: Number of inputs to `uniqueView`: 17,098,746
+2026-11-28 19:41:55.990 - INFO: Number of unique elements: 17,098,746
+2026-11-28 19:41:55.990 - INFO: Triples sorted: 17,098,746 [average speed 21.5 M/s, last batch 19.8 M/s, fastest 19.8 M/s, slowest 19.8 M/s] 
+2026-11-28 19:41:56.850 - INFO: Statistics for SPO: #relations = 3,459,556, #blocks = 367, #triples = 17,098,746
+2026-11-28 19:41:56.850 - INFO: Statistics for SOP: #relations = 3,459,556, #blocks = 367, #triples = 17,098,746
+2026-11-28 19:41:56.854 - INFO: Number of distinct patterns: 24
+2026-11-28 19:41:56.854 - INFO: Number of subjects with pattern: 3,459,556 [all]
+2026-11-28 19:41:56.854 - INFO: Total number of distinct subject-predicate pairs: 14,739,173
+2026-11-28 19:41:56.854 - INFO: Average number of predicates per subject: 4.3
+2026-11-28 19:41:56.854 - INFO: Average number of subjects per predicate: 204,711
+2026-11-28 19:41:57.550 - INFO: Creating permutations OSP and OPS ...
+2026-11-28 19:41:59.445 - INFO: Triples sorted: 10,000,000 [average speed 5.3 M/s, last batch 5.3 M/s, fastest 5.3 M/s, slowest 5.3 M/s] 2026-11-28 19:42:00.109 - INFO: Triples sorted: 17,098,746 [average speed 6.7 M/s, last batch 5.3 M/s, fastest 5.3 M/s, slowest 5.3 M/s] 
+2026-11-28 19:42:00.113 - INFO: Statistics for OSP: #relations = 3,729,121, #blocks = 567, #triples = 17,098,746
+2026-11-28 19:42:00.113 - INFO: Statistics for OPS: #relations = 3,729,121, #blocks = 567, #triples = 17,098,746
+2026-11-28 19:42:00.118 - INFO: Adding 3,459,556 triples to the POS and PSO permutation for the internal `ql:has-pattern` ...
+2026-11-28 19:42:00.253 - INFO: Creating permutations PSO and POS ...
+2026-11-28 19:42:00.359 - INFO: Number of inputs to `uniqueView`: 3,459,556
+2026-11-28 19:42:00.359 - INFO: Number of unique elements: 3,459,556
+2026-11-28 19:42:00.359 - INFO: Triples sorted: 3,459,556 [average speed 32.8 M/s] 
+2026-11-28 19:42:00.580 - INFO: Statistics for PSO: #relations = 1, #blocks = 111, #triples = 3,459,556
+2026-11-28 19:42:00.580 - INFO: Statistics for POS: #relations = 1, #blocks = 111, #triples = 3,459,556
+2026-11-28 19:42:00.957 - INFO: Creating permutations PSO and POS ...
+2026-11-28 19:42:01.878 - INFO: Triples sorted: 10,000,000 [average speed 10.9 M/s, last batch 10.9 M/s, fastest 10.9 M/s, slowest 10.9 M/s] 2026-11-28 19:42:02.606 - INFO: Triples sorted: 17,098,746 [average speed 10.4 M/s, last batch 10.9 M/s, fastest 10.9 M/s, slowest 10.9 M/s] 
+2026-11-28 19:42:02.692 - INFO: Statistics for PSO: #relations = 72, #blocks = 589, #triples = 17,098,746
+2026-11-28 19:42:02.692 - INFO: Statistics for POS: #relations = 72, #blocks = 589, #triples = 17,098,746
+2026-11-28 19:42:02.693 - INFO: Index build completed

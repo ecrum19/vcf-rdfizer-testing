@@ -1,0 +1,63 @@
+    - biomedsem profile: manuscript configuration; every claim covered
+    -   reps=3 (at scale: 1)  corpus truncated to 250000 records (whole: HG005_GRCh38.vcf.gz)
+
+=== 06_equivalence.sh ===
+
+=== §4.1 representation equivalence on test-10k.vcf ===
+    - engines: all  (targets: all produced artifacts)
+    - encoding__plain__expanded
+    -   exit 1 (recorded; see /home/ubuntu/vrdev-test/v333-ae/core_outputs/06_equivalence/encoding__plain__expanded/stderr.log)
+    - encoding__plain__condensed
+    - encoding__space-optimized__expanded
+    -   exit 1 (recorded; see /home/ubuntu/vrdev-test/v333-ae/core_outputs/06_equivalence/encoding__space-optimized__expanded/stderr.log)
+    - encoding__space-optimized__condensed
+
+=== §4.1 mechanism check: single-pass vs partitioned merge ===
+    - mechanism__hdt_single
+    -   exit 1 (recorded; see /home/ubuntu/vrdev-test/v333-ae/core_outputs/06_equivalence/mechanism__hdt_single/stderr.log)
+benchmark warning: cell failed, continuing: 06_equivalence/mechanism__hdt_single exit=1
+See /home/ubuntu/vrdev-test/v333-ae/core_outputs/06_equivalence/mechanism__hdt_single/stderr.log
+    - mechanism__hdt_partitioned
+
+=== §1.2 refusals are enforced, not silent ===
+    - refusal__single_with_cottas
+    -   exit 2 (recorded; see /home/ubuntu/vrdev-test/v333-ae/core_outputs/06_equivalence/refusal__single_with_cottas/stderr.log)
+    - refusal__single_with_space_optimized
+    -   exit 2 (recorded; see /home/ubuntu/vrdev-test/v333-ae/core_outputs/06_equivalence/refusal__single_with_space_optimized/stderr.log)
+[1m==>[0m Done. Build the structured dataset with:
+  python3 /home/ubuntu/vrdev-test/v333-ae/harness-core/benchmarks/analysis/collect_metrics.py 06_equivalence
+  python3 /home/ubuntu/vrdev-test/v333-ae/harness-core/benchmarks/analysis/datasets.py equivalence 06_equivalence
+
+Every cell equal to the oracle is one quotable sentence: 'every configuration
+answers all six biological queries identically to the source VCF.' Call out
+Q5/Q6 separately — they are the sample-layer traversals.
+
+Cells that failed in 06_equivalence:
+  06_equivalence/mechanism__hdt_single exit=1  /home/ubuntu/vrdev-test/v333-ae/core_outputs/06_equivalence/mechanism__hdt_single/stderr.log
+Every other cell still ran and is recorded.
+benchmark warning: 06_equivalence.sh exited non-zero
+
+=== Collecting ===
+06_equivalence: 8 cells — 3 ok, 5 non-zero, 0 skipped
+  /home/ubuntu/vrdev-test/v333-ae/core_outputs/06_equivalence/tidy.csv
+  exit 1: encoding__plain__expanded
+  exit 1: encoding__space-optimized__expanded
+  exit 1: mechanism__hdt_single
+  exit 2: refusal__single_with_cottas
+  exit 2: refusal__single_with_space_optimized
+09_awkward_inputs: 16 cells — 11 ok, 3 non-zero, 2 skipped
+  /home/ubuntu/vrdev-test/v333-ae/core_outputs/09_awkward_inputs/tidy.csv
+  exit 1: awkward_truncated
+  exit 1: link__gene-demo
+  exit 1: link__rsid-dbsnp
+11_covering_set: 10 cells — 10 ok, 0 non-zero, 0 skipped
+  /home/ubuntu/vrdev-test/v333-ae/core_outputs/11_covering_set/tidy.csv
+12_modes_smoke: 7 cells — 7 ok, 0 non-zero, 0 skipped
+  /home/ubuntu/vrdev-test/v333-ae/core_outputs/12_modes_smoke/tidy.csv
+13_query_cost: 6 cells — 6 ok, 0 non-zero, 0 skipped
+  /home/ubuntu/vrdev-test/v333-ae/core_outputs/13_query_cost/tidy.csv
+
+Experiments that exited non-zero:
+  06_equivalence.sh
+Their cells are still recorded; check stderr.log under each.
+pruned 2 files, 0.2 GB, under /home/ubuntu/vrdev-test/v333-ae/core_outputs/06_equivalence

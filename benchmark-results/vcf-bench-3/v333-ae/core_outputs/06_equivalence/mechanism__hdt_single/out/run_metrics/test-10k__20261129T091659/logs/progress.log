@@ -1,0 +1,19 @@
+[2026-11-29T09:16:59] Run started (mode=full)
+[2026-11-29T09:16:59] Checking Docker availability
+[2026-11-29T09:16:59] Docker availability check passed
+[2026-11-29T09:16:59] Ensuring image available: ecrum19/vcf-rdfizer:3.3.3
+[2026-11-29T09:16:59] Image ready
+[2026-11-29T09:16:59] Writeability checks passed
+[2026-11-29T09:16:59] Full pipeline started
+[2026-11-29T09:16:59] Input 1/1 started: test-10k
+[2026-11-29T09:17:00] Input 1: TSV conversion completed for test-10k
+[2026-11-29T09:17:13] Input 1: RDF conversion completed for test-10k
+[2026-11-29T09:17:22] Input 1: compression completed for test-10k
+[2026-11-29T09:17:22] Validation started: test-10k
+[2026-11-29T10:35:42] Validation failed: test-10k (exit_code=1)
+[2026-11-29T10:35:42] Validation started: test-10k__hdt
+[2026-11-29T11:23:23] Validation completed: test-10k__hdt (PASS)
+[2026-11-29T11:23:23] Input 1/1 failed at validation for test-10k: semantic VCF/RDF validation failed for 'test-10k' (aggregate). See results: /home/ubuntu/vrdev-test/v333-ae/core_outputs/06_equivalence/mechanism__hdt_single/out/run_metrics/test-10k__20261129T091659/reports/validation
+[2026-11-29T11:23:23] Input 1/1 finished with failures: test-10k
+[2026-11-29T11:23:23] Full pipeline completed with failures (1/1). Report: /home/ubuntu/vrdev-test/v333-ae/core_outputs/06_equivalence/mechanism__hdt_single/out/run_metrics/test-10k__20261129T091659/reports/failed_inputs.csv
+[2026-11-29T11:23:23] Run finished (exit_code=1)
