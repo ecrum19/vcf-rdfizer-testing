@@ -1534,7 +1534,7 @@ async function main() {
   DATASETS.forEach((name, i) => { D[name] = responses[i]; });
   const meta = D.campaign.meta;
   document.getElementById("dataMeta").textContent =
-    `VCF-RDFizer releases: ${D.facts.campaignVersion} for the core benchmark, ${D.facts.rq1Version} for the RQ1 checks (A–E), and ${D.facts.useCaseVersion} for the linked workflow, the large-graph retrieval timings and the converter comparison. ` +
+    `VCF-RDFizer releases: ${D.facts.campaignVersion} for the core benchmark, ${D.facts.rq1Version} for the RQ1 checks (A–E) and the large-graph retrieval timings, and ${D.facts.useCaseVersion} for the linked workflow, regional retrieval and the converter comparison. ` +
     `Site built ${meta.builtAt.replace("T", " ").replace("+00:00", " UTC")}` +
     (meta.repoCommit ? ` from commit ${meta.repoCommit}.` : ".");
   if (meta.repoCommit) document.getElementById("commitLink").href = `${REPO}/tree/${meta.repoCommit}`;
@@ -1553,8 +1553,9 @@ async function main() {
   renderHosts();
   document.getElementById("retrievalSource").textContent = "Sources: 18_converter_comparison; 04_scaling_records, " +
     "03_sample_representation, 01_storage_mode and 05_corpus_breadth, through scripts/figure_data.py; 13_query_cost and the " +
-    "N-Triples-only rerun (vcf-bench-2/nt-only); 14_regional_access and 16_scale_retrieval from the v3.3.1 rerun, " +
-    `with the native Comunica cells of 16_scale_retrieval from the ${D.facts.nativeVersion} rerun (vcf-bench-3/v334-ae/native_outputs).`;
+    "N-Triples-only rerun (vcf-bench-2/nt-only); 14_regional_access from the v3.3.1 rerun; " +
+    `16_scale_retrieval from the ${D.facts.scaleVersion} rerun (vcf-bench-3/v334-ae: QLever in scale_outputs and ` +
+    "scale_outputs_whole, native Comunica in native_outputs).";
   wireModal();
   wireQueryCatalogs();
   wirePolicyView();

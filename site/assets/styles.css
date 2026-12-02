@@ -73,7 +73,13 @@ code { font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 0.9
   padding: 1.2rem 1.4rem;
   box-shadow: var(--shadow);
 }
-.hero h1 { margin: 0 0 0.5rem; font-size: clamp(1.25rem, 4.5vw, 1.6rem); line-height: 1.22; max-width: 40ch; }
+.hero h1 { margin: 0 0 0.6rem; line-height: 1.2; }
+/* The tool name on its own line, and the subtitle across the full width, its lines balanced when it wraps. */
+.hero h1 .title-name { display: block; font-size: clamp(1.6rem, 5vw, 2.15rem); letter-spacing: -0.01em; }
+.hero h1 .title-sub { display: block; margin-top: 0.15rem; font-size: clamp(1.1rem, 3.4vw, 1.45rem);
+  font-weight: 600; opacity: 0.95; text-wrap: balance; }
+/* The colon stays in the text (screen readers, copying) but not on screen, where the line break separates. */
+.hero h1 .title-colon { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .hero .eyebrow { margin: 0 0 0.35rem; font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.8; }
 .hero p { margin: 0.3rem 0; }
 .hero a { color: #fff; }
