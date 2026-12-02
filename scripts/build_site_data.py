@@ -1280,6 +1280,8 @@ def facts(d: dict) -> dict[str, str]:
     out["cells"] = f"{campaign['totals']['cells']:,}"
     out["campaignHosts"] = words(len(campaign["hosts"]))
     out["useCaseVersion"] = listing([version(i) for i in usecase["convertImages"]])
+    # The archive release this site belongs to, as CITATION.cff records it.
+    out["archiveVersion"] = re.search(r"^version:\s*(\S+)", (ROOT / "CITATION.cff").read_text(encoding="utf-8"), re.M)[1]
 
     # Fidelity
     total = sum(v["comparisons"].values())

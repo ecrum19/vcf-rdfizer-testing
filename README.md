@@ -102,8 +102,10 @@ Use them, not the live service, whose data change.
 ## Zenodo archive
 
 The archive is [doi:10.5281/zenodo.23301185](https://doi.org/10.5281/zenodo.23301185)
-(all versions, resolving to the newest). Version v1.0.0, released on 2026-10-11 from
-commit `b08756e`, holds the records behind the manuscript's reported results:
+(all versions, resolving to the newest). Version v1.1.0 holds the records behind the
+revised manuscript's reported results, with every RQ1 check rerun with VCF-RDFizer v3.3.4.
+Version v1.0.0, released on 2026-10-11 from commit `b08756e`, holds the records behind the
+submitted manuscript:
 [doi:10.5281/zenodo.23301186](https://doi.org/10.5281/zenodo.23301186).
 
 The Zenodo record holds this repository without `BioMedSem_2026/` and `tool-docs/`.
@@ -231,8 +233,10 @@ The four additional datasets are direct downloads from the public IGSR and NIST 
 
 Please cite the manuscript, and this archive by its Zenodo record:
 [doi:10.5281/zenodo.23301185](https://doi.org/10.5281/zenodo.23301185) (all
-versions), or [doi:10.5281/zenodo.23301186](https://doi.org/10.5281/zenodo.23301186)
-for v1.0.0, the version the manuscript reports. Metadata are in
+versions, resolving to the newest), or by the version DOI of the release you used:
+v1.1.0 for the revised manuscript, or
+[doi:10.5281/zenodo.23301186](https://doi.org/10.5281/zenodo.23301186) for v1.0.0, the
+submitted manuscript. Metadata are in
 [`.zenodo.json`](.zenodo.json), the citation in [`CITATION.cff`](CITATION.cff).
 VCF-RDFizer itself is cited as
 [doi:10.5281/zenodo.23237635](https://doi.org/10.5281/zenodo.23237635) (all

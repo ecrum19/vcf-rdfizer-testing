@@ -390,25 +390,31 @@ const CHARTS = {
       const groups = [...new Set(rows.map((r) => r.group))];
       const outcomes = ["Kept or agrees", "Partly kept", "Lost or failed", "Measured cost"];
       const colors = [t.series[0], t.series[3], t.series[1], t.grid];
-      const colWidth = Math.max(110, Math.min(220, (width - 230) / 2));
+      // The aspect labels take a fixed column. The two converter columns share the rest of the card.
+      const narrow = width < 600;
+      const labelWidth = narrow ? 96 : 210;
+      const colWidth = Math.max(narrow ? 80 : 100, Math.floor((width - labelWidth - 40) / 2));
+      const fontSize = narrow ? 11 : 12.5;
       return {
-        data: { values: rows }, spacing: 14,
+        data: { values: rows }, spacing: 18,
         facet: { row: { field: "group", type: "nominal", sort: groups, title: null,
-          header: { labelFontSize: 12, labelFontWeight: 600, labelColor: t.text, labelAnchor: "start", labelOrient: "top" } } },
+          header: { labelFontSize: 12.5, labelFontWeight: 700, labelColor: t.text, labelAnchor: "start", labelOrient: "top", labelPadding: 6 } } },
         spec: {
-          width: colWidth * 2, height: { step: 30 },
+          width: colWidth * 2, height: { step: 34 },
           encoding: {
-            y: { field: "aspect", type: "nominal", sort: null, title: null, axis: { labelLimit: 220 } },
+            y: { field: "aspect", type: "nominal", sort: null, title: null,
+                 axis: { labelLimit: labelWidth, minExtent: labelWidth, domain: false, ticks: false, labelPadding: 10, labelFontSize: fontSize - 0.5 } },
             x: { field: "tool", type: "nominal", sort: ["BioInterchange", "VCF-RDFizer"], title: null,
-                 axis: { orient: "top", labelAngle: 0, labelFontWeight: 600 } },
+                 axis: { orient: "top", labelAngle: 0, labelFontWeight: 700, labelFontSize: 12.5, domain: false, ticks: false, labelPadding: 8 } },
             tooltip: [{ field: "group", title: "Comparison" }, { field: "aspect", title: "Aspect" }, { field: "tool", title: "Converter" },
               { field: "value", title: "Result" }, { field: "outcome", title: "Assessment" }, { field: "detail", title: "Detail" }],
           },
           layer: [
-            { mark: { type: "rect", stroke: t.surface, strokeWidth: 2, cornerRadius: 3 },
+            { mark: { type: "rect", stroke: t.surface, strokeWidth: 4, cornerRadius: 6 },
               encoding: { color: { field: "outcome", type: "nominal", title: null,
-                scale: { domain: outcomes, range: colors }, legend: { orient: "top", direction: "horizontal" } } } },
-            { mark: { type: "text", fontWeight: 600, fontSize: 12 },
+                scale: { domain: outcomes, range: colors },
+                legend: narrow ? { orient: "bottom", direction: "vertical" } : { orient: "top", direction: "horizontal" } } } },
+            { mark: { type: "text", fontWeight: 600, fontSize, limit: colWidth - 8 },
               encoding: { text: { field: "value" },
                 color: { condition: { test: "datum.assessment == 'measured'", value: t.text }, value: t.onSeqStrong } } },
           ],
@@ -825,16 +831,30 @@ function renderKpis() {
   const largest = Math.max(...D.retrieval.costBySize.map((r) => r.triples));
   const ownPassed = D.converters.questions.filter((q) => D.converters.outcomes
     .filter((o) => o.tool === "vcf-rdfizer" && o.question === q.id).every((o) => o.status === "PASS")).length;
+  // Each card: research question, a short name, the headline value, and one plain sentence.
+  // The fault card also lists what each validation layer detected on its own.
   const kpis = [
-    ["RQ1", `${num(v.comparisons.PASS)} / ${num(applicableComparisons(v))}`, fill("applicable SPARQL results agreed exactly with their source-derived counterparts; {comparisonsOther} more verified not applicable")],
-    ["RQ1", `${m.queries.detected} · ${m.core.detected} · ${m.full.detected}`, `of ${m.full.total} injected faults detected: source-comparison queries · with the default SHACL shapes · with the full SHACL profile`],
-    ["RQ2", `${agreeing} / ${arms.length} scenarios`, "with identical requester-specific match sets from the RDF and conventional workflows"],
-    ["RQ3", `${ownPassed} / ${D.converters.questions.length}`, fill("content questions matched the source-derived oracle on both inputs; {converterAllPass} was the only converter to match all")],
-    ["RQ3", `${millions(largest)} triples`, "largest graph queried; QLever query time remained approximately linear in graph size"],
-    ["RQ3", `≈ ${D.facts.breakEven} questions`, fill("break-even of the minimal RDF setup for the {sliceRecords}-record HG005 slice")],
+    { tag: "RQ1", name: "Agreement with the source", value: `${num(v.comparisons.PASS)} / ${num(applicableComparisons(v))}`,
+      note: fill("Applicable SPARQL results equal to their source-derived answers. Another {comparisonsOther} were verified as not applicable.") },
+    { tag: "RQ1", name: "Injected faults detected", value: `${m.full.detected} / ${m.full.total}`,
+      note: "Detected as each validation layer is added:",
+      breakdown: [["Source-comparison queries", m.queries.detected], ["Queries and default SHACL shapes", m.core.detected], ["Queries and the full SHACL profile", m.full.detected]] },
+    { tag: "RQ2", name: "Linked workflow", value: `${agreeing} / ${arms.length}`, unit: "scenarios",
+      note: "The RDF and conventional workflows returned identical match sets for every requester." },
+    { tag: "RQ3", name: "Converter comparison", value: `${ownPassed} / ${D.converters.questions.length}`, unit: "questions",
+      note: fill("Content questions matched the source-derived oracle on both inputs. {converterAllPass} was the only converter to match all of them.") },
+    { tag: "RQ3", name: "Largest graph queried", value: millions(largest), unit: "triples",
+      note: "QLever query time grew approximately linearly with graph size." },
+    { tag: "RQ3", name: "Break-even", value: `≈ ${D.facts.breakEven}`, unit: "questions",
+      note: fill("Separately executed questions after which the minimal RDF setup pays off on the {sliceRecords}-record HG005 slice.") },
   ];
-  document.getElementById("kpiGrid").innerHTML = kpis
-    .map(([tag, value, label]) => `<div class="kpi"><div class="kpi-tag">${esc(tag)}</div><div class="value">${esc(value)}</div><div class="label">${esc(label)}</div></div>`).join("");
+  document.getElementById("kpiGrid").innerHTML = kpis.map((k) => `
+    <article class="kpi">
+      <header class="kpi-head"><span class="rq-tag">${esc(k.tag)}</span><span class="kpi-name">${esc(k.name)}</span></header>
+      <p class="kpi-value">${esc(k.value)}${k.unit ? ` <span class="kpi-unit">${esc(k.unit)}</span>` : ""}</p>
+      <p class="kpi-note">${esc(k.note)}</p>
+      ${k.breakdown ? `<dl class="kpi-breakdown">${k.breakdown.map(([label, n]) => `<div><dt>${esc(label)}</dt><dd>${esc(n)}</dd></div>`).join("")}</dl>` : ""}
+    </article>`).join("");
 }
 
 // Not-applicable query slots are recorded separately from applicable comparisons.
@@ -1514,7 +1534,7 @@ async function main() {
   DATASETS.forEach((name, i) => { D[name] = responses[i]; });
   const meta = D.campaign.meta;
   document.getElementById("dataMeta").textContent =
-    `Core benchmark: VCF-RDFizer ${D.facts.campaignVersion}; linked workflow, retrieval reruns, consumer WGS validation run and converter comparison: ${D.facts.useCaseVersion}. ` +
+    `VCF-RDFizer releases: ${D.facts.campaignVersion} for the core benchmark, ${D.facts.rq1Version} for the RQ1 checks (A–E), and ${D.facts.useCaseVersion} for the linked workflow, the large-graph retrieval timings and the converter comparison. ` +
     `Site built ${meta.builtAt.replace("T", " ").replace("+00:00", " UTC")}` +
     (meta.repoCommit ? ` from commit ${meta.repoCommit}.` : ".");
   if (meta.repoCommit) document.getElementById("commitLink").href = `${REPO}/tree/${meta.repoCommit}`;
