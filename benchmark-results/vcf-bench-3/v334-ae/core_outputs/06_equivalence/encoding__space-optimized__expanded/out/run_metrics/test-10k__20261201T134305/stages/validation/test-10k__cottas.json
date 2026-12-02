@@ -1,0 +1,57 @@
+{
+  "run_id": "20261201T134305",
+  "timestamp": "2026-12-01T13:43:05",
+  "stage": "validation",
+  "validation_id": "test-10k__cottas",
+  "vcf_path": "/home/ubuntu/vrdev-test/v334-ae/VCF-RDFizer/test/test_vcf_files/test-10k.vcf",
+  "rdf_path": "/home/ubuntu/vrdev-test/v334-ae/core_outputs/06_equivalence/encoding__space-optimized__expanded/out/test-10k/test-10k.cottas",
+  "rdf_format": "cottas",
+  "engine": "comunica",
+  "engines": [
+    "comunica",
+    "qlever",
+    "hdt",
+    "cottas"
+  ],
+  "strict_conformance": false,
+  "representation": "expanded",
+  "results_dir": "/home/ubuntu/vrdev-test/v334-ae/core_outputs/06_equivalence/encoding__space-optimized__expanded/out/run_metrics/test-10k__20261201T134305/reports/validation/test-10k__cottas",
+  "summary_path": "/home/ubuntu/vrdev-test/v334-ae/core_outputs/06_equivalence/encoding__space-optimized__expanded/out/run_metrics/test-10k__20261201T134305/reports/validation/test-10k__cottas/summary.json",
+  "engine_statuses": {
+    "comunica": "PASS",
+    "cottas": "PASS",
+    "hdt": "PASS",
+    "qlever": "PASS"
+  },
+  "engine_agreement": true,
+  "benchmark": {
+    "engineQuerySeconds": {
+      "comunica": 79.15903241094202,
+      "cottas": 611.1500824941322,
+      "hdt": 102.91244861949235,
+      "qlever": 5.865398584865034
+    },
+    "engineSetupSeconds": {
+      "comunica": 10.466682695783675,
+      "cottas": 5.608635202050209,
+      "hdt": 10.118495103903115,
+      "qlever": 1.919285912066698
+    },
+    "oracleSeconds": 0.7078924356028438
+  },
+  "benchmark_csv_path": "/home/ubuntu/vrdev-test/v334-ae/core_outputs/06_equivalence/encoding__space-optimized__expanded/out/run_metrics/test-10k__20261201T134305/reports/validation/test-10k__cottas/benchmark.csv",
+  "input_rdf_size_bytes": 1474151,
+  "exit_code": 0,
+  "status": "PASS",
+  "timing": {
+    "wall_seconds": 1012.0343951908872,
+    "user_seconds": 381.36,
+    "sys_seconds": 7.69,
+    "max_rss_kb": 1231848
+  },
+  "temporary_rdf": {
+    "decompressed_inside_container": true,
+    "persisted_on_host": false,
+    "cleanup_confirmed_by_runner": true
+  }
+}

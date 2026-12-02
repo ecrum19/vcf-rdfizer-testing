@@ -1,0 +1,19 @@
+[2026-12-01T07:38:48] Run started (mode=full)
+[2026-12-01T07:38:48] Checking Docker availability
+[2026-12-01T07:38:48] Docker availability check passed
+[2026-12-01T07:38:48] Ensuring image available: ecrum19/vcf-rdfizer:3.3.4
+[2026-12-01T07:38:48] Image ready
+[2026-12-01T07:38:48] Writeability checks passed
+[2026-12-01T07:38:48] Full pipeline started
+[2026-12-01T07:38:48] Input 1/1 started: awkward_missing_values
+[2026-12-01T07:38:49] Input 1: TSV conversion completed for awkward_missing_values
+[2026-12-01T07:39:02] Input 1: RDF conversion completed for awkward_missing_values
+[2026-12-01T07:39:03] Input 1: compression completed for awkward_missing_values
+[2026-12-01T07:39:03] Validation started: awkward_missing_values
+[2026-12-01T07:39:13] Validation completed: awkward_missing_values (PASS)
+[2026-12-01T07:39:13] Validation started: awkward_missing_values__hdt
+[2026-12-01T07:39:33] Validation failed: awkward_missing_values__hdt (exit_code=1)
+[2026-12-01T07:39:33] Input 1/1 failed at validation for awkward_missing_values: semantic VCF/RDF validation failed for 'awkward_missing_values' (hdt). See results: /home/ubuntu/vrdev-test/v334-ae/core_outputs/09_awkward_inputs/awkward_missing_values/out/run_metrics/awkward_missing_values__20261201T073848/reports/validation
+[2026-12-01T07:39:33] Input 1/1 finished with failures: awkward_missing_values
+[2026-12-01T07:39:33] Full pipeline completed with failures (1/1). Report: /home/ubuntu/vrdev-test/v334-ae/core_outputs/09_awkward_inputs/awkward_missing_values/out/run_metrics/awkward_missing_values__20261201T073848/reports/failed_inputs.csv
+[2026-12-01T07:39:33] Run finished (exit_code=1)

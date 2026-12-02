@@ -5,7 +5,10 @@
 
 Standard library only, and no network: everything is read from
 benchmark-results/ and benchmarks/use_case/acmg, which hold only the reported
-runs: the v3.1.0 core benchmark, the additional v3.1.0 runs, and the v3.3.1 rerun.
+runs: the v3.1.0 core benchmark, the additional v3.1.0 runs, the v3.3.1 rerun, and the
+v3.3.4 rerun of the RQ1 checks (A-E), which the site's RQ1 values come from. D's QLever runs
+on the complete HG005 VCF stay the v3.3.1 ones, and A reads the v3.3.3 rerun until the v3.3.4
+rerun of its validation runs is archived (see CORE_RUN).
 Superseded attempts are on the repository's legacy branch; reported execution
 failures remain alongside the successful runs. The
 values behind the paper's figures come from the same module make_figures.py
@@ -36,9 +39,35 @@ from turtle_text import statement_text, turtle_statements  # noqa: E402
 RESULTS = fd.RESULTS
 REVIEW = RESULTS / "vcf-bench-2" / "review-runs"
 #: The rerun with the published v3.3.1 of every result a pre-release build first produced, per host.
-#: The use-case arms, regional and large-graph retrieval, and the consumer WGS validation run are
-#: read from here; the v3.1.0 core benchmark and the v3.1.0 mutation rerun are not rerun.
+#: The use-case arms and regional and large-graph retrieval are read from here. The v3.1.0 core
+#: benchmark and the v3.1.0 mutation rerun are not rerun.
 V331 = {host: RESULTS / host / "v331-rerun" / "results" for host in ("vcf-bench-1", "vcf-bench-2", "vcf-bench-3")}
+SCALE_V331 = V331["vcf-bench-3"] / "16_scale_retrieval"
+# RQ1 (groups A-E) reports the v3.3.4 rerun: B (decoding) on vcf-bench-1 and vcf-bench-2, and A, C,
+# D and E on vcf-bench-3. D's one-million-record cells, QLever and native Comunica, are v3.3.4's.
+# Its native cells replace the v3.3.1 ones, where one failure stopped the endpoint for every later
+# query: since v3.3.2 the runner restarts the endpoint after a timeout or crash. D's QLever cells on
+# the complete HG005 VCF ran with both v3.3.1 (SCALE_V331, also the large-graph retrieval timings)
+# and v3.3.4 (SCALE_WHOLE_V334), which give byte-identical normalized answers.
+RQ1_VERSION = "v3.3.4"
+V334 = RESULTS / "vcf-bench-3" / "v334-ae"
+V334_DECODE = {host: RESULTS / host / "v334-b" for host in ("vcf-bench-1", "vcf-bench-2")}
+SCALE_V334 = V334 / "scale_outputs" / "16_scale_retrieval"
+SCALE_WHOLE_V334 = V334 / "scale_outputs_whole" / "16_scale_retrieval"
+SCALE_NATIVE = V334 / "native_outputs" / "16_scale_retrieval"
+NATIVE_VERSION = RQ1_VERSION  # the release behind SCALE_NATIVE
+COMPLETE_GRAPH_VERSIONS = ("v3.3.1", RQ1_VERSION)  # the releases behind D's complete-VCF QLever cells
+# A: the core benchmark's 78 validation runs, their inputs reconverted with its harness and
+# validated with v3.3.4.
+CORE_RUN, CORE_VERSION = V334, RQ1_VERSION
+# A run of A that stopped before its answers were compared, and was run again three times with the
+# same command. Its counts come from the first rerun (all three passed): in core_09 the Comunica
+# endpoint crashed on the runner's readiness probe during a preflight query.
+CORE_RERUNS = CORE_RUN / "core_rerun09"
+CORE_RERUN_REASON = ("the Comunica endpoint crashed on the runner's readiness probe during a preflight "
+                     "query, before the answers were compared")
+VCF_CORE_SHAPES = ("https://w3id.org/vcf-core/vocab#", "vcfc:")
+NATIVE_ENGINES = ("hdt", "cottas")
 ACMG = ROOT / "benchmarks" / "use_case" / "acmg"
 REPO_URL = "https://github.com/ecrum19/vcf-rdfizer-testing"
 
@@ -51,13 +80,57 @@ def rel(path: Path | str) -> str:
     return str(Path(path).resolve().relative_to(ROOT))
 
 
+def report_key(report: Path) -> tuple[str, str, str]:
+    """(family, cell, validation id) of a report directory .../<family>/<cell>/out/run_metrics/<run>/reports/validation/<id>."""
+    parts = report.parts
+    i = parts.index("out")
+    return parts[i - 2], parts[i - 1], parts[-1]
+
+
+def core_reruns() -> dict[tuple[str, str, str], list[Path]]:
+    """Reports of the reruns in CORE_RERUNS (rep1, rep2, ...), by report_key."""
+    out = defaultdict(list)
+    pattern = CORE_RERUNS / "rep*" / "**" / "reports" / "validation" / "*" / "summary.json"
+    for path in sorted(glob.glob(str(pattern), recursive=True)):
+        report = Path(path).parent
+        out[report_key(report)].append(report)
+    return out
+
+
+def first_attempt_report_dirs() -> list[Path]:
+    """Every validation report of group A's first attempt: the core benchmark's 78 validation runs,
+    as rerun on vcf-bench-3 (their inputs reconverted with the core harness). See CORE_RUN."""
+    pattern = CORE_RUN / "core_outputs" / "**" / "reports" / "validation" / "*" / "summary.json"
+    return sorted(Path(p).parent for p in glob.glob(str(pattern), recursive=True))
+
+
 def live_report_dirs() -> list[Path]:
-    """Every validation report in the core benchmark's live trees on both hosts."""
-    dirs = []
-    for host in ("vcf-bench-1", "vcf-bench-2"):
-        pattern = RESULTS / host / "benchmarks_outputs" / "**" / "reports" / "validation" / "*" / "summary.json"
-        dirs += [Path(p).parent for p in glob.glob(str(pattern), recursive=True)]
-    return sorted(dirs)
+    """Group A's 78 reports, with a run that did not pass replaced by its first rerun, if it has one."""
+    reruns = core_reruns()
+    out = []
+    for report in first_attempt_report_dirs():
+        replaced = reruns.get(report_key(report))
+        out.append(replaced[0] if replaced and load(report / "summary.json")["status"] != "PASS" else report)
+    return out
+
+
+def rerun_records() -> list[dict]:
+    """The runs of A counted through a rerun: the first attempt's status and every rerun's."""
+    reruns = core_reruns()
+    rows = []
+    for report in first_attempt_report_dirs():
+        status = load(report / "summary.json")["status"]
+        found = reruns.get(report_key(report))
+        if status == "PASS" or not found:
+            continue
+        family, cell, vid = report_key(report)
+        rows.append({"family": family, "cell": cell, "validation": vid, "firstStatus": status,
+                     "firstSource": rel(report),
+                     "reruns": [load(r / "summary.json")["status"] for r in found],
+                     "reason": CORE_RERUN_REASON,
+                     "rerunCount": words(len(found)),
+                     "rerunSource": rel(CORE_RERUNS)})
+    return rows
 
 
 # ---------------------------------------------------------------------------
@@ -127,10 +200,17 @@ def large_graph_agreement() -> dict:
     These retrieval runs are TIMING_ONLY: Q1--Q13 were compared with the VCF,
     but preflight and SHACL were omitted. Count a question once per input path
     only if it agrees in every recorded replicate; retain failures explicitly.
+    The QLever cells on the v3.1.0 graphs: one million records from the v3.3.4 rerun, and the
+    complete HG005 VCF from both the v3.3.1 and the v3.3.4 runs (COMPLETE_GRAPH_VERSIONS), one row
+    per release. ``releasesAgree`` says whether every run of an input gave the same answers under
+    both releases.
     """
-    root = V331["vcf-bench-3"] / "16_scale_retrieval"
+    old, new = COMPLETE_GRAPH_VERSIONS
+    cells = ([(RQ1_VERSION, c) for c in sorted(SCALE_V334.glob("r1000000__qlever__*__core__r*"))]
+             + [(old, c) for c in sorted(SCALE_V331.glob("whole__qlever__*__core__r*"))]
+             + [(new, c) for c in sorted(SCALE_WHOLE_V334.glob("whole__qlever__*__core__r*"))])
     groups = defaultdict(list)
-    for cell in sorted(root.glob("*__qlever__*")):
+    for release, cell in cells:
         reports = list(cell.glob("out/run_metrics/*/reports/validation/*/summary.json"))
         if len(reports) != 1:
             raise ValueError(f"Expected one retrieval report in {cell}, got {len(reports)}")
@@ -138,31 +218,44 @@ def large_graph_agreement() -> dict:
         summary = load(reports[0])
         parser, sparql = load(report / "parser.json"), load(report / "sparql.json")
         queries = {q: q in parser and q in sparql and parser[q] == sparql[q] for q in fd.QIDS}
-        groups[(cell.name.split("__")[0], summary["sourceFormat"])].append({
+        groups[(cell.name.split("__")[0], summary["sourceFormat"], release)].append({
             "source": rel(report), "records": summary["recordCount"],
             "status": summary["status"], "answersAgree": summary["answersAgree"],
-            "queries": queries,
+            "queries": queries, "answers": {q: sparql.get(q) for q in fd.QIDS},
         })
     rows = []
-    for (scale_id, artifact), runs in sorted(groups.items()):
+    for (scale_id, artifact, release), runs in sorted(groups.items()):
         manifest = load(RESULTS / "vcf-bench-3" / "scale-store-manifests" / f"{scale_id}.manifest.json")
         questions = [{"query": q, "status": "PASS" if all(r["queries"][q] for r in runs) else "FAIL"}
                      for q in fd.QIDS]
-        rows.append({"scale": scale_id, "artifact": artifact, "records": runs[0]["records"],
-                     "triples": manifest["triples"], "replicates": len(runs), "queries": questions,
+        everyone = [r for (s, a, _), rs in groups.items() if (s, a) == (scale_id, artifact) for r in rs]
+        rows.append({"scale": scale_id, "artifact": artifact, "release": release,
+                     "records": runs[0]["records"], "triples": manifest["triples"],
+                     "replicates": len(runs), "queries": questions,
                      "passed": sum(q["status"] == "PASS" for q in questions),
-                     "total": len(questions), "runs": runs})
-    return {"rows": rows, "source": rel(root)}
+                     "total": len(questions),
+                     "releasesAgree": all(r["answers"] == everyone[0]["answers"] for r in everyone),
+                     "runs": [{k: v for k, v in r.items() if k != "answers"} for r in runs]})
+    return {"rows": rows, "source": rel(SCALE_V334),
+            "completeSources": [rel(SCALE_V331), rel(SCALE_WHOLE_V334)],
+            "version": RQ1_VERSION, "completeVersions": list(COMPLETE_GRAPH_VERSIONS)}
 
 
 def validation_counts() -> dict:
     """Pass/total for every layer of the core benchmark's validation evidence."""
     comparisons, invariants, rapper, engines = Counter(), Counter(), Counter(), Counter()
-    shacl = []
+    shacl, engine_failures = [], Counter()
     reports = live_report_dirs()
     for report in reports:
         summary = load(report / "summary.json")
-        engines[len(summary.get("engineStatuses") or {})] += 1
+        statuses = summary.get("engineStatuses") or {}
+        engines[len(statuses)] += 1
+        # An engine that failed a preflight check while every answer agreed (in the v3.3.3 rerun, now
+        # on the legacy branch: COTTAS on the missing-token check of expanded 10,000-record graphs,
+        # fixed in v3.3.4).
+        for engine, status in statuses.items():
+            if status != "PASS" and summary.get("engineAgreement"):
+                engine_failures[engine] += 1
         if (report / "comparison.json").exists():
             comparison = load(report / "comparison.json")
             for result in (comparison.get("queries") or {}).values():
@@ -175,22 +268,25 @@ def validation_counts() -> dict:
         if isinstance(summary.get("shacl"), dict) and "wallSeconds" in summary["shacl"]:
             triples = load(report / "rdf-validation.json").get("tripleCount")
             shacl.append({**summary["shacl"], "triples": triples})
+    # B: every HDT and COTTAS artifact the core benchmark recorded, decoded again with v3.3.4
+    # on the host that built it, and its count compared with the recorded source count.
     decode = Counter()
-    for host in ("vcf-bench-1", "vcf-bench-2"):
-        pattern = RESULTS / host / "benchmarks_outputs" / "**" / "stages" / "compression" / "*.json"
-        for path in glob.glob(str(pattern), recursive=True):
-            stage = load(Path(path))
-            for key, label in (("hdt_conversion", "hdt"), ("cottas_conversion", "cottas")):
-                check = (stage.get(key) or {}).get("validation")
-                if check:
-                    ok = check.get("valid") and check.get("count_match")
-                    decode[(label, bool(ok))] += 1
+    for host, run in V334_DECODE.items():
+        for line in (run / "results.jsonl").read_text(encoding="utf-8").splitlines():
+            check = json.loads(line)
+            decode[(check["format"], bool(check["pass"]))] += 1
     return {
         "validations": len(reports),
         "comparisons": dict(comparisons),
         "invariants": dict(invariants),
         "rapper": dict(rapper),
         "enginesAnswering": {str(k): v for k, v in sorted(engines.items())},
+        "preflightEngineFailures": dict(engine_failures),
+        "version": CORE_VERSION,
+        "source": rel(CORE_RUN / "core_outputs"),
+        "reruns": rerun_records(),
+        "decodeVersion": RQ1_VERSION,
+        "decodeSources": [rel(run) for run in V334_DECODE.values()],
         "decode": {f"{label}:{'pass' if ok else 'fail'}": n for (label, ok), n in decode.items()},
         "shacl": {
             "validations": len(shacl),
@@ -206,12 +302,25 @@ def validation_counts() -> dict:
 
 
 def mutation_profiles() -> dict:
-    """Detection of each mutation under queries only, the core and the full shapes."""
-    robustness = RESULTS / "vcf-bench-1" / "benchmarks_outputs" / "08_robustness"
+    """Detection of each mutation under queries only, the default shapes, all vcfcv
+    shapes, and the full SHACL profile with VCF-RDFizer's four agreement constraints.
+
+    The v3.3.4 rerun on vcf-bench-3 (benchmark-results/vcf-bench-3/v334-ae). The v3.3.3 rerun
+    (v333-ae, on the legacy branch) gave the same detections.
+    A shape detection counts only when a mutation adds a violation its control does not
+    have. The full SHACL profile ran on QLever and on pyshacl, with the same detections. The
+    v3.1.0 run the paper first reported counted any violation, so it is not used.
+
+    All vcfcv shapes is the full run with VCF-RDFizer's four agreement constraints
+    left out: a mutation counts if the queries detect it or it adds a violation of a vcfcv
+    shape. On the earlier run of the shapes without those constraints
+    (shacl-sparql-qlever/groupE-vcfcore-only, on the legacy branch) this gives the same 106, mutation by mutation.
+    """
+    base = V334 / "results"
     runs = {
-        "queries": robustness / "mutation_score" / "mutation-score.json",
-        "core": REVIEW / "mutation__core" / "mutation-score.json",
-        "full": robustness / "mutation_score__shacl_full" / "mutation-score.json",
+        "queries": base / "groupE" / "none.json",
+        "core": base / "groupE" / "core.json",
+        "full": base / "groupE" / "full_qlever.json",
     }
     scores, detected = {}, defaultdict(dict)
     for profile, path in runs.items():
@@ -221,30 +330,72 @@ def mutation_profiles() -> dict:
             key = f"{mutation['id']}|{mutation['representation']}"
             detected[key][profile] = mutation["detected"]
             detected[key]["element"] = mutation["vcfElement"]
+            if profile == "full":
+                by_queries = mutation["detected"] and not mutation.get("detectedByShacl")
+                by_vcf_core = any(str(v[2]).startswith(VCF_CORE_SHAPES)
+                                  for v in mutation.get("newShaclViolations") or [])
+                detected[key]["vcfCore"] = bool(by_queries or by_vcf_core)
+    scores["vcfCore"] = {"detected": sum(row["vcfCore"] for row in detected.values()),
+                         "total": len(detected), "source": rel(runs["full"]),
+                         "derived": "full SHACL profile, vcfcv shapes only"}
+    scores = {k: scores[k] for k in ("queries", "core", "vcfCore", "full")}
+    pyshacl = load(base / "groupE" / "full_pyshacl.json")
+    assert {(m["id"], m["representation"], m["detected"]) for m in pyshacl["mutations"]} == {
+        (m["id"], m["representation"], m["detected"]) for m in load(runs["full"])["mutations"]}
     classes = defaultdict(lambda: Counter())
     for key, row in detected.items():
         if not row["queries"]:  # only the classes the queries miss
             mutation_class = key.split("|")[0]
             classes[mutation_class]["total"] += 1
-            for profile in ("core", "full"):
+            for profile in ("core", "vcfCore", "full"):
                 classes[mutation_class][profile] += int(row[profile])
+    controls = {c["representation"]: c["shaclStatus"] for c in load(runs["full"])["controls"]}
     return {
         "scores": scores,
+        "engines": {"pyshaclMinutes": minutes_of(base / "groupE" / "full_pyshacl.time"),
+                    "qleverMinutes": minutes_of(base / "groupE" / "full_qlever.time")},
+        "controls": controls,
         "missedByQueries": [
-            {"class": name, "mutations": c["total"], "core": c["core"], "full": c["full"]}
+            {"class": name, "mutations": c["total"], "core": c["core"], "vcfCore": c["vcfCore"], "full": c["full"]}
             for name, c in sorted(classes.items())
         ],
+        "complete": complete_shacl(base / "complete_shacl"),
     }
 
 
+def minutes_of(time_file: Path) -> float:
+    """Wall time from a /usr/bin/time -v report, in minutes."""
+    clock = re.search(r"Elapsed \(wall clock\) time \(h:mm:ss or m:ss\): (\S+)", time_file.read_text()).group(1)
+    seconds = 0.0
+    for part in clock.split(":"):
+        seconds = seconds * 60 + float(part)
+    return round(seconds / 60, 1)
+
+
+def complete_shacl(run: Path) -> dict:
+    """The SHACL-SPARQL constraints of the full SHACL profile on the complete HG005 VCF graph, on QLever."""
+    report = load(run / "report.json")
+    return {"constraints": report["constraintCount"],
+            "passed": sum(c["status"] == "PASS" for c in report["constraints"]),
+            "violations": report["bySeverity"].get("Violation", 0),
+            "warnings": report["bySeverity"].get("Warning", 0),
+            "triples": report["inputTriples"], "typing": report["rdfsTypingTriples"],
+            "indexMinutes": round(report["indexSeconds"] / 60), "queryMinutes": round(report["querySeconds"] / 60),
+            "wallMinutes": minutes_of(run / "run.time"),
+            "peakGb": round(int(re.search(r"Maximum resident set size \(kbytes\): (\d+)",
+                                          (run / "run.time").read_text()).group(1)) / 1e6, 1),
+            "parts": max(c.get("parts") or 0 for c in report["constraints"]),
+            "source": rel(run)}
+
+
 def real_genome() -> dict:
-    """The consumer WGS validation run: NG131FQA1I's first 250,000 records, validated by v3.3.1.
+    """The consumer WGS validation run: NG131FQA1I's first 250,000 records, validated by v3.3.4.
 
     The paired comparison on QLever, with the default shapes checked in record batches. The
-    v3.1.0 runs on the same slice, which the supplement cites for the oracle's corrections,
-    are on the legacy branch.
+    v3.3.1 run (vcf-bench-2/v331-rerun, on the legacy branch) gave the same result. The v3.1.0 runs on the same slice, which the
+    supplement cites for the oracle's corrections, are on the legacy branch.
     """
-    report = Path(glob.glob(str(V331["vcf-bench-2"] / "consumer_wgs__NG131FQA1I__first250000" / "out"
+    report = Path(glob.glob(str(V334 / "results" / "consumer_wgs__NG131FQA1I__first250000" / "out"
                                 / "run_metrics" / "*" / "reports" / "validation" / "NG131FQA1I_first250000"))[0])
     shacl = load(report / "shacl.json")
     sample, records = re.fullmatch(r"(.+)_first(\d+)", report.name).groups()
@@ -333,14 +484,27 @@ def regional() -> dict:
     return out
 
 
+def scale_cells() -> list[Path]:
+    """The reported retrieval cells: QLever from the v3.3.1 rerun, native Comunica from the v3.3.4 rerun."""
+    v331 = [c for c in SCALE_V331.glob("*__*__core__r*") if c.name.split("__")[1] not in NATIVE_ENGINES]
+    return sorted(v331 + list(SCALE_NATIVE.glob("*__*__core__r*")), key=lambda c: c.name)
+
+
+def scale_rows() -> list[tuple[Path, dict]]:
+    """retrieval.csv rows of the reported cells, each with the file it came from."""
+    rows = [(SCALE_V331 / "retrieval.csv", r) for r in fd.tidy(SCALE_V331 / "retrieval.csv")
+            if r["engine"] not in NATIVE_ENGINES]
+    return rows + [(SCALE_NATIVE / "retrieval.csv", r) for r in fd.tidy(SCALE_NATIVE / "retrieval.csv")]
+
+
 def scale() -> dict:
-    path = V331["vcf-bench-3"] / "16_scale_retrieval" / "retrieval.csv"
     rows = []
-    for row in fd.tidy(path):
+    for path, row in scale_rows():
         status = row["statuses"]
-        # A successful wrapper exit need not be a completed query response.
-        # In particular, native HDT Q5 left a truncated !TIMEDOUT! response.
-        if row["engine"] != "qlever" and status == "PASS":
+        # A successful wrapper exit need not be a completed query response: v3.3.1
+        # recorded native HDT Q5's truncated !TIMEDOUT! response as a pass. Since v3.3.2 the
+        # runner records a timeout as a failure, which is named a timeout here as well.
+        if row["engine"] != "qlever":
             responses = list(path.parent.glob(
                 f"{row['scale']}__{row['engine']}__*/out/run_metrics/*/reports/validation/*/raw/"
                 f"{row['engine']}/{row['query_id']}.sparql.json"))
@@ -348,17 +512,20 @@ def scale() -> dict:
                 raise ValueError(f"Missing native query response: {row['engine']} {row['query_id']}")
             for response in responses:
                 raw = response.read_text(encoding="utf-8")
-                try:
-                    json.loads(raw)["results"]["bindings"]
-                except (json.JSONDecodeError, KeyError):
-                    status = "TIMEOUT" if "!TIMEDOUT!" in raw else "INVALID_RESULT"
+                if "!TIMEDOUT!" in raw:
+                    status = "TIMEOUT"
+                elif status == "PASS":
+                    try:
+                        json.loads(raw)["results"]["bindings"]
+                    except (json.JSONDecodeError, KeyError):
+                        status = "INVALID_RESULT"
         rows.append({
             "scale": row["scale"], "engine": row["engine"], "artifact": row["artifact"],
             "query": row["query_id"], "status": status, "reportedStatus": row["statuses"],
             "seconds": float(row["median_query_seconds"]) if row["median_query_seconds"] and status == "PASS" else None,
             "setup": float(row["median_setup_seconds"]) if row["median_setup_seconds"] else None,
         })
-    return {"rows": rows, "source": rel(path)}
+    return {"rows": rows, "source": rel(SCALE_V331), "nativeSource": rel(SCALE_NATIVE)}
 
 
 def sparql_binding_multiset(result: dict) -> Counter:
@@ -388,13 +555,12 @@ def scale_comparison() -> dict:
     successes or failures. Query totals follow the paper's sum-of-medians rule;
     decoding and indexing use separate replicate medians (not a single timed run).
     """
-    root = V331["vcf-bench-3"] / "16_scale_retrieval"
     groups = defaultdict(list)
     references = {}
-    for cell in sorted(root.glob("*__qlever__nt_gz__*")):
+    for cell in sorted(SCALE_V331.glob("*__qlever__nt_gz__*")):
         report = next(cell.glob("out/run_metrics/*/reports/validation/*/summary.json")).parent
         references.setdefault(cell.name.split("__")[0], report)
-    for cell in sorted(root.glob("*__*__core__r*")):
+    for cell in scale_cells():
         scale_id, engine, artifact_id, _, _ = cell.name.split("__")
         artifact = {"nt_gz": "nt.gz"}.get(artifact_id, artifact_id)
         report = next(cell.glob("out/run_metrics/*/reports/validation/*/summary.json")).parent
@@ -419,6 +585,9 @@ def scale_comparison() -> dict:
                 status = "TIMEOUT"
             elif "Connection refused" in error or "Connection reset by peer" in error:
                 status = "ENDPOINT_UNAVAILABLE"
+            elif "endpoint was lost" in error:
+                # Since v3.3.2: the engine died during this query, and the endpoint was restarted for the next one.
+                status = "CRASHED"
             elif timing["status"] != "PASS":
                 status = "EXECUTION_FAILED"
             else:
@@ -434,6 +603,7 @@ def scale_comparison() -> dict:
             queries.append({"query": q, "label": label, "status": status,
                             "reportedStatus": timing["status"], "answerAgrees": agrees,
                             "seconds": float(timing["wall_seconds"]), "error": error,
+                            "restartSeconds": execution.get("endpointRestartSeconds"),
                             "source": rel(response)})
         groups[(scale_id, engine, artifact)].append({
             "source": rel(report), "status": summary["status"],
@@ -479,7 +649,8 @@ def scale_comparison() -> dict:
                     stages.append({"artifact": artifact, "stage": stage, "seconds": seconds,
                                    "minSeconds": min(values), "maxSeconds": max(values),
                                    "replicates": len(runs), "sources": [r["source"] for r in runs]})
-    return {"cells": cells, "graphs": graphs, "wholeStages": stages, "source": rel(root)}
+    return {"cells": cells, "graphs": graphs, "wholeStages": stages,
+            "source": rel(SCALE_V331), "nativeSource": rel(SCALE_NATIVE)}
 
 
 def qlever_cost_by_size() -> list[dict]:
@@ -563,7 +734,86 @@ def converters() -> dict:
     return {"tools": [{"id": k, "name": v} for k, v in CONVERTER_NAMES.items()],
             "inputs": [{"id": k, "label": v} for k, v in inputs.items()],
             "questions": [{"id": q, "label": labels[q]} for q in questions],
-            "outcomes": outcomes, "conversions": conversions, "source": rel(CONVERTERS)}
+            "outcomes": outcomes, "conversions": conversions, "source": rel(CONVERTERS),
+            "bioInterchange": biointerchange_comparison(outcomes, conversions)}
+
+
+# The reviewer-2 follow-up: BioInterchange on the core benchmark's difficult-input VCFs (S2),
+# the archived run of benchmarks/converters/bi_followup.sh.
+BI_FOLLOWUP = RESULTS / "vcf-bench-1" / "18_converter_comparison-bi-followup"
+AWKWARD = RESULTS / "vcf-bench-1" / "benchmarks_outputs" / "09_awkward_inputs"
+BI_FIXTURES = {"awkward_half_and_haploid_calls": "Half and haploid calls",
+               "awkward_missing_values": "Missing QUAL, FILTER and INFO"}
+
+
+def biointerchange_comparison(outcomes: list, conversions: list) -> list:
+    """Where BioInterchange and VCF-RDFizer differ beyond the shared Q1-Q8 outcomes.
+
+    Rows are (group, aspect, tool) cells. ``assessment`` is ``kept`` (the source is kept or the
+    questions agree), ``altered`` (partly), ``lost`` (failed or lost) or ``measured`` (a cost,
+    no judgement). Outcome and cost cells are read from the archives; the representation and
+    availability cells restate Supplementary Section S2 and the converters README.
+    """
+    rows = []
+
+    def add(group, aspect, tool, value, assessment, source=None, detail=""):
+        rows.append({"group": group, "aspect": aspect, "tool": CONVERTER_NAMES[tool], "value": value,
+                     "assessment": assessment, "detail": detail, "source": source})
+
+    shared = "Shared inputs, Q1–Q8"
+    for data, aspect in (("1000G_10000r_s16", "1000 Genomes, 10,000 records"),
+                         ("HG005_GRCh38_r100000", "HG005, 100,000 records")):
+        for tool in ("biointerchange", "vcf-rdfizer"):
+            got = [o["status"] for o in outcomes if o["tool"] == tool and o["input"] == data]
+            ok = sum(s == "PASS" for s in got)
+            detail = ("Its header document is invalid JSON (an unescaped quotation mark), so the "
+                      "header questions Q7 and Q8 cannot be answered.") if tool == "biointerchange" and ok < len(got) else ""
+            add(shared, aspect, tool, f"{ok}/{len(got)}", "kept" if ok == len(got) else "altered",
+                rel(CONVERTERS / f"compare__{tool}__{data}"), detail)
+
+    difficult = "Difficult-input VCFs, Q1–Q8"
+    with (BI_FOLLOWUP / "steps.tsv").open(encoding="utf-8") as handle:
+        convert_exit = {r["fixture"]: int(r["exit"]) for r in csv.DictReader(handle, delimiter="\t")
+                        if r["step"] == "convert"}
+    for fixture, aspect in BI_FIXTURES.items():
+        if convert_exit.get(fixture, 0) != 0:
+            add(difficult, aspect, "biointerchange", f"crash (exit {convert_exit[fixture]})", "lost",
+                rel(BI_FOLLOWUP / "fixtures" / fixture),
+                "Segmentation fault on the first record: no output, so no question can be answered.")
+        else:
+            got = fd.tidy(BI_FOLLOWUP / "fixtures" / fixture / "compare" / "comparison.csv")
+            ok = sum(r["status"] == "PASS" for r in got)
+            add(difficult, aspect, "biointerchange", f"{ok}/{len(got)}", "kept" if ok == len(got) else "altered",
+                rel(BI_FOLLOWUP / "fixtures" / fixture),
+                "Calls with a missing allele (./1, . and ./.) lose their genotype and read depth." if ok < len(got) else "")
+        reports = list(AWKWARD.glob(f"{fixture}/out/run_metrics/*/reports/validation/{fixture}/comparison.json"))
+        if len(reports) != 1:
+            raise ValueError(f"Expected one VCF-RDFizer comparison for {fixture}, got {len(reports)}")
+        got = load(reports[0])["queries"]
+        q8 = [q for q in got if q[:3] in {f"q0{i}" for i in range(1, 9)}]
+        ok = sum(got[q]["status"] == "PASS" for q in q8)
+        add(difficult, aspect, "vcf-rdfizer", f"{ok}/{len(q8)}", "kept" if ok == len(q8) else "altered",
+            rel(AWKWARD / fixture), "Core benchmark (v3.1.0), converted and validated against the source.")
+
+    graph = "Graph content"
+    for aspect, bi, vr in (
+            ("Records, alleles, samples", ("blank nodes", "altered",
+                                           "No persistent reference across linksets, release views or conversions."),
+             ("persistent IRIs", "kept", "")),
+            ("Spanning deletion *", ("empty string", "lost", ""),
+             ("typed allele", "kept", "vcfc:OverlappingDeletionAllele, with the * kept.")),
+            ("##fileformat", ("drops 'VCFv'", "altered", ""), ("as in the file", "kept", ""))):
+        add(graph, aspect, "biointerchange", bi[0], bi[1], rel(BI_FOLLOWUP), bi[2])
+        add(graph, aspect, "vcf-rdfizer", vr[0], vr[1], None, vr[2])
+
+    cost = "Conversion cost, HG005 slice"
+    for tool in ("biointerchange", "vcf-rdfizer"):
+        c = next(c for c in conversions if c["tool"] == tool and c["input"] == "HG005_GRCh38_r100000")
+        span = ("Its own run summary: every stage, with container start-ups." if tool == "vcf-rdfizer"
+                else "time -v around the converter process.")
+        add(cost, "Wall time (median of 3)", tool, f"{c['wallSeconds']:.1f} s", "measured", rel(CONVERTERS), span)
+        add(cost, "Peak resident memory", tool, f"{c['peakRssGb'] * 1e9 / 2**30:.2f} GiB", "measured", rel(CONVERTERS))
+    return rows
 
 
 # ---------------------------------------------------------------------------
@@ -1042,6 +1292,23 @@ def facts(d: dict) -> dict[str, str]:
     out["faults"] = f"{scores['queries']['total']:,}"
     out["faultsMissed"] = f"{scores['queries']['total'] - scores['queries']['detected']:,}"
     out["faultClasses"] = words(len(mutation["missedByQueries"]))
+    # The release whose validator produced group E and the complete-graph SHACL run.
+    out["shaclVersion"] = RQ1_VERSION
+    out["rq1Version"] = RQ1_VERSION
+    out["coreVersion"] = CORE_VERSION
+    out["completeGraphVersion"] = COMPLETE_GRAPH_VERSIONS[0]
+    out["completeGraphVersions"] = listing(list(COMPLETE_GRAPH_VERSIONS))
+    out["nativeVersion"] = NATIVE_VERSION
+    out["faultsVcfCore"] = words(scores["vcfCore"]["detected"] - scores["queries"]["detected"])
+    out["faultsAgreement"] = words(scores["full"]["detected"] - scores["vcfCore"]["detected"])
+    out["shaclPyshaclMinutes"] = f"{mutation['engines']['pyshaclMinutes']:.1f}"
+    out["shaclQleverMinutes"] = f"{mutation['engines']['qleverMinutes']:.1f}"
+    complete = mutation["complete"]
+    out["completeShaclConstraints"] = str(complete["constraints"])
+    out["completeShaclTriples"] = f"{complete['triples'] / 1e6:.1f}M"
+    out["completeShaclIndexMinutes"] = str(complete["indexMinutes"])
+    out["completeShaclQueryMinutes"] = str(complete["queryMinutes"])
+    out["completeShaclPeakGb"] = f"{complete['peakGb']:.1f}"
     out["shaclMaxTriples"] = millions(v["shacl"]["maxTriples"])
     out["realSample"] = real["sample"]
     out["realRecords"] = f"{real['records']:,}"

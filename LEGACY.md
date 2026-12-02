@@ -17,7 +17,7 @@ run records moved off `main` on 2026-10-10. Files retain their original paths.
 | `tool-docs/benchmark-experimental-plan.md`, `implementation-improvements-from-benchmarking.md`, `vcf_rdfizer_testing_queries_plan.md` | Superseded benchmark design, pre-release findings and the original six-query proposal. |
 | `tool-docs/vcf2rdf*.drawio.xml` and the accompanying `Zone.Identifier` file | Earlier workflow diagrams, replaced by the current TikZ figure sources. |
 | `BioMedSem_2026/paper-assets/class-hierarchy-paper.png`, `combined_metrics_figure.png`, `vcf2rdf.pdf`, `vcf2rdf.svg` | Figures no longer included by the current manuscript or supplement. |
-| `BioMedSem_2026/paper-assets/fig-policy-*` and `figures/data/policy-demo/` | The synthetic policy demonstrator's figures and captured results, superseded in the paper by the real-genome use case. Its plotting code is preserved in the archived `make_figures.py`. |
+| `BioMedSem_2026/paper-assets/fig-policy-*` and `figures/data/policy-demo/` | The synthetic policy demonstrator's figures and captured results, superseded in the paper by the linked workflow on real VCFs. Its plotting code is preserved in the archived `make_figures.py`. |
 
 ## Removed from main before the Zenodo release (2026-10-09)
 

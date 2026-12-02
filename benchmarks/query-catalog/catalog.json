@@ -4,7 +4,7 @@
    "id": "validation",
    "rq": "RQ1",
    "title": "Source-comparison queries Q1–Q13",
-   "intro": "Run in every validation run: the core benchmark (VCF-RDFizer v3.1.0), and the consumer WGS validation run and large-graph retrieval (v3.3.1). The oracle computes every expected answer in one pass over the source VCF with cyvcf2, using bcftools for exact FILTER text; both results are normalized and must agree exactly.",
+   "intro": "The content validator, run in every validation run: the core benchmark, the consumer WGS validation run and the large-graph query agreement. The oracle computes every expected answer in one pass over the source VCF with cyvcf2, using bcftools for exact FILTER text. Both results are normalized and must agree exactly.",
    "oracleLabel": "Oracle",
    "items": [
     {
@@ -119,7 +119,7 @@
        }
       },
       {
-       "note": "invariant: Q1/Q2/Q4 row totals equal the VCF record count",
+       "note": "internal consistency check: Q1/Q2/Q4 row totals equal the VCF record count",
        "text": "    for query_id, field in ((\"q01_record_density_1mb\", \"recordCount\"), (\"q02_variant_shape_counts\", \"recordCount\"), (\"q04_filter_distribution\", \"recordCount\")):\n        count = sum(int(row[field]) for row in payload[query_id])\n        checks.append((f\"{query_id}_total\", count == total, f\"{count} == {total}\"))\n",
        "from": {
         "source": "VCF-RDFizer",
@@ -232,7 +232,7 @@
        }
       },
       {
-       "note": "invariant: Q1/Q2/Q4 row totals equal the VCF record count",
+       "note": "internal consistency check: Q1/Q2/Q4 row totals equal the VCF record count",
        "text": "    for query_id, field in ((\"q01_record_density_1mb\", \"recordCount\"), (\"q02_variant_shape_counts\", \"recordCount\"), (\"q04_filter_distribution\", \"recordCount\")):\n        count = sum(int(row[field]) for row in payload[query_id])\n        checks.append((f\"{query_id}_total\", count == total, f\"{count} == {total}\"))\n",
        "from": {
         "source": "VCF-RDFizer",
@@ -359,7 +359,7 @@
        }
       },
       {
-       "note": "invariant: transitions + transversions == biallelic SNVs",
+       "note": "internal consistency check: transitions + transversions == biallelic SNVs",
        "text": "    q3 = payload[\"q03_titv\"]\n    checks.append((\"q03_partition\", q3[\"transitionCount\"] + q3[\"transversionCount\"] == q3[\"biallelicSnvCount\"], \"transition + transversion == biallelic SNV\"))\n",
        "from": {
         "source": "VCF-RDFizer",
@@ -500,7 +500,7 @@
        }
       },
       {
-       "note": "invariant: Q1/Q2/Q4 row totals equal the VCF record count",
+       "note": "internal consistency check: Q1/Q2/Q4 row totals equal the VCF record count",
        "text": "    for query_id, field in ((\"q01_record_density_1mb\", \"recordCount\"), (\"q02_variant_shape_counts\", \"recordCount\"), (\"q04_filter_distribution\", \"recordCount\")):\n        count = sum(int(row[field]) for row in payload[query_id])\n        checks.append((f\"{query_id}_total\", count == total, f\"{count} == {total}\"))\n",
        "from": {
         "source": "VCF-RDFizer",
@@ -645,7 +645,7 @@
        }
       },
       {
-       "note": "invariant: each sample's callCount totals the record count",
+       "note": "internal consistency check: each sample's callCount totals the record count",
        "text": "    if parser[\"sampleCount\"] and parser[\"gtRecordCount\"]:\n        per_sample: Counter[str] = Counter()\n        for row in payload[\"q05_sample_genotype_counts\"]:\n            per_sample[row[\"sampleId\"]] += int(row[\"callCount\"])\n        for sample, count in sorted(per_sample.items()):\n            checks.append((f\"q05_total_{sample}\", count == total, f\"{count} == {total}\"))\n",
        "from": {
         "source": "VCF-RDFizer",
@@ -790,7 +790,7 @@
        }
       },
       {
-       "note": "invariants: subset of single-ALT sites, exact eligible total on the oracle side, AN/AC bounds",
+       "note": "internal consistency checks: subset of single-ALT sites, exact eligible total on the oracle side, AN/AC bounds",
        "text": "        q06_total = sum(int(row[\"siteCount\"]) for row in payload[\"q06_ac_an_distribution\"])\n        checks.append((\"q06_subset\", q06_total <= parser[\"singleAltRecordCount\"], f\"{q06_total} <= {parser['singleAltRecordCount']}\"))\n        if check_q06_exact:\n            checks.append((\"q06_eligible_total\", q06_total == parser[\"q06EligibleSiteCount\"], f\"{q06_total} == {parser['q06EligibleSiteCount']}\"))\n    for row in payload[\"q06_ac_an_distribution\"]:\n        checks.append((f\"q06_bounds_{row['an']}_{row['ac']}\", row[\"an\"] > 0 and 0 <= row[\"ac\"] <= row[\"an\"] and row[\"siteCount\"] > 0, \"AN/AC bounds\"))\n",
        "from": {
         "source": "VCF-RDFizer",
@@ -2160,8 +2160,8 @@
   {
    "id": "preflight",
    "rq": "RQ1",
-   "title": "Preflight checks",
-   "intro": "Integrity checks run before the comparisons. They assert properties of the graph rather than comparing with the VCF: most expect no anomalies, and two compare with counts the oracle takes from the VCF. The paper counts queries, not checks: each check runs one listing query, and six of them also run a companion that counts every anomaly once the listing reaches its limit of 100 rows.",
+   "title": "(1) Preflight checks",
+   "intro": "The structural validator's first component, run before the comparisons. They assert properties of the graph rather than comparing with the VCF: most expect no anomalies, and two compare with counts the oracle takes from the VCF. The paper counts queries, not checks: each check runs one listing query, and six of them also run a companion that counts every anomaly once the listing reaches its limit of 100 rows.",
    "oracleLabel": "Check",
    "paper": "the {queries} preflight queries",
    "items": [
@@ -3319,10 +3319,10 @@
   {
    "id": "shacl-core",
    "rq": "RQ1",
-   "title": "SHACL shapes: the default profile (core)",
-   "intro": "Run whenever shapes are enabled: in the core benchmark, the consumer WGS validation rerun, and fault injection. Each shape judges one resource from its own properties (cardinality, datatype, pattern, class), so v3.3.1 validates a large graph a batch of records at a time. Shapes check the graph against the VCF Core vocabulary's rules, not against the source VCF. A violation blocks the run; a warning is reported only. The shapes are vendored from the VCF Core vocabulary and are identical in v3.1.0 and v3.3.1.",
+   "title": "(2) Default SHACL shapes: 53 node shapes (--shacl-profile core)",
+   "intro": "Run whenever shapes are enabled: in the core benchmark, the consumer WGS validation run, and fault injection. 53 node shapes with 115 property shapes, each judging one resource from its own properties (cardinality, datatype, pattern, class), so VCF-RDFizer validates a large graph a batch of records at a time. Shapes check the graph against the vcfcv vocabulary's rules, not against the source VCF. A violation blocks the run, and a warning is only reported. The shapes are vendored from the vcfcv vocabulary and are identical in v3.1.0 and v3.3.1.",
    "kind": "shacl",
-   "paper": "the default SHACL profile",
+   "paper": "the default SHACL shapes",
    "file": [
     {
      "source": "VCF-RDFizer",
@@ -5962,10 +5962,10 @@
   {
    "id": "shacl-consistency",
    "rq": "RQ1",
-   "title": "SHACL shapes: the consistency profile (deeper)",
-   "intro": "Checks that related values agree, for example GT text with ploidy and called alleles, or REF and ALT text with their allele resources. With the core and vocabulary-sparql profiles it forms the full set (--shacl-profile full), run in fault injection on small fixtures only: each constraint is a SPARQL query, which the validator runs on the whole graph, and the cost grows faster than the graph.",
+   "title": "(3) SHACL-SPARQL constraints: 24 vcfcv consistency constraints",
+   "intro": "Checks that related values agree, for example GT text with ploidy and called alleles, or REF and ALT text with their allele resources. Each constraint is a SPARQL query. With the vocabulary-sparql and agreement constraints these form the 44 SHACL-SPARQL constraints, which the full SHACL profile (--shacl-profile full) adds to the default shapes. Since v3.3.3 each runs once over a QLever index of the whole graph, which validated the complete HG005 VCF. In fault injection the full SHACL profile ran in pyshacl and on QLever with the same detections.",
    "kind": "shacl",
-   "paper": "one of the two deeper SHACL profiles",
+   "paper": "the 24 vcfcv consistency constraints",
    "file": [
     {
      "source": "VCF-RDFizer",
@@ -6898,10 +6898,10 @@
   {
    "id": "shacl-sparql",
    "rq": "RQ1",
-   "title": "SHACL shapes: the vocabulary-sparql profile (deeper)",
-   "intro": "Checks properties across a file, such as unique header-line, record and sample indices, unique record IDs, nondecreasing positions within each contig, and that a graph does not mix the expanded and condensed sample representations. Part of the full set, run in fault injection on small fixtures only. The vocabulary keeps these SPARQL constraints apart so that validators without SPARQL support can apply the core profile.",
+   "title": "(3) SHACL-SPARQL constraints: 16 vcfcv vocabulary-sparql constraints in 6 shapes",
+   "intro": "Checks properties across a file, such as unique header-line, record and sample indices, unique record IDs, nondecreasing positions within each contig, and that a graph does not mix the expanded and condensed sample representations. Part of the 44 SHACL-SPARQL constraints of the full SHACL profile. Since v3.3.3, four of these constraints (record order, contig contiguity, duplicate IDs, field cardinality) run as equivalent queries that scale to large graphs, pinned to the published text by digest. The vocabulary keeps these SHACL-SPARQL constraints apart so that validators without SPARQL support can apply the default shapes.",
    "kind": "shacl",
-   "paper": "one of the two deeper SHACL profiles",
+   "paper": "the 16 vcfcv vocabulary-sparql constraints",
    "file": [
     {
      "source": "VCF-RDFizer",
@@ -7221,6 +7221,136 @@
        "lines": [
         201,
         212
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shacl-agreement",
+   "rq": "RQ1",
+   "title": "(3) SHACL-SPARQL constraints: 4 VCF-RDFizer agreement constraints",
+   "intro": "Four SHACL-SPARQL constraints added in v3.3.3 for derived values no vcfcv shape reads: an allele's kind against its text, the contig count against the ##contig lines, a Number=A or Number=R value item against the allele its position names, and the phasing status against the GT text. Each follows the converter's own rule, so a correct conversion cannot fail it. Fault injection showed that nothing checked these values, and these constraints detect the seven query-missed faults that vcfcv's shapes do not. Shown at the commit the v3.3.3 runs used.",
+   "kind": "shacl",
+   "paper": "the 4 VCF-RDFizer agreement constraints",
+   "file": [
+    {
+     "source": "VCF-RDFizer",
+     "rev": "5a584e1",
+     "commit": "5a584e1",
+     "path": "vcf_rdfizer_data/shacl/vcf-rdfizer-agreement.shacl.ttl"
+    }
+   ],
+   "items": [
+    {
+     "id": "shacl-agreement-AlleleKindAgreementShape",
+     "label": "AlleleKindAgreementShape",
+     "summary": "Each subject of vcfc:alleleKind: An allele's kind must agree with its lexical form (missing, overlapping deletion, symbolic, unspecified, breakend or base sequence).",
+     "constraints": [
+      {
+       "kind": "sparql",
+       "path": "",
+       "count": "",
+       "checks": [],
+       "message": "An allele's kind must agree with its lexical form (missing, overlapping deletion, symbolic, unspecified, breakend or base sequence).",
+       "severity": "Violation"
+      }
+     ],
+     "text": "vcfr:AlleleKindAgreementShape a sh:NodeShape ;\n  sh:targetSubjectsOf vcfc:alleleKind ;\n  sh:sparql [\n    sh:message \"An allele's kind must agree with its lexical form (missing, overlapping deletion, symbolic, unspecified, breakend or base sequence).\"@en ;\n    sh:select \"\"\"\nPREFIX vcfc: <https://w3id.org/vcf-core/vocab#>\nSELECT $this WHERE {\n  $this vcfc:alleleKind ?kind ; vcfc:alleleValue ?raw .\n  BIND (STR(?raw) AS ?value)\n  BIND (?value IN (\"<*>\", \"<NON_REF>\") AS ?unspecified)\n  BIND (REGEX(?value, \"^<.+>$\") AS ?bracketed)\n  FILTER (\n       (?value = \".\" && ?kind != vcfc:MissingAllele)\n    || (?kind = vcfc:MissingAllele && ?value != \".\")\n    || (?value = \"*\" && ?kind != vcfc:OverlappingDeletionAllele)\n    || (?kind = vcfc:OverlappingDeletionAllele && ?value != \"*\")\n    || (?unspecified && ?kind != vcfc:UnspecifiedAllele)\n    || (?kind = vcfc:UnspecifiedAllele && !?unspecified)\n    || (?bracketed && !?unspecified && ?kind != vcfc:SymbolicAllele)\n    || (?kind = vcfc:SymbolicAllele && (!?bracketed || ?unspecified))\n    || (REGEX(?value, \"^[ACGTNacgtn]+$\") && ?kind != vcfc:BaseSequenceAllele)\n    || (?kind = vcfc:BreakendAllele\n        && !(CONTAINS(?value, \"[\") || CONTAINS(?value, \"]\") || STRSTARTS(?value, \".\") || STRENDS(?value, \".\")))\n  )\n}\n\"\"\"\n  ] .\n",
+     "from": [
+      {
+       "source": "VCF-RDFizer",
+       "rev": "5a584e1",
+       "commit": "5a584e1",
+       "path": "vcf_rdfizer_data/shacl/vcf-rdfizer-agreement.shacl.ttl",
+       "lines": [
+        16,
+        42
+       ]
+      }
+     ]
+    },
+    {
+     "id": "shacl-agreement-ContigCountAgreementShape",
+     "label": "ContigCountAgreementShape",
+     "summary": "Each subject of vcfc:contigCount: A file's contig count must equal its number of identified ##contig header lines.",
+     "constraints": [
+      {
+       "kind": "sparql",
+       "path": "",
+       "count": "",
+       "checks": [],
+       "message": "A file's contig count must equal its number of identified ##contig header lines.",
+       "severity": "Violation"
+      }
+     ],
+     "text": "vcfr:ContigCountAgreementShape a sh:NodeShape ;\n  sh:targetSubjectsOf vcfc:contigCount ;\n  sh:sparql [\n    sh:message \"A file's contig count must equal its number of identified ##contig header lines.\"@en ;\n    sh:select \"\"\"\nPREFIX vcfc: <https://w3id.org/vcf-core/vocab#>\nSELECT $this WHERE {\n  $this vcfc:contigCount ?declared .\n  OPTIONAL {\n    SELECT $this (COUNT(DISTINCT ?line) AS ?counted) WHERE {\n      $this vcfc:hasHeader/vcfc:hasHeaderLine ?line .\n      ?line a vcfc:ContigHeaderLine ; vcfc:contigId ?identifier .\n    } GROUP BY $this\n  }\n  FILTER (?declared != COALESCE(?counted, 0))\n}\n\"\"\"\n  ] .\n",
+     "from": [
+      {
+       "source": "VCF-RDFizer",
+       "rev": "5a584e1",
+       "commit": "5a584e1",
+       "path": "vcf_rdfizer_data/shacl/vcf-rdfizer-agreement.shacl.ttl",
+       "lines": [
+        44,
+        61
+       ]
+      }
+     ]
+    },
+    {
+     "id": "shacl-agreement-ValueItemAlleleAgreementShape",
+     "label": "ValueItemAlleleAgreementShape",
+     "summary": "Each subject of vcfc:forAllele: A Number=A or Number=R value item must point at the allele its position names: ALT i + 1 for item i of Number=A, allele i for Number=R.",
+     "constraints": [
+      {
+       "kind": "sparql",
+       "path": "",
+       "count": "",
+       "checks": [],
+       "message": "A Number=A or Number=R value item must point at the allele its position names: ALT i + 1 for item i of Number=A, allele i for Number=R.",
+       "severity": "Violation"
+      }
+     ],
+     "text": "vcfr:ValueItemAlleleAgreementShape a sh:NodeShape ;\n  sh:targetSubjectsOf vcfc:forAllele ;\n  sh:sparql [\n    sh:message \"A Number=A or Number=R value item must point at the allele its position names: ALT i + 1 for item i of Number=A, allele i for Number=R.\"@en ;\n    sh:select \"\"\"\nPREFIX vcfc: <https://w3id.org/vcf-core/vocab#>\nSELECT $this WHERE {\n  $this vcfc:forAllele ?allele ; vcfc:valueIndex ?item .\n  ?field vcfc:hasValueItem $this ; vcfc:declaredBy ?declaration .\n  ?declaration vcfc:fieldNumber ?number ; vcfc:fieldId ?key .\n  ?allele vcfc:alleleIndex ?alleleIndex .\n  # Tuple keys carry several items per allele (VCF 4.4 CIPOS and kin), so\n  # their position is not the allele index.\n  FILTER (STR(?number) IN (\"A\", \"R\") && !(STR(?key) IN (\"CIPOS\", \"CIEND\", \"CILEN\", \"CICN\")))\n  FILTER (?alleleIndex != IF(STR(?number) = \"A\", ?item + 1, ?item))\n}\n\"\"\"\n  ] .\n",
+     "from": [
+      {
+       "source": "VCF-RDFizer",
+       "rev": "5a584e1",
+       "commit": "5a584e1",
+       "path": "vcf_rdfizer_data/shacl/vcf-rdfizer-agreement.shacl.ttl",
+       "lines": [
+        63,
+        80
+       ]
+      }
+     ]
+    },
+    {
+     "id": "shacl-agreement-PhasingStatusAgreementShape",
+     "label": "PhasingStatusAgreementShape",
+     "summary": "Each subject of vcfc:phasingStatus: A genotype's phasing status must agree with its GT string: mixed if it holds both '|' and '/', phased if it holds only '|', unphased otherwise.",
+     "constraints": [
+      {
+       "kind": "sparql",
+       "path": "",
+       "count": "",
+       "checks": [],
+       "message": "A genotype's phasing status must agree with its GT string: mixed if it holds both '|' and '/', phased if it holds only '|', unphased otherwise.",
+       "severity": "Violation"
+      }
+     ],
+     "text": "vcfr:PhasingStatusAgreementShape a sh:NodeShape ;\n  sh:targetSubjectsOf vcfc:phasingStatus ;\n  sh:sparql [\n    sh:message \"A genotype's phasing status must agree with its GT string: mixed if it holds both '|' and '/', phased if it holds only '|', unphased otherwise.\"@en ;\n    sh:select \"\"\"\nPREFIX vcfc: <https://w3id.org/vcf-core/vocab#>\nSELECT $this WHERE {\n  $this vcfc:phasingStatus ?status ; vcfc:genotypeString ?raw .\n  BIND (CONTAINS(STR(?raw), \"|\") AS ?pipe)\n  BIND (CONTAINS(STR(?raw), \"/\") AS ?slash)\n  BIND (IF(?pipe && ?slash, vcfc:MixedPhasing, IF(?pipe, vcfc:Phased, vcfc:Unphased)) AS ?expected)\n  FILTER (?status != ?expected)\n}\n\"\"\"\n  ] .\n",
+     "from": [
+      {
+       "source": "VCF-RDFizer",
+       "rev": "5a584e1",
+       "commit": "5a584e1",
+       "path": "vcf_rdfizer_data/shacl/vcf-rdfizer-agreement.shacl.ttl",
+       "lines": [
+        82,
+        96
        ]
       }
      ]
@@ -9852,6 +9982,6 @@
  ],
  "builtFrom": {
   "notes": "benchmarks/query-catalog/notes.json",
-  "testingCommit": "b20cc32a"
+  "testingCommit": "685172de"
  }
 }

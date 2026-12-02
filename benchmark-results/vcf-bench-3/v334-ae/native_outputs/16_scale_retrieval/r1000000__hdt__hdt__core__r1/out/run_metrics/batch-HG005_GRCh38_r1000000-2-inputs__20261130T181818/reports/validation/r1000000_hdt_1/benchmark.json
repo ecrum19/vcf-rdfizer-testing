@@ -1,0 +1,139 @@
+{
+  "engines": {
+    "hdt": {
+      "artifactOrigin": "run artifact",
+      "artifactSizeBytes": 1182206289,
+      "queries": {
+        "q01_record_density_1mb": {
+          "derived": false,
+          "status": "PASS",
+          "wallSeconds": 2124.1770779909566
+        },
+        "q02_variant_shape_counts": {
+          "derived": false,
+          "status": "PASS",
+          "wallSeconds": 2164.3836379870772
+        },
+        "q03_titv": {
+          "derived": false,
+          "status": "PASS",
+          "wallSeconds": 2178.8872432727367
+        },
+        "q04_filter_distribution": {
+          "derived": false,
+          "status": "PASS",
+          "wallSeconds": 2249.4944546278566
+        },
+        "q05_sample_genotype_counts": {
+          "derived": false,
+          "status": "PASS",
+          "wallSeconds": 1941.367914087139
+        },
+        "q06_ac_an_distribution": {
+          "derived": false,
+          "status": "EXECUTION_FAILED",
+          "wallSeconds": 3600.011691059917
+        },
+        "q07_file_metadata": {
+          "derived": false,
+          "status": "PASS",
+          "wallSeconds": 0.029550357721745968
+        },
+        "q08_header_line_census": {
+          "derived": false,
+          "status": "PASS",
+          "wallSeconds": 0.03708293754607439
+        },
+        "q09_predicate_census": {
+          "derived": false,
+          "status": "PASS",
+          "wallSeconds": 561.7168626682833
+        },
+        "q10_class_census": {
+          "derived": false,
+          "status": "EXECUTION_FAILED",
+          "wallSeconds": 3600.0268725501373
+        },
+        "q11_record_digest": {
+          "derived": false,
+          "status": "EXECUTION_FAILED",
+          "wallSeconds": 3600.007424605079
+        },
+        "q12_info_value_digest": {
+          "derived": false,
+          "status": "EXECUTION_FAILED",
+          "wallSeconds": 3600.007307403721
+        },
+        "q13_format_value_digest": {
+          "derived": false,
+          "status": "EXECUTION_FAILED",
+          "wallSeconds": 3600.0221271580085
+        }
+      },
+      "querySeconds": 29220.16924670618,
+      "setupSeconds": 6.181317858397961,
+      "slowestQuery": "q10_class_census",
+      "status": "EXECUTION_FAILED"
+    }
+  },
+  "oracle": {
+    "censusSeconds": 0.0002067703753709793,
+    "perQuerySeconds": {
+      "q01_record_density_1mb": 119.92876605316997,
+      "q02_variant_shape_counts": 119.92876605316997,
+      "q03_titv": 119.92876605316997,
+      "q04_filter_distribution": 119.92876605316997,
+      "q05_sample_genotype_counts": 127.4509318517521,
+      "q06_ac_an_distribution": 127.4509318517521,
+      "q07_file_metadata": 119.92876605316997,
+      "q08_header_line_census": 119.92876605316997,
+      "q09_predicate_census": 119.92876605316997,
+      "q10_class_census": 119.92876605316997,
+      "q11_record_digest": 119.92876605316997,
+      "q12_info_value_digest": 119.92876605316997,
+      "q13_format_value_digest": 127.4509318517521
+    },
+    "phases": {
+      "assemblySeconds": 40.777760601602495,
+      "censusSeconds": 0.0002067703753709793,
+      "readerOpenSeconds": 0.007368111051619053,
+      "sampleBlockSeconds": 7.522165798582137,
+      "scanSeconds": 86.66580313909799
+    },
+    "sampleLevelQueries": [
+      "q05_sample_genotype_counts",
+      "q06_ac_an_distribution",
+      "q13_format_value_digest"
+    ],
+    "totalSeconds": 128.91163492109627,
+    "vcfParseSeconds": 128.91141706425697
+  },
+  "preparation": {
+    "materializationSeconds": 257.33765569515526,
+    "shaclSeconds": null
+  },
+  "queryIds": [
+    "q01_record_density_1mb",
+    "q02_variant_shape_counts",
+    "q03_titv",
+    "q04_filter_distribution",
+    "q05_sample_genotype_counts",
+    "q06_ac_an_distribution",
+    "q07_file_metadata",
+    "q08_header_line_census",
+    "q09_predicate_census",
+    "q10_class_census",
+    "q11_record_digest",
+    "q12_info_value_digest",
+    "q13_format_value_digest"
+  ],
+  "totals": {
+    "engineQuerySeconds": {
+      "hdt": 29220.16924670618
+    },
+    "engineSetupSeconds": {
+      "hdt": 6.181317858397961
+    },
+    "oracleSeconds": 128.91163492109627
+  }
+}

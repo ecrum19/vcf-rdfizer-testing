@@ -1,0 +1,57 @@
+{
+  "run_id": "20261201T093146",
+  "timestamp": "2026-12-01T09:31:46",
+  "stage": "validation",
+  "validation_id": "test-10k__cottas",
+  "vcf_path": "/home/ubuntu/vrdev-test/v334-ae/VCF-RDFizer/test/test_vcf_files/test-10k.vcf",
+  "rdf_path": "/home/ubuntu/vrdev-test/v334-ae/core_outputs/13_query_cost/small__r3/out/test-10k/test-10k.cottas",
+  "rdf_format": "cottas",
+  "engine": "comunica",
+  "engines": [
+    "comunica",
+    "qlever",
+    "hdt",
+    "cottas"
+  ],
+  "strict_conformance": false,
+  "representation": "expanded",
+  "results_dir": "/home/ubuntu/vrdev-test/v334-ae/core_outputs/13_query_cost/small__r3/out/run_metrics/test-10k__20261201T093146/reports/validation/test-10k__cottas",
+  "summary_path": "/home/ubuntu/vrdev-test/v334-ae/core_outputs/13_query_cost/small__r3/out/run_metrics/test-10k__20261201T093146/reports/validation/test-10k__cottas/summary.json",
+  "engine_statuses": {
+    "comunica": "PASS",
+    "cottas": "PASS",
+    "hdt": "PASS",
+    "qlever": "PASS"
+  },
+  "engine_agreement": true,
+  "benchmark": {
+    "engineQuerySeconds": {
+      "comunica": 79.81496988795698,
+      "cottas": 614.3647548845038,
+      "hdt": 108.04005259368569,
+      "qlever": 6.0349338836967945
+    },
+    "engineSetupSeconds": {
+      "comunica": 10.0363050987944,
+      "cottas": 5.6096477108076215,
+      "hdt": 10.151026099920273,
+      "qlever": 2.009538995102048
+    },
+    "oracleSeconds": 0.7188678169623017
+  },
+  "benchmark_csv_path": "/home/ubuntu/vrdev-test/v334-ae/core_outputs/13_query_cost/small__r3/out/run_metrics/test-10k__20261201T093146/reports/validation/test-10k__cottas/benchmark.csv",
+  "input_rdf_size_bytes": 1474151,
+  "exit_code": 0,
+  "status": "PASS",
+  "timing": {
+    "wall_seconds": 843.9423915706575,
+    "user_seconds": 45.09,
+    "sys_seconds": 5.74,
+    "max_rss_kb": 1064956
+  },
+  "temporary_rdf": {
+    "decompressed_inside_container": true,
+    "persisted_on_host": false,
+    "cleanup_confirmed_by_runner": true
+  }
+}

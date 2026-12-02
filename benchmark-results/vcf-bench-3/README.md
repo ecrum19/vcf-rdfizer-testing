@@ -11,9 +11,11 @@ from the v3.3.1 rerun on those graphs (Figure 4a, Table S17).
 | `scale-store-manifests/` | The graphs' manifests |
 | `00_environment/platform.json` | The host's CPU, memory, kernel, OS and Docker, captured read-only after the runs, with why it applies to them |
 | [`v331-rerun/`](v331-rerun/README.md) | The reported retrieval, with VCF-RDFizer v3.3.1: driver, logs, and per-cell records in `results/16_scale_retrieval/` |
+| [`v334-ae/`](v334-ae/README.md) | The v3.3.4 rerun of RQ1 groups A, C, D and E: on these graphs, D's QLever cells (one million records and the complete HG005 VCF) and the two native Comunica cells (one million records), which the revised manuscript reports |
 
-The first retrieval runs, on pre-release runners, and the two cells that
-failed before the memory fixes are on the
+The first retrieval runs, on pre-release runners, the two cells that
+failed before the memory fixes, the v3.3.1 native Comunica cells, and the
+v3.3.2 and v3.3.3 reruns are on the
 [`legacy` branch](https://github.com/ecrum19/vcf-rdfizer-testing/tree/legacy/benchmark-results/vcf-bench-3).
 
 ## The two graphs
@@ -37,7 +39,7 @@ tool commit and image digest that produced it.
 ## Reading the retrieval cells
 
 Every cell is `TIMING_ONLY` by construction: it answers the thirteen core
-queries rather than the whole validation suite, so it carries no validation
+source-comparison queries without the preflight checks and SHACL shapes, so it carries no validation
 verdict. Each query is still compared with the cyvcf2 oracle, and
 `answersAgree` in the cell's `summary.json` is the flag to check before quoting a
 timing. The dataset the figures read is built with:

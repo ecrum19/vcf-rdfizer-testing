@@ -1,0 +1,1052 @@
+
+[2026-12-01T14:35:49] $ docker version
+Client: Docker Engine - Community
+ Version:           29.8.1
+ API version:       1.56
+ Go version:        go1.26.8
+ Git commit:        4a63305
+ Built:             Tue Sep 15 16:25:26 2026
+ OS/Arch:           linux/amd64
+ Context:           default
+
+Server: Docker Engine - Community
+ Engine:
+  Version:          29.8.1
+  API version:      1.56 (minimum version 1.40)
+  Go version:       go1.26.8
+  Git commit:       464cd50
+  Built:            Tue Sep 15 16:25:26 2026
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          v2.3.5
+  GitCommit:        1294c24a7da8e5a793ed378161673abe94118892
+ runc:
+  Version:          1.5.1
+  GitCommit:        v1.5.1-0-g8f2685a4
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+[exit 0]
+
+[2026-12-01T14:35:49] $ docker image inspect ecrum19/vcf-rdfizer:3.3.4
+[
+    {
+        "Id": "sha256:658c840e82fe27d5cf7a75a3f3c292c8fd5daffc8de4b3b461377b4e0cd9c99f",
+        "RepoTags": [
+            "ecrum19/vcf-rdfizer:3.3.4"
+        ],
+        "RepoDigests": [
+            "ecrum19/vcf-rdfizer@sha256:658c840e82fe27d5cf7a75a3f3c292c8fd5daffc8de4b3b461377b4e0cd9c99f"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-11-30T13:29:40.070699234Z",
+        "Config": {
+            "Env": [
+                "PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "JAVA_HOME=/opt/java/openjdk",
+                "LANG=en_US.UTF-8",
+                "LANGUAGE=en_US:en",
+                "LC_ALL=en_US.UTF-8",
+                "JAVA_VERSION=jdk-11.0.33+10",
+                "RMLSTREAMER_JAR=/opt/rmlstreamer/RMLStreamer-v2.5.0-standalone.jar",
+                "JAR=/opt/rmlstreamer/RMLStreamer-v2.5.0-standalone.jar",
+                "HDTC_BIN=/usr/local/bin/hdtc",
+                "HDT_INDEX_MEMORY_LIMIT=512M",
+                "HDT_MERGE_MEMORY_LIMIT=512M",
+                "COTTAS_MERGE_BATCH_ROWS=2048",
+                "RDF2HDT_BIN=/usr/local/bin/rdf2hdt",
+                "HDT2RDF_BIN=/usr/local/bin/hdt2rdf",
+                "COTTAS_PYTHON_BIN=/opt/pycottas-venv/bin/python",
+                "QLEVER_INDEX_BUILDER_BIN=/opt/qlever/bin/qlever-index",
+                "QLEVER_SERVER_BIN=/opt/qlever/bin/qlever-server",
+                "LD_LIBRARY_PATH=/usr/local/lib"
+            ],
+            "Entrypoint": [
+                "/__cacert_entrypoint.sh"
+            ],
+            "WorkingDir": "/work",
+            "Labels": {
+                "org.opencontainers.image.created": "2026-11-30T13:22:30.390Z",
+                "org.opencontainers.image.description": "A Python tool for the semantic conversion of VCF to serialized RDF and various compressed formats (HDT, COTTAS, GZ, BR).",
+                "org.opencontainers.image.licenses": "MIT",
+                "org.opencontainers.image.revision": "041f3f55032629578a2145a485f6b6e87d7a33f2",
+                "org.opencontainers.image.source": "https://github.com/ecrum19/VCF-RDFizer",
+                "org.opencontainers.image.title": "VCF-RDFizer",
+                "org.opencontainers.image.url": "https://github.com/ecrum19/VCF-RDFizer",
+                "org.opencontainers.image.version": "3.3.4"
+            }
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 2969060645,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:2a89eb4dbc78f8fe790775a4e807e1355ba2f6b145c8dd7a267a782df1605124",
+                "sha256:758b22fe15be2c330dcead0c1b50476c074e113ec507627c6430337ffc9daa5e",
+                "sha256:7edbb999b31dd178918d0bfcfcd9e85237b7d4ab7c6033e470511a14087f99e6",
+                "sha256:d4736e574e4c52757f395385101bb24e52e2bcfe49ef47584a4320182c220191",
+                "sha256:78eae61a873caeb0200692bbc4ff613a4a059d2b499c4b2a7e5e0db241470e40",
+                "sha256:72c64d2978864730d459d17fdcf87d9aafbbc37882ba1fb04e0b6d8d91313aec",
+                "sha256:65e2930d388f708a39e673fe3664b2c271cc1a49946beb857fcb49f4f47f0e3d",
+                "sha256:0a344a1eceef9f4806e4b4002cdc7536be6d5031b3b5ff984e35093085455b9d",
+                "sha256:23dd6f798d2be617691df2ec5c445bc06803a80c7e054c3f932984a131657500",
+                "sha256:2c495311f51ba9a7d77a97164092cff76740df8557d81bbfe8b0f15181ad65d2",
+                "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+                "sha256:3460f6d9dc252d2c82ce554f05d522c48453619a8fceb5e912848aba5b899157",
+                "sha256:c8f687b70357fb67fc398b9cf8e3b4f5ac56c5324da5871efed8fa874d954584",
+                "sha256:c5e9348e886616a96512d3919dc4948490e6f46e19d20fd80feefac4a3a308fa",
+                "sha256:1c2497ac1107b5024ce685111cc4c8cc074893e4ea772264833fe3138acc3549",
+                "sha256:180f522bf058c37f22b28fba24a4b43b2f14cae4fc43cc533b96520e20eacd6a",
+                "sha256:302bde4a49f6ccdd0c0e74a33a552b76a843fcd46671c50cb05d4513aa5997d9",
+                "sha256:a6257ffea8a427aa0bdc6d0b85dc6d21f945b6713033f5d8350878a82d7d9c37",
+                "sha256:2fb5efe8074f8cccb4e3610696b1caed3aa0fd1f4f0cc70fddc298493f87a143",
+                "sha256:122230898d15f376d93c9e55eda96c27372a2de958bad82db47d685e5d4c757b",
+                "sha256:2ddda0682ee26752627a117efb1d43e2995775ffbb01b60a5be5c8aa7de55479",
+                "sha256:a5db5d8f0af38c5f61f6d7d26473fa03b2772cbec219bd88e5d2eed9ac49374c",
+                "sha256:027717c72a5e403c46234dd709b0f02364d778192b6894b93f934b352fb1299b",
+                "sha256:4bf0931cd771428571298fbbc9aa8389bbd8c4d2d5cccb22d92f5aba8ac99e75",
+                "sha256:c118eac1d3de6c9112653d64dae42bebcb22fcaa8924183f241b65743e9b25b4",
+                "sha256:c2f77b4cf45182fdebb5bd2eec8cd606c652d6c9b8eaccced100c2e2688f84df",
+                "sha256:277bce0a5e92edce9b28ab12303b10e1e6f67b5e53142f145f3cdb58317dbf45",
+                "sha256:5abeed6c39114985343ddebf1cc7c4f04f916295d02d8bf69796cb1ee73d1362",
+                "sha256:2e3d85c773fb92b2e13a57d00b165f642679f0248f12d8362414819bd2da0ac7",
+                "sha256:670c86538664a17e52025d2806e69424e436948aeb0ff0e8ae7efe874d60ff75",
+                "sha256:154a3906359f2d413eb298a79e9d55a5e55bdc7dac37d64e61f5308d6e5b1498",
+                "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-11-30T14:28:00.746028751Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:658c840e82fe27d5cf7a75a3f3c292c8fd5daffc8de4b3b461377b4e0cd9c99f",
+            "size": 1609
+        },
+        "Identity": {
+            "Pull": [
+                {
+                    "Repository": "docker.io/ecrum19/vcf-rdfizer"
+                }
+            ]
+        }
+    }
+]
+[exit 0]
+
+[2026-12-01T14:35:49] $ docker run --rm --label vcf-rdfizer.run=20261201T143549-2151685 --user 1000:1000 -v /home/ubuntu/vrdev-test/v334-ae/VCF-RDFizer/test/test_vcf_files:/data/in:ro -v /home/ubuntu/vrdev-test/v334-ae/core_outputs/06_equivalence/encoding__space-optimized__condensed/out/.intermediate/tsv:/data/tsv -v /home/ubuntu/vrdev-test/v334-ae/core_outputs/06_equivalence/encoding__space-optimized__condensed/out/run_metrics/test-10k__20261201T143549:/data/metrics ecrum19/vcf-rdfizer:3.3.4 bash -lc 'set -euo pipefail; rm -f /data/metrics/timings/tsv/test-10k.txt; if [[ -x /usr/bin/time ]] && /usr/bin/time --version >/dev/null 2>&1; then /usr/bin/time -v -o /data/metrics/timings/tsv/test-10k.txt -- bash /opt/vcf-rdfizer/vcf_as_tsv.sh /data/in/test-10k.vcf /data/tsv; else { time -p bash /opt/vcf-rdfizer/vcf_as_tsv.sh /data/in/test-10k.vcf /data/tsv; } > /data/metrics/timings/tsv/test-10k.txt 2>&1; fi'
+✅ Wrote: /data/tsv/test-10k.records.tsv
+✅ Wrote: /data/tsv/test-10k.header_lines.tsv
+✅ Wrote: /data/tsv/test-10k.file_metadata.tsv
+[exit 0]
+
+[2026-12-01T14:35:50] $ docker run --rm --label vcf-rdfizer.run=20261201T143549-2151685 --user 1000:1000 -v /home/ubuntu/vrdev-test/v334-ae/VCF-RDFizer/test/test_vcf_files:/data/in:ro -v /home/ubuntu/vrdev-test/v334-ae/core_outputs/06_equivalence/encoding__space-optimized__condensed/out/run_metrics/test-10k__20261201T143549/_generated_rules:/data/rules:ro -v /home/ubuntu/vrdev-test/v334-ae/core_outputs/06_equivalence/encoding__space-optimized__condensed/out/.intermediate/tsv:/data/tsv:ro -v /home/ubuntu/vrdev-test/v334-ae/core_outputs/06_equivalence/encoding__space-optimized__condensed/out:/data/out -v /home/ubuntu/vrdev-test/v334-ae/core_outputs/06_equivalence/encoding__space-optimized__condensed/out/run_metrics/test-10k__20261201T143549:/data/metrics -w /data/rules -e JAR=/opt/rmlstreamer/RMLStreamer-v2.5.0-standalone.jar -e IN=/data/rules/test-10k.rules.ttl -e OUT_DIR=/data/out -e OUT_NAME=test-10k -e RDF_STORAGE_MODE=space-optimized -e SPARK_PARTITIONS=8 -e RUN_ID=20261201T143549 -e TIMESTAMP=2026-12-01T14:35:49 -e TSV_EXIT_CODE=0 -e TSV_WALL_SECONDS=0.501196 -e TSV_USER_SECONDS=0.060000 -e TSV_SYS_SECONDS=0.000000 -e TSV_MAX_RSS_KB=7952 -e TSV_OUTPUT_SIZE_BYTES=806370 -e 'TSV_OUTPUT_PATH=/data/tsv/test-10k.records.tsv|/data/tsv/test-10k.header_lines.tsv|/data/tsv/test-10k.file_metadata.tsv' -e IN_VCF=/data/in/test-10k.vcf -e LOGDIR=/data/metrics -e PROGRESS_FILE=/data/metrics/.progress/rmlstreamer-test-10k.jsonl ecrum19/vcf-rdfizer:3.3.4 bash /opt/vcf-rdfizer/run_conversion.sh
+13:35:51,069 INFO  io.rml.framework.Main$                                        - Mapping file: /data/rules/test-10k.rules.ttl
+Job name: RMLStreamer
+Base IRI: /
+Parallelise over local task slots: true
+Maximum parallelism: None
+Post processor: None
+Checkpoint interval: /
+Auto Watermark interval: 50
+Output method: File
+Output file: /data/out/test-10k/.rmlstreamer-parts-test-10k-1
+Kafka broker list: /
+Kafka topic: /
+Kafka topic partition id: /
+Output TCP socket: /
+Function description locations: None
+Discard output: false
+13:35:51,571 WARN  io.rml.framework.core.model.csvw.CSVWDialect                  - Only csvw:delimiter is supported, other dialect options will be ignored!
+13:35:51,578 WARN  io.rml.framework.core.model.csvw.CSVWDialect                  - Only csvw:delimiter is supported, other dialect options will be ignored!
+13:35:51,579 WARN  io.rml.framework.core.model.csvw.CSVWDialect                  - Only csvw:delimiter is supported, other dialect options will be ignored!
+13:35:51,580 WARN  io.rml.framework.core.model.csvw.CSVWDialect                  - Only csvw:delimiter is supported, other dialect options will be ignored!
+13:35:51,582 WARN  io.rml.framework.core.model.csvw.CSVWDialect                  - Only csvw:delimiter is supported, other dialect options will be ignored!
+13:35:51,583 WARN  io.rml.framework.core.model.csvw.CSVWDialect                  - Only csvw:delimiter is supported, other dialect options will be ignored!
+13:35:51,584 WARN  io.rml.framework.core.model.csvw.CSVWDialect                  - Only csvw:delimiter is supported, other dialect options will be ignored!
+13:35:51,585 WARN  io.rml.framework.core.model.csvw.CSVWDialect                  - Only csvw:delimiter is supported, other dialect options will be ignored!
+13:35:51,586 WARN  io.rml.framework.core.model.csvw.CSVWDialect                  - Only csvw:delimiter is supported, other dialect options will be ignored!
+13:35:51,588 WARN  io.rml.framework.core.model.csvw.CSVWDialect                  - Only csvw:delimiter is supported, other dialect options will be ignored!
+13:35:51,590 WARN  io.rml.framework.core.model.csvw.CSVWDialect                  - Only csvw:delimiter is supported, other dialect options will be ignored!
+13:35:51,591 WARN  io.rml.framework.core.model.csvw.CSVWDialect                  - Only csvw:delimiter is supported, other dialect options will be ignored!
+Number of standard stream triple maps: 12
+Total extracted std triple maps: 12
+Number of standard stream triple maps: 0
+Total extracted std triple maps: 0
+13:35:51,655 INFO  io.rml.framework.Main$                                        - Dataset Job Found.
+13:35:51,701 INFO  io.rml.framework.Main$                                        - 2 Triple Maps are found.
+13:35:51,711 INFO  io.rml.framework.Main$                                        - 2 Triple Maps are found.
+13:35:51,712 INFO  io.rml.framework.Main$                                        - 2 Triple Maps are found.
+13:35:51,713 INFO  io.rml.framework.Main$                                        - 3 Triple Maps are found.
+13:35:51,714 INFO  io.rml.framework.Main$                                        - 3 Triple Maps are found.
+13:35:55,154 WARN  org.apache.flink.runtime.webmonitor.WebMonitorUtils           - Log file environment variable 'log.file' is not set.
+13:35:55,154 WARN  org.apache.flink.runtime.webmonitor.WebMonitorUtils           - JobManager log files are unavailable in the web dashboard. Log file location not found in environment variable 'log.file' or configuration key 'web.log.path'.
+13:35:55,868 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+13:35:55,868 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+13:35:55,870 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+13:35:55,869 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+13:35:55,868 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+13:35:55,879 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+13:35:55,883 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+13:35:55,890 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+13:35:55,898 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+13:35:55,900 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+13:35:55,916 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+13:35:55,926 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+13:35:55,944 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+13:35:55,949 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+13:35:55,954 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+13:35:55,957 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+13:35:55,961 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+13:35:56,005 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+13:35:56,023 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+13:35:56,028 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+13:35:56,029 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+13:35:56,029 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+13:35:56,048 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+13:35:56,081 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+13:35:56,084 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+13:35:56,098 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+13:35:56,183 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+13:35:56,183 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+13:35:56,185 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+13:35:56,186 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+13:35:56,188 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+13:35:56,192 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+13:35:56,220 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+13:35:56,223 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+13:35:56,227 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+13:35:56,225 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+13:35:56,283 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+13:35:56,290 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+13:35:56,290 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+13:35:56,283 WARN  org.apache.flink.metrics.MetricGroup                          - The operator name DataSource (at org.apache.flink.api.scala.ExecutionEnvironment.createInput(ExecutionEnvironment.scala:360) (io.rml.framework.flink.source.CSVInputFormat)) exceeded the 80 characters length limit and was truncated.
+WARNING: metrics header mismatch; backed up to /data/metrics/metrics_csv_bak_20261201T143549.csv and creating new metrics file.
+Done.
+JSON: /data/metrics/stages/conversion/test-10k.json
+CSV:  /data/metrics/metrics.csv
+[exit 0]
+
+[2026-12-01T14:36:07] $ docker volume create vcf-rdfizer-test-10k-2151685-1796132167608264913
+vcf-rdfizer-test-10k-2151685-1796132167608264913
+[exit 0]
+
+[2026-12-01T14:36:07] $ docker run --rm --label vcf-rdfizer.run=20261201T143549-2151685 --mount type=volume,source=vcf-rdfizer-test-10k-2151685-1796132167608264913,target=/work ecrum19/vcf-rdfizer:3.3.4 bash -lc 'chmod 1777 /work'
+[exit 0]
+
+[2026-12-01T14:36:08] $ docker run --rm --label vcf-rdfizer.run=20261201T143549-2151685 --user 1000:1000 --mount type=volume,source=vcf-rdfizer-test-10k-2151685-1796132167608264913,target=/work -v /home/ubuntu/vrdev-test/v334-ae/core_outputs/06_equivalence/encoding__space-optimized__condensed/out/test-10k:/data/in:ro -v /home/ubuntu/vrdev-test/v334-ae/core_outputs/06_equivalence/encoding__space-optimized__condensed/out/test-10k:/data/out -v /home/ubuntu/vrdev-test/v334-ae/core_outputs/06_equivalence/encoding__space-optimized__condensed/out/run_metrics/test-10k__20261201T143549:/data/metrics ecrum19/vcf-rdfizer:3.3.4 python3 /opt/vcf-rdfizer/partitioned_compression.py --source /data/in/test-10k.nt.gz --output-dir /data/out --output-name test-10k --methods hdt,cottas --cottas-indexes spo --target-chunk-bytes 536870912 --min-chunk-bytes 134217728 --max-chunk-bytes 1073741824 --expected-triples 789157 --result-path /data/out/.test-10k.partitioned-results.json --progress-path /data/metrics/.progress/partitioned-test-10k.jsonl --allow-index-failures
+HDT index ready: /data/out/test-10k.hdt.index.v1-1
+[exit 0]
+
+[2026-12-01T14:36:42] $ docker volume rm -f vcf-rdfizer-test-10k-2151685-1796132167608264913
+vcf-rdfizer-test-10k-2151685-1796132167608264913
+[exit 0]
+
+[2026-12-01T14:36:42] $ docker run --rm --label vcf-rdfizer.run=20261201T143549-2151685 --user 1000:1000 --init -v /home/ubuntu/vrdev-test/v334-ae/VCF-RDFizer/test/test_vcf_files:/data/vcf:ro -v /home/ubuntu/vrdev-test/v334-ae/core_outputs/06_equivalence/encoding__space-optimized__condensed/out/test-10k:/data/rdf:ro -v /home/ubuntu/vrdev-test/v334-ae/core_outputs/06_equivalence/encoding__space-optimized__condensed/out/run_metrics/test-10k__20261201T143549/reports/validation/test-10k:/data/validation -v /home/ubuntu/vrdev-test/v334-ae/core_outputs/06_equivalence/encoding__space-optimized__condensed/out/run_metrics/test-10k__20261201T143549:/data/metrics -v /home/ubuntu/vrdev-test/v334-ae/VCF-RDFizer/vcf_rdfizer_data/shacl:/data/shacl:ro -v /home/ubuntu/vrdev-test/v334-ae/VCF-RDFizer/vcf_rdfizer_data/ontology:/data/shacl-ontology:ro ecrum19/vcf-rdfizer:3.3.4 /usr/bin/time -v -o /data/metrics/timings/validation/test-10k.txt -- /opt/pycottas-venv/bin/python /opt/vcf-rdfizer/validation/validation_runner.py --vcf /data/vcf/test-10k.vcf --rdf /data/rdf/test-10k.nt.gz --rdf-format nt.gz --engine comunica,qlever,hdt,cottas --query-timeout 1800 --validation-time-budget 14400 --shacl-sparql-engine qlever --shacl-shapes /data/shacl/vcf-core-vocabulary.shacl.ttl --shacl-ontology /data/shacl-ontology/vcf-core-vocabulary.bundle.ttl --representation condensed --info-representation structured --header-representation structured --results-dir /data/validation --dataset-id test-10k --filter-oracle auto --scratch-dir /work --progress-path /data/metrics/.progress/validation-test-10k.jsonl
+[test-10k] preparing comunica engine
+[test-10k] running condensed/preflight_record_cardinality (comunica)
+[test-10k] running condensed/preflight_position_datatype (comunica)
+[test-10k] running condensed/preflight_missing_token_conformance (comunica)
+[test-10k] running condensed/preflight_representation_profile (comunica)
+[test-10k] running condensed/preflight_sample_gt_inventory (comunica)
+[test-10k] running condensed/preflight_blank_nodes (comunica)
+[test-10k] running condensed/preflight_empty_values (comunica)
+[test-10k] running condensed/preflight_distinct_triple_count (comunica)
+[test-10k] running condensed/preflight_record_cardinality_count (comunica)
+[test-10k] running condensed/preflight_position_datatype_count (comunica)
+[test-10k] running condensed/preflight_missing_token_conformance_count (comunica)
+[test-10k] running condensed/preflight_representation_profile_count (comunica)
+[test-10k] running condensed/preflight_blank_nodes_count (comunica)
+[test-10k] running condensed/preflight_empty_values_count (comunica)
+[test-10k] running condensed/q01_record_density_1mb (comunica)
+[test-10k] running condensed/q02_variant_shape_counts (comunica)
+[test-10k] running condensed/q03_titv (comunica)
+[test-10k] running condensed/q04_filter_distribution (comunica)
+[test-10k] running condensed/q05_sample_genotype_counts (comunica)
+[test-10k] running condensed/q06_ac_an_distribution (comunica)
+[test-10k] running condensed/q07_file_metadata (comunica)
+[test-10k] running condensed/q08_header_line_census (comunica)
+[test-10k] running condensed/q09_predicate_census (comunica)
+[test-10k] running condensed/q10_class_census (comunica)
+[test-10k] running condensed/q11_record_digest (comunica)
+[test-10k] running condensed/q12_info_value_digest (comunica)
+[test-10k] running condensed/q13_format_value_digest (comunica)
+[test-10k] preparing qlever engine
+[test-10k] running condensed/preflight_record_cardinality (qlever)
+[test-10k] running condensed/preflight_position_datatype (qlever)
+[test-10k] running condensed/preflight_missing_token_conformance (qlever)
+[test-10k] running condensed/preflight_representation_profile (qlever)
+[test-10k] running condensed/preflight_sample_gt_inventory (qlever)
+[test-10k] running condensed/preflight_blank_nodes (qlever)
+[test-10k] running condensed/preflight_empty_values (qlever)
+[test-10k] running condensed/preflight_distinct_triple_count (qlever)
+[test-10k] running condensed/preflight_record_cardinality_count (qlever)
+[test-10k] running condensed/preflight_position_datatype_count (qlever)
+[test-10k] running condensed/preflight_missing_token_conformance_count (qlever)
+[test-10k] running condensed/preflight_representation_profile_count (qlever)
+[test-10k] running condensed/preflight_blank_nodes_count (qlever)
+[test-10k] running condensed/preflight_empty_values_count (qlever)
+[test-10k] running condensed/q01_record_density_1mb (qlever)
+[test-10k] running condensed/q02_variant_shape_counts (qlever)
+[test-10k] running condensed/q03_titv (qlever)
+[test-10k] running condensed/q04_filter_distribution (qlever)
+[test-10k] running condensed/q05_sample_genotype_counts (qlever)
+[test-10k] running condensed/q06_ac_an_distribution (qlever)
+[test-10k] running condensed/q07_file_metadata (qlever)
+[test-10k] running condensed/q08_header_line_census (qlever)
+[test-10k] running condensed/q09_predicate_census (qlever)
+[test-10k] running condensed/q10_class_census (qlever)
+[test-10k] running condensed/q11_record_digest (qlever)
+[test-10k] running condensed/q12_info_value_digest (qlever)
+[test-10k] running condensed/q13_format_value_digest (qlever)
+[test-10k] preparing hdt engine
+[test-10k] running condensed/preflight_record_cardinality (hdt)
+[test-10k] running condensed/preflight_position_datatype (hdt)
+[test-10k] running condensed/preflight_missing_token_conformance (hdt)
+[test-10k] running condensed/preflight_representation_profile (hdt)
+[test-10k] running condensed/preflight_sample_gt_inventory (hdt)
+[test-10k] running condensed/preflight_blank_nodes (hdt)
+[test-10k] running condensed/preflight_empty_values (hdt)
+[test-10k] running condensed/preflight_distinct_triple_count (hdt)
+[test-10k] running condensed/preflight_record_cardinality_count (hdt)
+[test-10k] running condensed/preflight_position_datatype_count (hdt)
+[test-10k] running condensed/preflight_missing_token_conformance_count (hdt)
+[test-10k] running condensed/preflight_representation_profile_count (hdt)
+[test-10k] running condensed/preflight_blank_nodes_count (hdt)
+[test-10k] running condensed/preflight_empty_values_count (hdt)
+[test-10k] running condensed/q01_record_density_1mb (hdt)
+[test-10k] running condensed/q02_variant_shape_counts (hdt)
+[test-10k] running condensed/q03_titv (hdt)
+[test-10k] running condensed/q04_filter_distribution (hdt)
+[test-10k] running condensed/q05_sample_genotype_counts (hdt)
+[test-10k] running condensed/q06_ac_an_distribution (hdt)
+[test-10k] running condensed/q07_file_metadata (hdt)
+[test-10k] running condensed/q08_header_line_census (hdt)
+[test-10k] running condensed/q09_predicate_census (hdt)
+[test-10k] running condensed/q10_class_census (hdt)
+[test-10k] running condensed/q11_record_digest (hdt)
+[test-10k] running condensed/q12_info_value_digest (hdt)
+[test-10k] running condensed/q13_format_value_digest (hdt)
+[test-10k] preparing cottas engine
+[test-10k] running condensed/preflight_record_cardinality (cottas)
+[test-10k] running condensed/preflight_position_datatype (cottas)
+[test-10k] running condensed/preflight_missing_token_conformance (cottas)
+[test-10k] running condensed/preflight_representation_profile (cottas)
+[test-10k] running condensed/preflight_sample_gt_inventory (cottas)
+[test-10k] running condensed/preflight_blank_nodes (cottas)
+[test-10k] running condensed/preflight_empty_values (cottas)
+[test-10k] running condensed/preflight_distinct_triple_count (cottas)
+[test-10k] running condensed/preflight_record_cardinality_count (cottas)
+[test-10k] running condensed/preflight_position_datatype_count (cottas)
+[test-10k] running condensed/preflight_missing_token_conformance_count (cottas)
+[test-10k] running condensed/preflight_representation_profile_count (cottas)
+[test-10k] running condensed/preflight_blank_nodes_count (cottas)
+[test-10k] running condensed/preflight_empty_values_count (cottas)
+[test-10k] running condensed/q01_record_density_1mb (cottas)
+[test-10k] running condensed/q02_variant_shape_counts (cottas)
+[test-10k] running condensed/q03_titv (cottas)
+[test-10k] running condensed/q04_filter_distribution (cottas)
+[test-10k] running condensed/q05_sample_genotype_counts (cottas)
+[test-10k] running condensed/q06_ac_an_distribution (cottas)
+[test-10k] running condensed/q07_file_metadata (cottas)
+[test-10k] running condensed/q08_header_line_census (cottas)
+[test-10k] running condensed/q09_predicate_census (cottas)
+[test-10k] running condensed/q10_class_census (cottas)
+[test-10k] running condensed/q11_record_digest (cottas)
+[test-10k] running condensed/q12_info_value_digest (cottas)
+[test-10k] running condensed/q13_format_value_digest (cottas)
+{
+  "datasetId": "test-10k",
+  "representation": "condensed",
+  "status": "PASS",
+  "engine": "comunica",
+  "engines": [
+    "comunica",
+    "qlever",
+    "hdt",
+    "cottas"
+  ],
+  "engineStatuses": {
+    "comunica": "PASS",
+    "qlever": "PASS",
+    "hdt": "PASS",
+    "cottas": "PASS"
+  },
+  "engineAgreement": true,
+  "sourceFormat": "nt.gz",
+  "strictConformance": false,
+  "shacl": {
+    "status": "PASS",
+    "conforms": false,
+    "shapes": [
+      "/data/shacl/vcf-core-vocabulary.shacl.ttl"
+    ],
+    "ontology": "/data/shacl-ontology/vcf-core-vocabulary.bundle.ttl",
+    "violationCount": 0,
+    "violationPaths": [
+      "vcfc:fieldSource",
+      "vcfc:fieldVersion"
+    ],
+    "advisoryCount": 6,
+    "advisoryKinds": [
+      "Warning"
+    ],
+    "advisorySample": [
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Source on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldSource ; sh:severity sh:Warning ]\n\tFocus Node: <file://test-10k.vcf#header/line/10>\n\tResult Path: vcfc:fieldSource\n\tMessage: VCF 4.5 recommends Source on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Source on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldSource ; sh:severity sh:Warning ]\n\tFocus Node: <file://test-10k.vcf#header/line/11>\n\tResult Path: vcfc:fieldSource\n\tMessage: VCF 4.5 recommends Source on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Source on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldSource ; sh:severity sh:Warning ]\n\tFocus Node: <file://test-10k.vcf#header/line/9>\n\tResult Path: vcfc:fieldSource\n\tMessage: VCF 4.5 recommends Source on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Version on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldVersion ; sh:severity sh:Warning ]\n\tFocus Node: <file://test-10k.vcf#header/line/10>\n\tResult Path: vcfc:fieldVersion\n\tMessage: VCF 4.5 recommends Version on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Version on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldVersion ; sh:severity sh:Warning ]\n\tFocus Node: <file://test-10k.vcf#header/line/11>\n\tResult Path: vcfc:fieldVersion\n\tMessage: VCF 4.5 recommends Version on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Version on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldVersion ; sh:severity sh:Warning ]\n\tFocus Node: <file://test-10k.vcf#header/line/9>\n\tResult Path: vcfc:fieldVersion\n\tMessage: VCF 4.5 recommends Version on INFO declarations."
+    ],
+    "report": "/data/validation/shacl-report.txt",
+    "wallSeconds": 163.21766749583185,
+    "batches": 2,
+    "recordsPerBatch": 6327,
+    "workers": 2,
+    "sampleLimitedTo": 50,
+    "sample": [],
+    "sparqlEngine": "qlever"
+  },
+  "mappingPolicy": "strict",
+  "recordCount": 9986,
+  "sampleCount": 1,
+  "gtRecordCount": 9986,
+  "preflight": {
+    "preflight_duplicate_triples": {
+      "status": "PASS",
+      "parsedTripleCount": 789157,
+      "distinctTripleCount": 789157,
+      "duplicateTripleCount": 0
+    },
+    "preflight_record_cardinality": {
+      "status": "PASS",
+      "anomalyCount": 0,
+      "anomalyCountReturned": 0,
+      "limitedTo": 100,
+      "sampleTruncated": false
+    },
+    "preflight_position_datatype": {
+      "status": "PASS",
+      "anomalyCount": 0,
+      "anomalyCountReturned": 0,
+      "limitedTo": 100,
+      "sampleTruncated": false
+    },
+    "preflight_missing_token_conformance": {
+      "status": "PASS",
+      "anomalyCount": 0,
+      "plainDotCountReturned": 0,
+      "limitedTo": 100,
+      "sampleTruncated": false
+    },
+    "preflight_representation_profile": {
+      "status": "PASS",
+      "anomalyCount": 0,
+      "anomalyCountReturned": 0,
+      "limitedTo": 100,
+      "sampleTruncated": false,
+      "note": null
+    },
+    "preflight_sample_gt_inventory": {
+      "status": "PASS",
+      "expected": {
+        "sampleCount": 1,
+        "sampleIdCount": 1,
+        "gtVectorCount": 9986
+      },
+      "actual": {
+        "sampleCount": 1,
+        "sampleIdCount": 1,
+        "gtVectorCount": 9986
+      }
+    },
+    "preflight_blank_nodes": {
+      "status": "PASS",
+      "anomalyCount": 0,
+      "anomalyCountReturned": 0,
+      "limitedTo": 100,
+      "sampleTruncated": false
+    },
+    "preflight_empty_values": {
+      "status": "PASS",
+      "anomalyCount": 0,
+      "anomalyCountReturned": 0,
+      "limitedTo": 100,
+      "sampleTruncated": false
+    },
+    "preflight_distinct_triple_count": {
+      "status": "PASS",
+      "rows": 1
+    }
+  },
+  "comparisonStatus": "PASS",
+  "benchmark": {
+    "oracleSeconds": 0.7244387706741691,
+    "engineQuerySeconds": {
+      "comunica": 223.19061077199876,
+      "qlever": 5.313720153644681,
+      "hdt": 68.28254305385053,
+      "cottas": 556.4582217577845
+    },
+    "engineSetupSeconds": {
+      "comunica": 9.311767207458615,
+      "qlever": 1.804170642979443,
+      "hdt": 9.264029627665877,
+      "cottas": 29.121650179848075
+    }
+  },
+  "results": {
+    "manifest": "/data/validation/manifest.json",
+    "parser": "/data/validation/parser.json",
+    "sparql": "/data/validation/sparql.json",
+    "comparison": "/data/validation/comparison.json",
+    "benchmark": "/data/validation/benchmark.csv"
+  },
+  "temporaryRdf": {
+    "decompressedInsideContainer": true,
+    "persisted": false,
+    "cleanupConfirmed": true
+  }
+}
+[exit 0]
+
+[2026-12-01T14:54:34] $ docker run --rm --label vcf-rdfizer.run=20261201T143549-2151685 --user 1000:1000 --init -v /home/ubuntu/vrdev-test/v334-ae/VCF-RDFizer/test/test_vcf_files:/data/vcf:ro -v /home/ubuntu/vrdev-test/v334-ae/core_outputs/06_equivalence/encoding__space-optimized__condensed/out/test-10k:/data/rdf:ro -v /home/ubuntu/vrdev-test/v334-ae/core_outputs/06_equivalence/encoding__space-optimized__condensed/out/run_metrics/test-10k__20261201T143549/reports/validation/test-10k__hdt:/data/validation -v /home/ubuntu/vrdev-test/v334-ae/core_outputs/06_equivalence/encoding__space-optimized__condensed/out/run_metrics/test-10k__20261201T143549:/data/metrics -v /home/ubuntu/vrdev-test/v334-ae/VCF-RDFizer/vcf_rdfizer_data/shacl:/data/shacl:ro -v /home/ubuntu/vrdev-test/v334-ae/VCF-RDFizer/vcf_rdfizer_data/ontology:/data/shacl-ontology:ro ecrum19/vcf-rdfizer:3.3.4 /usr/bin/time -v -o /data/metrics/timings/validation/test-10k__hdt.txt -- /opt/pycottas-venv/bin/python /opt/vcf-rdfizer/validation/validation_runner.py --vcf /data/vcf/test-10k.vcf --rdf /data/rdf/test-10k.hdt --rdf-format hdt --engine comunica,qlever,hdt,cottas --query-timeout 1800 --validation-time-budget 14400 --shacl-sparql-engine qlever --shacl-shapes /data/shacl/vcf-core-vocabulary.shacl.ttl --shacl-ontology /data/shacl-ontology/vcf-core-vocabulary.bundle.ttl --representation condensed --info-representation structured --header-representation structured --results-dir /data/validation --dataset-id test-10k__hdt --filter-oracle auto --scratch-dir /work --progress-path /data/metrics/.progress/validation-test-10k__hdt.jsonl
+[test-10k__hdt] preparing comunica engine
+[test-10k__hdt] running condensed/preflight_record_cardinality (comunica)
+[test-10k__hdt] running condensed/preflight_position_datatype (comunica)
+[test-10k__hdt] running condensed/preflight_missing_token_conformance (comunica)
+[test-10k__hdt] running condensed/preflight_representation_profile (comunica)
+[test-10k__hdt] running condensed/preflight_sample_gt_inventory (comunica)
+[test-10k__hdt] running condensed/preflight_blank_nodes (comunica)
+[test-10k__hdt] running condensed/preflight_empty_values (comunica)
+[test-10k__hdt] running condensed/preflight_distinct_triple_count (comunica)
+[test-10k__hdt] running condensed/preflight_record_cardinality_count (comunica)
+[test-10k__hdt] running condensed/preflight_position_datatype_count (comunica)
+[test-10k__hdt] running condensed/preflight_missing_token_conformance_count (comunica)
+[test-10k__hdt] running condensed/preflight_representation_profile_count (comunica)
+[test-10k__hdt] running condensed/preflight_blank_nodes_count (comunica)
+[test-10k__hdt] running condensed/preflight_empty_values_count (comunica)
+[test-10k__hdt] running condensed/q01_record_density_1mb (comunica)
+[test-10k__hdt] running condensed/q02_variant_shape_counts (comunica)
+[test-10k__hdt] running condensed/q03_titv (comunica)
+[test-10k__hdt] running condensed/q04_filter_distribution (comunica)
+[test-10k__hdt] running condensed/q05_sample_genotype_counts (comunica)
+[test-10k__hdt] running condensed/q06_ac_an_distribution (comunica)
+[test-10k__hdt] running condensed/q07_file_metadata (comunica)
+[test-10k__hdt] running condensed/q08_header_line_census (comunica)
+[test-10k__hdt] running condensed/q09_predicate_census (comunica)
+[test-10k__hdt] running condensed/q10_class_census (comunica)
+[test-10k__hdt] running condensed/q11_record_digest (comunica)
+[test-10k__hdt] running condensed/q12_info_value_digest (comunica)
+[test-10k__hdt] running condensed/q13_format_value_digest (comunica)
+[test-10k__hdt] preparing qlever engine
+[test-10k__hdt] running condensed/preflight_record_cardinality (qlever)
+[test-10k__hdt] running condensed/preflight_position_datatype (qlever)
+[test-10k__hdt] running condensed/preflight_missing_token_conformance (qlever)
+[test-10k__hdt] running condensed/preflight_representation_profile (qlever)
+[test-10k__hdt] running condensed/preflight_sample_gt_inventory (qlever)
+[test-10k__hdt] running condensed/preflight_blank_nodes (qlever)
+[test-10k__hdt] running condensed/preflight_empty_values (qlever)
+[test-10k__hdt] running condensed/preflight_distinct_triple_count (qlever)
+[test-10k__hdt] running condensed/preflight_record_cardinality_count (qlever)
+[test-10k__hdt] running condensed/preflight_position_datatype_count (qlever)
+[test-10k__hdt] running condensed/preflight_missing_token_conformance_count (qlever)
+[test-10k__hdt] running condensed/preflight_representation_profile_count (qlever)
+[test-10k__hdt] running condensed/preflight_blank_nodes_count (qlever)
+[test-10k__hdt] running condensed/preflight_empty_values_count (qlever)
+[test-10k__hdt] running condensed/q01_record_density_1mb (qlever)
+[test-10k__hdt] running condensed/q02_variant_shape_counts (qlever)
+[test-10k__hdt] running condensed/q03_titv (qlever)
+[test-10k__hdt] running condensed/q04_filter_distribution (qlever)
+[test-10k__hdt] running condensed/q05_sample_genotype_counts (qlever)
+[test-10k__hdt] running condensed/q06_ac_an_distribution (qlever)
+[test-10k__hdt] running condensed/q07_file_metadata (qlever)
+[test-10k__hdt] running condensed/q08_header_line_census (qlever)
+[test-10k__hdt] running condensed/q09_predicate_census (qlever)
+[test-10k__hdt] running condensed/q10_class_census (qlever)
+[test-10k__hdt] running condensed/q11_record_digest (qlever)
+[test-10k__hdt] running condensed/q12_info_value_digest (qlever)
+[test-10k__hdt] running condensed/q13_format_value_digest (qlever)
+[test-10k__hdt] preparing hdt engine
+[test-10k__hdt] running condensed/preflight_record_cardinality (hdt)
+[test-10k__hdt] running condensed/preflight_position_datatype (hdt)
+[test-10k__hdt] running condensed/preflight_missing_token_conformance (hdt)
+[test-10k__hdt] running condensed/preflight_representation_profile (hdt)
+[test-10k__hdt] running condensed/preflight_sample_gt_inventory (hdt)
+[test-10k__hdt] running condensed/preflight_blank_nodes (hdt)
+[test-10k__hdt] running condensed/preflight_empty_values (hdt)
+[test-10k__hdt] running condensed/preflight_distinct_triple_count (hdt)
+[test-10k__hdt] running condensed/preflight_record_cardinality_count (hdt)
+[test-10k__hdt] running condensed/preflight_position_datatype_count (hdt)
+[test-10k__hdt] running condensed/preflight_missing_token_conformance_count (hdt)
+[test-10k__hdt] running condensed/preflight_representation_profile_count (hdt)
+[test-10k__hdt] running condensed/preflight_blank_nodes_count (hdt)
+[test-10k__hdt] running condensed/preflight_empty_values_count (hdt)
+[test-10k__hdt] running condensed/q01_record_density_1mb (hdt)
+[test-10k__hdt] running condensed/q02_variant_shape_counts (hdt)
+[test-10k__hdt] running condensed/q03_titv (hdt)
+[test-10k__hdt] running condensed/q04_filter_distribution (hdt)
+[test-10k__hdt] running condensed/q05_sample_genotype_counts (hdt)
+[test-10k__hdt] running condensed/q06_ac_an_distribution (hdt)
+[test-10k__hdt] running condensed/q07_file_metadata (hdt)
+[test-10k__hdt] running condensed/q08_header_line_census (hdt)
+[test-10k__hdt] running condensed/q09_predicate_census (hdt)
+[test-10k__hdt] running condensed/q10_class_census (hdt)
+[test-10k__hdt] running condensed/q11_record_digest (hdt)
+[test-10k__hdt] running condensed/q12_info_value_digest (hdt)
+[test-10k__hdt] running condensed/q13_format_value_digest (hdt)
+[test-10k__hdt] preparing cottas engine
+[test-10k__hdt] running condensed/preflight_record_cardinality (cottas)
+[test-10k__hdt] running condensed/preflight_position_datatype (cottas)
+[test-10k__hdt] running condensed/preflight_missing_token_conformance (cottas)
+[test-10k__hdt] running condensed/preflight_representation_profile (cottas)
+[test-10k__hdt] running condensed/preflight_sample_gt_inventory (cottas)
+[test-10k__hdt] running condensed/preflight_blank_nodes (cottas)
+[test-10k__hdt] running condensed/preflight_empty_values (cottas)
+[test-10k__hdt] running condensed/preflight_distinct_triple_count (cottas)
+[test-10k__hdt] running condensed/preflight_record_cardinality_count (cottas)
+[test-10k__hdt] running condensed/preflight_position_datatype_count (cottas)
+[test-10k__hdt] running condensed/preflight_missing_token_conformance_count (cottas)
+[test-10k__hdt] running condensed/preflight_representation_profile_count (cottas)
+[test-10k__hdt] running condensed/preflight_blank_nodes_count (cottas)
+[test-10k__hdt] running condensed/preflight_empty_values_count (cottas)
+[test-10k__hdt] running condensed/q01_record_density_1mb (cottas)
+[test-10k__hdt] running condensed/q02_variant_shape_counts (cottas)
+[test-10k__hdt] running condensed/q03_titv (cottas)
+[test-10k__hdt] running condensed/q04_filter_distribution (cottas)
+[test-10k__hdt] running condensed/q05_sample_genotype_counts (cottas)
+[test-10k__hdt] running condensed/q06_ac_an_distribution (cottas)
+[test-10k__hdt] running condensed/q07_file_metadata (cottas)
+[test-10k__hdt] running condensed/q08_header_line_census (cottas)
+[test-10k__hdt] running condensed/q09_predicate_census (cottas)
+[test-10k__hdt] running condensed/q10_class_census (cottas)
+[test-10k__hdt] running condensed/q11_record_digest (cottas)
+[test-10k__hdt] running condensed/q12_info_value_digest (cottas)
+[test-10k__hdt] running condensed/q13_format_value_digest (cottas)
+{
+  "datasetId": "test-10k__hdt",
+  "representation": "condensed",
+  "status": "PASS",
+  "engine": "comunica",
+  "engines": [
+    "comunica",
+    "qlever",
+    "hdt",
+    "cottas"
+  ],
+  "engineStatuses": {
+    "comunica": "PASS",
+    "qlever": "PASS",
+    "hdt": "PASS",
+    "cottas": "PASS"
+  },
+  "engineAgreement": true,
+  "sourceFormat": "hdt",
+  "strictConformance": false,
+  "shacl": {
+    "status": "PASS",
+    "conforms": false,
+    "shapes": [
+      "/data/shacl/vcf-core-vocabulary.shacl.ttl"
+    ],
+    "ontology": "/data/shacl-ontology/vcf-core-vocabulary.bundle.ttl",
+    "violationCount": 0,
+    "violationPaths": [
+      "vcfc:fieldSource",
+      "vcfc:fieldVersion"
+    ],
+    "advisoryCount": 6,
+    "advisoryKinds": [
+      "Warning"
+    ],
+    "advisorySample": [
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Source on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldSource ; sh:severity sh:Warning ]\n\tFocus Node: <file://test-10k.vcf#header/line/11>\n\tResult Path: vcfc:fieldSource\n\tMessage: VCF 4.5 recommends Source on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Source on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldSource ; sh:severity sh:Warning ]\n\tFocus Node: <file://test-10k.vcf#header/line/9>\n\tResult Path: vcfc:fieldSource\n\tMessage: VCF 4.5 recommends Source on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Source on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldSource ; sh:severity sh:Warning ]\n\tFocus Node: <file://test-10k.vcf#header/line/10>\n\tResult Path: vcfc:fieldSource\n\tMessage: VCF 4.5 recommends Source on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Version on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldVersion ; sh:severity sh:Warning ]\n\tFocus Node: <file://test-10k.vcf#header/line/11>\n\tResult Path: vcfc:fieldVersion\n\tMessage: VCF 4.5 recommends Version on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Version on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldVersion ; sh:severity sh:Warning ]\n\tFocus Node: <file://test-10k.vcf#header/line/9>\n\tResult Path: vcfc:fieldVersion\n\tMessage: VCF 4.5 recommends Version on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Version on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldVersion ; sh:severity sh:Warning ]\n\tFocus Node: <file://test-10k.vcf#header/line/10>\n\tResult Path: vcfc:fieldVersion\n\tMessage: VCF 4.5 recommends Version on INFO declarations."
+    ],
+    "report": "/data/validation/shacl-report.txt",
+    "wallSeconds": 163.7191351139918,
+    "batches": 2,
+    "recordsPerBatch": 6327,
+    "workers": 2,
+    "sampleLimitedTo": 50,
+    "sample": [],
+    "sparqlEngine": "qlever"
+  },
+  "mappingPolicy": "strict",
+  "recordCount": 9986,
+  "sampleCount": 1,
+  "gtRecordCount": 9986,
+  "preflight": {
+    "preflight_duplicate_triples": {
+      "status": "PASS",
+      "parsedTripleCount": 789157,
+      "distinctTripleCount": 789157,
+      "duplicateTripleCount": 0
+    },
+    "preflight_record_cardinality": {
+      "status": "PASS",
+      "anomalyCount": 0,
+      "anomalyCountReturned": 0,
+      "limitedTo": 100,
+      "sampleTruncated": false
+    },
+    "preflight_position_datatype": {
+      "status": "PASS",
+      "anomalyCount": 0,
+      "anomalyCountReturned": 0,
+      "limitedTo": 100,
+      "sampleTruncated": false
+    },
+    "preflight_missing_token_conformance": {
+      "status": "PASS",
+      "anomalyCount": 0,
+      "plainDotCountReturned": 0,
+      "limitedTo": 100,
+      "sampleTruncated": false
+    },
+    "preflight_representation_profile": {
+      "status": "PASS",
+      "anomalyCount": 0,
+      "anomalyCountReturned": 0,
+      "limitedTo": 100,
+      "sampleTruncated": false,
+      "note": null
+    },
+    "preflight_sample_gt_inventory": {
+      "status": "PASS",
+      "expected": {
+        "sampleCount": 1,
+        "sampleIdCount": 1,
+        "gtVectorCount": 9986
+      },
+      "actual": {
+        "sampleCount": 1,
+        "sampleIdCount": 1,
+        "gtVectorCount": 9986
+      }
+    },
+    "preflight_blank_nodes": {
+      "status": "PASS",
+      "anomalyCount": 0,
+      "anomalyCountReturned": 0,
+      "limitedTo": 100,
+      "sampleTruncated": false
+    },
+    "preflight_empty_values": {
+      "status": "PASS",
+      "anomalyCount": 0,
+      "anomalyCountReturned": 0,
+      "limitedTo": 100,
+      "sampleTruncated": false
+    },
+    "preflight_distinct_triple_count": {
+      "status": "PASS",
+      "rows": 1
+    }
+  },
+  "comparisonStatus": "PASS",
+  "benchmark": {
+    "oracleSeconds": 0.704122151248157,
+    "engineQuerySeconds": {
+      "comunica": 223.89172635506839,
+      "qlever": 5.271951417438686,
+      "hdt": 67.78464213293046,
+      "cottas": 552.779747126624
+    },
+    "engineSetupSeconds": {
+      "comunica": 9.281623282469809,
+      "qlever": 1.789091419428587,
+      "hdt": 6.068564269691706,
+      "cottas": 30.316821084357798
+    }
+  },
+  "results": {
+    "manifest": "/data/validation/manifest.json",
+    "parser": "/data/validation/parser.json",
+    "sparql": "/data/validation/sparql.json",
+    "comparison": "/data/validation/comparison.json",
+    "benchmark": "/data/validation/benchmark.csv"
+  },
+  "temporaryRdf": {
+    "decompressedInsideContainer": true,
+    "persisted": false,
+    "cleanupConfirmed": true
+  }
+}
+[exit 0]
+
+[2026-12-01T15:12:23] $ docker run --rm --label vcf-rdfizer.run=20261201T143549-2151685 --user 1000:1000 --init -v /home/ubuntu/vrdev-test/v334-ae/VCF-RDFizer/test/test_vcf_files:/data/vcf:ro -v /home/ubuntu/vrdev-test/v334-ae/core_outputs/06_equivalence/encoding__space-optimized__condensed/out/test-10k:/data/rdf:ro -v /home/ubuntu/vrdev-test/v334-ae/core_outputs/06_equivalence/encoding__space-optimized__condensed/out/run_metrics/test-10k__20261201T143549/reports/validation/test-10k__cottas:/data/validation -v /home/ubuntu/vrdev-test/v334-ae/core_outputs/06_equivalence/encoding__space-optimized__condensed/out/run_metrics/test-10k__20261201T143549:/data/metrics -v /home/ubuntu/vrdev-test/v334-ae/VCF-RDFizer/vcf_rdfizer_data/shacl:/data/shacl:ro -v /home/ubuntu/vrdev-test/v334-ae/VCF-RDFizer/vcf_rdfizer_data/ontology:/data/shacl-ontology:ro ecrum19/vcf-rdfizer:3.3.4 /usr/bin/time -v -o /data/metrics/timings/validation/test-10k__cottas.txt -- /opt/pycottas-venv/bin/python /opt/vcf-rdfizer/validation/validation_runner.py --vcf /data/vcf/test-10k.vcf --rdf /data/rdf/test-10k.cottas --rdf-format cottas --engine comunica,qlever,hdt,cottas --query-timeout 1800 --validation-time-budget 14400 --shacl-sparql-engine qlever --shacl-shapes /data/shacl/vcf-core-vocabulary.shacl.ttl --shacl-ontology /data/shacl-ontology/vcf-core-vocabulary.bundle.ttl --representation condensed --info-representation structured --header-representation structured --results-dir /data/validation --dataset-id test-10k__cottas --filter-oracle auto --scratch-dir /work --progress-path /data/metrics/.progress/validation-test-10k__cottas.jsonl
+[test-10k__cottas] preparing comunica engine
+[test-10k__cottas] running condensed/preflight_record_cardinality (comunica)
+[test-10k__cottas] running condensed/preflight_position_datatype (comunica)
+[test-10k__cottas] running condensed/preflight_missing_token_conformance (comunica)
+[test-10k__cottas] running condensed/preflight_representation_profile (comunica)
+[test-10k__cottas] running condensed/preflight_sample_gt_inventory (comunica)
+[test-10k__cottas] running condensed/preflight_blank_nodes (comunica)
+[test-10k__cottas] running condensed/preflight_empty_values (comunica)
+[test-10k__cottas] running condensed/preflight_distinct_triple_count (comunica)
+[test-10k__cottas] running condensed/preflight_record_cardinality_count (comunica)
+[test-10k__cottas] running condensed/preflight_position_datatype_count (comunica)
+[test-10k__cottas] running condensed/preflight_missing_token_conformance_count (comunica)
+[test-10k__cottas] running condensed/preflight_representation_profile_count (comunica)
+[test-10k__cottas] running condensed/preflight_blank_nodes_count (comunica)
+[test-10k__cottas] running condensed/preflight_empty_values_count (comunica)
+[test-10k__cottas] running condensed/q01_record_density_1mb (comunica)
+[test-10k__cottas] running condensed/q02_variant_shape_counts (comunica)
+[test-10k__cottas] running condensed/q03_titv (comunica)
+[test-10k__cottas] running condensed/q04_filter_distribution (comunica)
+[test-10k__cottas] running condensed/q05_sample_genotype_counts (comunica)
+[test-10k__cottas] running condensed/q06_ac_an_distribution (comunica)
+[test-10k__cottas] running condensed/q07_file_metadata (comunica)
+[test-10k__cottas] running condensed/q08_header_line_census (comunica)
+[test-10k__cottas] running condensed/q09_predicate_census (comunica)
+[test-10k__cottas] running condensed/q10_class_census (comunica)
+[test-10k__cottas] running condensed/q11_record_digest (comunica)
+[test-10k__cottas] running condensed/q12_info_value_digest (comunica)
+[test-10k__cottas] running condensed/q13_format_value_digest (comunica)
+[test-10k__cottas] preparing qlever engine
+[test-10k__cottas] running condensed/preflight_record_cardinality (qlever)
+[test-10k__cottas] running condensed/preflight_position_datatype (qlever)
+[test-10k__cottas] running condensed/preflight_missing_token_conformance (qlever)
+[test-10k__cottas] running condensed/preflight_representation_profile (qlever)
+[test-10k__cottas] running condensed/preflight_sample_gt_inventory (qlever)
+[test-10k__cottas] running condensed/preflight_blank_nodes (qlever)
+[test-10k__cottas] running condensed/preflight_empty_values (qlever)
+[test-10k__cottas] running condensed/preflight_distinct_triple_count (qlever)
+[test-10k__cottas] running condensed/preflight_record_cardinality_count (qlever)
+[test-10k__cottas] running condensed/preflight_position_datatype_count (qlever)
+[test-10k__cottas] running condensed/preflight_missing_token_conformance_count (qlever)
+[test-10k__cottas] running condensed/preflight_representation_profile_count (qlever)
+[test-10k__cottas] running condensed/preflight_blank_nodes_count (qlever)
+[test-10k__cottas] running condensed/preflight_empty_values_count (qlever)
+[test-10k__cottas] running condensed/q01_record_density_1mb (qlever)
+[test-10k__cottas] running condensed/q02_variant_shape_counts (qlever)
+[test-10k__cottas] running condensed/q03_titv (qlever)
+[test-10k__cottas] running condensed/q04_filter_distribution (qlever)
+[test-10k__cottas] running condensed/q05_sample_genotype_counts (qlever)
+[test-10k__cottas] running condensed/q06_ac_an_distribution (qlever)
+[test-10k__cottas] running condensed/q07_file_metadata (qlever)
+[test-10k__cottas] running condensed/q08_header_line_census (qlever)
+[test-10k__cottas] running condensed/q09_predicate_census (qlever)
+[test-10k__cottas] running condensed/q10_class_census (qlever)
+[test-10k__cottas] running condensed/q11_record_digest (qlever)
+[test-10k__cottas] running condensed/q12_info_value_digest (qlever)
+[test-10k__cottas] running condensed/q13_format_value_digest (qlever)
+[test-10k__cottas] preparing hdt engine
+[test-10k__cottas] running condensed/preflight_record_cardinality (hdt)
+[test-10k__cottas] running condensed/preflight_position_datatype (hdt)
+[test-10k__cottas] running condensed/preflight_missing_token_conformance (hdt)
+[test-10k__cottas] running condensed/preflight_representation_profile (hdt)
+[test-10k__cottas] running condensed/preflight_sample_gt_inventory (hdt)
+[test-10k__cottas] running condensed/preflight_blank_nodes (hdt)
+[test-10k__cottas] running condensed/preflight_empty_values (hdt)
+[test-10k__cottas] running condensed/preflight_distinct_triple_count (hdt)
+[test-10k__cottas] running condensed/preflight_record_cardinality_count (hdt)
+[test-10k__cottas] running condensed/preflight_position_datatype_count (hdt)
+[test-10k__cottas] running condensed/preflight_missing_token_conformance_count (hdt)
+[test-10k__cottas] running condensed/preflight_representation_profile_count (hdt)
+[test-10k__cottas] running condensed/preflight_blank_nodes_count (hdt)
+[test-10k__cottas] running condensed/preflight_empty_values_count (hdt)
+[test-10k__cottas] running condensed/q01_record_density_1mb (hdt)
+[test-10k__cottas] running condensed/q02_variant_shape_counts (hdt)
+[test-10k__cottas] running condensed/q03_titv (hdt)
+[test-10k__cottas] running condensed/q04_filter_distribution (hdt)
+[test-10k__cottas] running condensed/q05_sample_genotype_counts (hdt)
+[test-10k__cottas] running condensed/q06_ac_an_distribution (hdt)
+[test-10k__cottas] running condensed/q07_file_metadata (hdt)
+[test-10k__cottas] running condensed/q08_header_line_census (hdt)
+[test-10k__cottas] running condensed/q09_predicate_census (hdt)
+[test-10k__cottas] running condensed/q10_class_census (hdt)
+[test-10k__cottas] running condensed/q11_record_digest (hdt)
+[test-10k__cottas] running condensed/q12_info_value_digest (hdt)
+[test-10k__cottas] running condensed/q13_format_value_digest (hdt)
+[test-10k__cottas] preparing cottas engine
+[test-10k__cottas] running condensed/preflight_record_cardinality (cottas)
+[test-10k__cottas] running condensed/preflight_position_datatype (cottas)
+[test-10k__cottas] running condensed/preflight_missing_token_conformance (cottas)
+[test-10k__cottas] running condensed/preflight_representation_profile (cottas)
+[test-10k__cottas] running condensed/preflight_sample_gt_inventory (cottas)
+[test-10k__cottas] running condensed/preflight_blank_nodes (cottas)
+[test-10k__cottas] running condensed/preflight_empty_values (cottas)
+[test-10k__cottas] running condensed/preflight_distinct_triple_count (cottas)
+[test-10k__cottas] running condensed/preflight_record_cardinality_count (cottas)
+[test-10k__cottas] running condensed/preflight_position_datatype_count (cottas)
+[test-10k__cottas] running condensed/preflight_missing_token_conformance_count (cottas)
+[test-10k__cottas] running condensed/preflight_representation_profile_count (cottas)
+[test-10k__cottas] running condensed/preflight_blank_nodes_count (cottas)
+[test-10k__cottas] running condensed/preflight_empty_values_count (cottas)
+[test-10k__cottas] running condensed/q01_record_density_1mb (cottas)
+[test-10k__cottas] running condensed/q02_variant_shape_counts (cottas)
+[test-10k__cottas] running condensed/q03_titv (cottas)
+[test-10k__cottas] running condensed/q04_filter_distribution (cottas)
+[test-10k__cottas] running condensed/q05_sample_genotype_counts (cottas)
+[test-10k__cottas] running condensed/q06_ac_an_distribution (cottas)
+[test-10k__cottas] running condensed/q07_file_metadata (cottas)
+[test-10k__cottas] running condensed/q08_header_line_census (cottas)
+[test-10k__cottas] running condensed/q09_predicate_census (cottas)
+[test-10k__cottas] running condensed/q10_class_census (cottas)
+[test-10k__cottas] running condensed/q11_record_digest (cottas)
+[test-10k__cottas] running condensed/q12_info_value_digest (cottas)
+[test-10k__cottas] running condensed/q13_format_value_digest (cottas)
+{
+  "datasetId": "test-10k__cottas",
+  "representation": "condensed",
+  "status": "PASS",
+  "engine": "comunica",
+  "engines": [
+    "comunica",
+    "qlever",
+    "hdt",
+    "cottas"
+  ],
+  "engineStatuses": {
+    "comunica": "PASS",
+    "qlever": "PASS",
+    "hdt": "PASS",
+    "cottas": "PASS"
+  },
+  "engineAgreement": true,
+  "sourceFormat": "cottas",
+  "strictConformance": false,
+  "shacl": {
+    "status": "PASS",
+    "conforms": false,
+    "shapes": [
+      "/data/shacl/vcf-core-vocabulary.shacl.ttl"
+    ],
+    "ontology": "/data/shacl-ontology/vcf-core-vocabulary.bundle.ttl",
+    "violationCount": 0,
+    "violationPaths": [
+      "vcfc:fieldSource",
+      "vcfc:fieldVersion"
+    ],
+    "advisoryCount": 6,
+    "advisoryKinds": [
+      "Warning"
+    ],
+    "advisorySample": [
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Source on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldSource ; sh:severity sh:Warning ]\n\tFocus Node: <file://test-10k.vcf#header/line/9>\n\tResult Path: vcfc:fieldSource\n\tMessage: VCF 4.5 recommends Source on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Source on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldSource ; sh:severity sh:Warning ]\n\tFocus Node: <file://test-10k.vcf#header/line/11>\n\tResult Path: vcfc:fieldSource\n\tMessage: VCF 4.5 recommends Source on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Source on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldSource ; sh:severity sh:Warning ]\n\tFocus Node: <file://test-10k.vcf#header/line/10>\n\tResult Path: vcfc:fieldSource\n\tMessage: VCF 4.5 recommends Source on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Version on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldVersion ; sh:severity sh:Warning ]\n\tFocus Node: <file://test-10k.vcf#header/line/9>\n\tResult Path: vcfc:fieldVersion\n\tMessage: VCF 4.5 recommends Version on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Version on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldVersion ; sh:severity sh:Warning ]\n\tFocus Node: <file://test-10k.vcf#header/line/11>\n\tResult Path: vcfc:fieldVersion\n\tMessage: VCF 4.5 recommends Version on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Version on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldVersion ; sh:severity sh:Warning ]\n\tFocus Node: <file://test-10k.vcf#header/line/10>\n\tResult Path: vcfc:fieldVersion\n\tMessage: VCF 4.5 recommends Version on INFO declarations."
+    ],
+    "report": "/data/validation/shacl-report.txt",
+    "wallSeconds": 164.02254147361964,
+    "batches": 2,
+    "recordsPerBatch": 6327,
+    "workers": 2,
+    "sampleLimitedTo": 50,
+    "sample": [],
+    "sparqlEngine": "qlever"
+  },
+  "mappingPolicy": "strict",
+  "recordCount": 9986,
+  "sampleCount": 1,
+  "gtRecordCount": 9986,
+  "preflight": {
+    "preflight_duplicate_triples": {
+      "status": "PASS",
+      "parsedTripleCount": 789157,
+      "distinctTripleCount": 789157,
+      "duplicateTripleCount": 0
+    },
+    "preflight_record_cardinality": {
+      "status": "PASS",
+      "anomalyCount": 0,
+      "anomalyCountReturned": 0,
+      "limitedTo": 100,
+      "sampleTruncated": false
+    },
+    "preflight_position_datatype": {
+      "status": "PASS",
+      "anomalyCount": 0,
+      "anomalyCountReturned": 0,
+      "limitedTo": 100,
+      "sampleTruncated": false
+    },
+    "preflight_missing_token_conformance": {
+      "status": "PASS",
+      "anomalyCount": 0,
+      "plainDotCountReturned": 0,
+      "limitedTo": 100,
+      "sampleTruncated": false
+    },
+    "preflight_representation_profile": {
+      "status": "PASS",
+      "anomalyCount": 0,
+      "anomalyCountReturned": 0,
+      "limitedTo": 100,
+      "sampleTruncated": false,
+      "note": null
+    },
+    "preflight_sample_gt_inventory": {
+      "status": "PASS",
+      "expected": {
+        "sampleCount": 1,
+        "sampleIdCount": 1,
+        "gtVectorCount": 9986
+      },
+      "actual": {
+        "sampleCount": 1,
+        "sampleIdCount": 1,
+        "gtVectorCount": 9986
+      }
+    },
+    "preflight_blank_nodes": {
+      "status": "PASS",
+      "anomalyCount": 0,
+      "anomalyCountReturned": 0,
+      "limitedTo": 100,
+      "sampleTruncated": false
+    },
+    "preflight_empty_values": {
+      "status": "PASS",
+      "anomalyCount": 0,
+      "anomalyCountReturned": 0,
+      "limitedTo": 100,
+      "sampleTruncated": false
+    },
+    "preflight_distinct_triple_count": {
+      "status": "PASS",
+      "rows": 1
+    }
+  },
+  "comparisonStatus": "PASS",
+  "benchmark": {
+    "oracleSeconds": 0.7136519514024258,
+    "engineQuerySeconds": {
+      "comunica": 227.43213101103902,
+      "qlever": 5.215224928222597,
+      "hdt": 67.87381189875305,
+      "cottas": 553.6241202326491
+    },
+    "engineSetupSeconds": {
+      "comunica": 9.21146311238408,
+      "qlever": 1.7964150179177523,
+      "hdt": 9.810410661622882,
+      "cottas": 5.606465973891318
+    }
+  },
+  "results": {
+    "manifest": "/data/validation/manifest.json",
+    "parser": "/data/validation/parser.json",
+    "sparql": "/data/validation/sparql.json",
+    "comparison": "/data/validation/comparison.json",
+    "benchmark": "/data/validation/benchmark.csv"
+  },
+  "temporaryRdf": {
+    "decompressedInsideContainer": true,
+    "persisted": false,
+    "cleanupConfirmed": true
+  }
+}
+[exit 0]

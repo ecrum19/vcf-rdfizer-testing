@@ -1,0 +1,57 @@
+{
+  "run_id": "20261201T115619",
+  "timestamp": "2026-12-01T11:56:19",
+  "stage": "validation",
+  "validation_id": "test-10k",
+  "vcf_path": "/home/ubuntu/vrdev-test/v334-ae/VCF-RDFizer/test/test_vcf_files/test-10k.vcf",
+  "rdf_path": "/home/ubuntu/vrdev-test/v334-ae/core_outputs/06_equivalence/encoding__plain__expanded/out/test-10k/test-10k.nt",
+  "rdf_format": "nt",
+  "engine": "comunica",
+  "engines": [
+    "comunica",
+    "qlever",
+    "hdt",
+    "cottas"
+  ],
+  "strict_conformance": false,
+  "representation": "expanded",
+  "results_dir": "/home/ubuntu/vrdev-test/v334-ae/core_outputs/06_equivalence/encoding__plain__expanded/out/run_metrics/test-10k__20261201T115619/reports/validation/test-10k",
+  "summary_path": "/home/ubuntu/vrdev-test/v334-ae/core_outputs/06_equivalence/encoding__plain__expanded/out/run_metrics/test-10k__20261201T115619/reports/validation/test-10k/summary.json",
+  "engine_statuses": {
+    "comunica": "PASS",
+    "cottas": "PASS",
+    "hdt": "PASS",
+    "qlever": "PASS"
+  },
+  "engine_agreement": true,
+  "benchmark": {
+    "engineQuerySeconds": {
+      "comunica": 77.80869746487588,
+      "cottas": 610.6677290759981,
+      "hdt": 105.0719423275441,
+      "qlever": 5.809048713184893
+    },
+    "engineSetupSeconds": {
+      "comunica": 9.443902404047549,
+      "cottas": 33.391438622027636,
+      "hdt": 10.660531832836568,
+      "qlever": 1.997488522902131
+    },
+    "oracleSeconds": 0.6808326337486506
+  },
+  "benchmark_csv_path": "/home/ubuntu/vrdev-test/v334-ae/core_outputs/06_equivalence/encoding__plain__expanded/out/run_metrics/test-10k__20261201T115619/reports/validation/test-10k/benchmark.csv",
+  "input_rdf_size_bytes": 122644300,
+  "exit_code": 0,
+  "status": "PASS",
+  "timing": {
+    "wall_seconds": 1038.81151848007,
+    "user_seconds": 519.06,
+    "sys_seconds": 8.57,
+    "max_rss_kb": 2164808
+  },
+  "temporary_rdf": {
+    "decompressed_inside_container": false,
+    "persisted_on_host": false,
+    "cleanup_confirmed_by_runner": true
+  }
+}

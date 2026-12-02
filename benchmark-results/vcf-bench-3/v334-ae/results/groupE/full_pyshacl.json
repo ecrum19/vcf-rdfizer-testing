@@ -1,0 +1,2409 @@
+{
+  "total": 113,
+  "detected": 113,
+  "score": 1.0,
+  "knownUndetected": [],
+  "shaclProfile": "full",
+  "shaclSparqlEngine": "pyshacl",
+  "controls": [
+    {
+      "representation": "condensed",
+      "graphOptions": {},
+      "queryStatus": "PASS",
+      "shaclStatus": "PASS",
+      "shaclViolationKeys": []
+    },
+    {
+      "representation": "expanded",
+      "graphOptions": {},
+      "queryStatus": "SHACL_VIOLATION",
+      "shaclStatus": "FAIL",
+      "shaclViolationKeys": [
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf#sample/6/HG001/genotype",
+          "https://w3id.org/vcf-core/vocab#GenotypeAlleleAgreementShape",
+          "",
+          "Each parsed GT allele and phase indicator must match its source position."
+        ],
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf#sample/6/HG002/genotype",
+          "https://w3id.org/vcf-core/vocab#GenotypeAlleleAgreementShape",
+          "",
+          "Each parsed GT allele and phase indicator must match its source position."
+        ]
+      ]
+    }
+  ],
+  "detectedByShacl": 17,
+  "detectedByShaclIds": [
+    "corrupt_allele_kind",
+    "corrupt_allele_value",
+    "corrupt_attribute_value",
+    "corrupt_called_allele",
+    "corrupt_contig_count",
+    "corrupt_record_index",
+    "corrupt_sample_index_expanded",
+    "corrupt_value_item_allele",
+    "flip_phasing_status",
+    "wrong_declaration_owner"
+  ],
+  "detectedByQueriesOnly": 96,
+  "mutations": [
+    {
+      "id": "blank_node_object",
+      "representation": "condensed",
+      "vcfElement": "graph integrity",
+      "expectedDetectedBy": "preflight_blank_nodes",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "BLOCKED_BY_PREFLIGHT",
+      "shaclStatus": "PASS",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "corrupt_allele_kind",
+      "representation": "condensed",
+      "vcfElement": "allele layer",
+      "expectedDetectedBy": "nothing yet",
+      "detected": true,
+      "detectedByShacl": true,
+      "status": "SHACL_VIOLATION",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf#record/1/allele/1",
+          "vcfr:AlleleKindAgreementShape",
+          "",
+          "An allele's kind must agree with its lexical form (missing, overlapping deletion, symbolic, unspecified, breakend or base sequence)."
+        ]
+      ],
+      "knownUndetected": "alleleKind is counted but its value is not compared. q02 already classifies variant shape from REF/ALT, so cross-checking the two would close this without a new oracle.",
+      "graphOptions": {}
+    },
+    {
+      "id": "corrupt_allele_value",
+      "representation": "condensed",
+      "vcfElement": "allele layer",
+      "expectedDetectedBy": "nothing yet",
+      "detected": true,
+      "detectedByShacl": true,
+      "status": "SHACL_VIOLATION",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf#record/1",
+          "https://w3id.org/vcf-core/vocab#AlleleRawAgreementShape",
+          "",
+          "REF/ALT components must agree with their raw columns and indices."
+        ]
+      ],
+      "knownUndetected": "Allele values are counted but not compared against the raw ALT column. A digest joining vcfc:alleleValue to vcfc:alt would close it; the vocabulary's own consistency SHACL profile already checks this agreement.",
+      "graphOptions": {}
+    },
+    {
+      "id": "corrupt_alt",
+      "representation": "condensed",
+      "vcfElement": "ALT",
+      "expectedDetectedBy": "q02_variant_shape_counts",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf#record/1",
+          "https://w3id.org/vcf-core/vocab#AlleleRawAgreementShape",
+          "",
+          "REF/ALT components must agree with their raw columns and indices."
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "corrupt_attribute_value",
+      "representation": "condensed",
+      "vcfElement": "header attributes",
+      "expectedDetectedBy": "nothing yet",
+      "detected": true,
+      "detectedByShacl": true,
+      "status": "SHACL_VIOLATION",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf#header/line/6",
+          "https://w3id.org/vcf-core/vocab#HeaderDeclarationAgreementShape",
+          "",
+          "Header attributes must agree with their parsed declaration properties."
+        ]
+      ],
+      "knownUndetected": "Attribute values are counted but not compared. Closing this needs a digest over the structured header attributes, the way q11 covers record fields.",
+      "graphOptions": {}
+    },
+    {
+      "id": "corrupt_chrom",
+      "representation": "condensed",
+      "vcfElement": "CHROM",
+      "expectedDetectedBy": "q01_record_density_1mb",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "PASS",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "corrupt_contig_count",
+      "representation": "condensed",
+      "vcfElement": "contig declaration",
+      "expectedDetectedBy": "header census",
+      "detected": true,
+      "detectedByShacl": true,
+      "status": "SHACL_VIOLATION",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf",
+          "vcfr:ContigCountAgreementShape",
+          "",
+          "A file's contig count must equal its number of identified ##contig header lines."
+        ]
+      ],
+      "knownUndetected": "contigCount is a derived scalar: the census counts that one triple exists but never reads its value.",
+      "graphOptions": {}
+    },
+    {
+      "id": "corrupt_file_metadata",
+      "representation": "condensed",
+      "vcfElement": "file metadata",
+      "expectedDetectedBy": "q07_file_metadata (Phase 1c)",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#PatternConstraintComponent",
+          "file://fixture.vcf",
+          "[ sh:datatype xsd:string ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fileFormat ; sh:pattern Literal(\"^VCFv4\\.[0-5]$\") ]",
+          "https://w3id.org/vcf-core/vocab#fileFormat",
+          "Value does not match pattern '^VCFv4\\.[0-5]$'"
+        ],
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf",
+          "https://w3id.org/vcf-core/vocab#HeaderVersionAgreementShape",
+          "",
+          "File and fileformat header versions must agree."
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "corrupt_filter_lexical",
+      "representation": "condensed",
+      "vcfElement": "FILTER",
+      "expectedDetectedBy": "q04_filter_distribution",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf#call/4/filter/1",
+          "https://w3id.org/vcf-core/vocab#FilterRawShape",
+          "",
+          "Parsed filter failures must agree with FILTER or FT."
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "corrupt_format_vector",
+      "representation": "condensed",
+      "vcfElement": "FORMAT/DP",
+      "expectedDetectedBy": "q13_format_value_digest",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "PASS",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "corrupt_info_raw",
+      "representation": "condensed",
+      "vcfElement": "INFO",
+      "expectedDetectedBy": "q11_record_digest",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "PASS",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "corrupt_info_value",
+      "representation": "condensed",
+      "vcfElement": "INFO",
+      "expectedDetectedBy": "q12_info_value_digest",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf#call/1/info/AC/value/0",
+          "https://w3id.org/vcf-core/vocab#ValueItemRawAgreementShape",
+          "",
+          "Value items must agree with raw field tokens and contiguous zero-based indices."
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "corrupt_pos",
+      "representation": "condensed",
+      "vcfElement": "POS",
+      "expectedDetectedBy": "q01_record_density_1mb",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf",
+          "https://w3id.org/vcf-core/vocab#VCFFileOrderingSparqlShape",
+          "",
+          "Record positions must be nondecreasing within a CHROM block."
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "corrupt_qual",
+      "representation": "condensed",
+      "vcfElement": "QUAL",
+      "expectedDetectedBy": "q11_record_digest",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#OrConstraintComponent",
+          "file://fixture.vcf#call/1",
+          "[ sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"0\", datatype=xsd:integer) ; sh:or ( [ sh:datatype vcfc:VCFFloat ; sh:flags Literal(\"i\") ; sh:pattern Literal(\"^([-+]?[0-9]*[.]?[0-9]+([eE][-+]?[0-9]+)?|[-+]?(INF|INFINITY|NAN))$\") ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:double ] [ sh:datatype xsd:float ] [ sh:datatype vcfc:Null ] [ sh:datatype xsd:string ; sh:flags Literal(\"i\") ; sh:pattern Literal(\"^[-+]?(INF|INFINITY|NAN)$\") ] ) ; sh:path vcfc:qual ]",
+          "https://w3id.org/vcf-core/vocab#qual",
+          "Node Literal(\"0\") must conform to one or more shapes in [ sh:datatype vcfc:VCFFloat ; sh:flags Literal(\"i\") ; sh:pattern Literal(\"^([-+]?[0-9]*[.]?[0-9]+([eE][-+]?[0-9]+)?|[-+]?(INF|INFINITY|NAN))$\") ] , [ sh:datatype xsd:decimal ] , [ sh:datatype xsd:double ] , [ sh:datatype xsd:float ] , [ sh:datatype vcfc:Null ] , [ sh:datatype xsd:string ; sh:flags Literal(\"i\") ; sh:pattern Literal(\"^[-+]?(INF|INFINITY|NAN)$\") ]"
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "corrupt_record_index",
+      "representation": "condensed",
+      "vcfElement": "record ordering",
+      "expectedDetectedBy": "nothing yet",
+      "detected": true,
+      "detectedByShacl": true,
+      "status": "SHACL_VIOLATION",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf",
+          "https://w3id.org/vcf-core/vocab#VCFFileOrderingSparqlShape",
+          "",
+          "Record positions must be nondecreasing within a CHROM block."
+        ],
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf",
+          "https://w3id.org/vcf-core/vocab#VCFFileOrderingSparqlShape",
+          "",
+          "Records for one CHROM must form a contiguous record-index block."
+        ]
+      ],
+      "knownUndetected": "recordIndex is counted by q09 but its values are not compared. The SPARQL SHACL profile checks uniqueness and ordering; the aggregate queries do not.",
+      "graphOptions": {}
+    },
+    {
+      "id": "corrupt_sample_index",
+      "representation": "condensed",
+      "vcfElement": "sample identity",
+      "expectedDetectedBy": "q05_sample_genotype_counts, q06_ac_an_distribution",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf",
+          "https://w3id.org/vcf-core/vocab#VCFFileOrderingSparqlShape",
+          "",
+          "Sample names and sample indices must be unique within a VCF file's SampleSet."
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "corrupt_value_item_allele",
+      "representation": "condensed",
+      "vcfElement": "indexed values",
+      "expectedDetectedBy": "nothing yet",
+      "detected": true,
+      "detectedByShacl": true,
+      "status": "SHACL_VIOLATION",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf#call/5/info/AC/value/0",
+          "vcfr:ValueItemAlleleAgreementShape",
+          "",
+          "A Number=A or Number=R value item must point at the allele its position names: ALT i + 1 for item i of Number=A, allele i for Number=R."
+        ]
+      ],
+      "knownUndetected": "forAllele is counted but the join is not checked. The vocabulary's consistency profile checks item/raw agreement; an equivalent aggregate here would need a per-item digest.",
+      "graphOptions": {}
+    },
+    {
+      "id": "drop_all_qual",
+      "representation": "condensed",
+      "vcfElement": "QUAL",
+      "expectedDetectedBy": "q09_predicate_census",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "EXECUTION_FAILED",
+      "shaclStatus": "PASS",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "drop_alt_allele",
+      "representation": "condensed",
+      "vcfElement": "allele layer",
+      "expectedDetectedBy": "q09_predicate_census, q10_class_census",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#record/5/allele/2",
+          "[ sh:in ( vcfc:BaseSequenceAllele vcfc:OverlappingDeletionAllele vcfc:MissingAllele vcfc:SymbolicAllele vcfc:UnspecifiedAllele vcfc:BreakendAllele ) ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:alleleKind ]",
+          "https://w3id.org/vcf-core/vocab#alleleKind",
+          "Less than 1 values on <file://fixture.vcf#record/5/allele/2>->vcfc:alleleKind"
+        ],
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#record/5/allele/2",
+          "[ sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:minInclusive Literal(\"0\", datatype=xsd:integer) ; sh:node vcfc:IntegerLiteralShape ; sh:path vcfc:alleleIndex ]",
+          "https://w3id.org/vcf-core/vocab#alleleIndex",
+          "Less than 1 values on <file://fixture.vcf#record/5/allele/2>->vcfc:alleleIndex"
+        ],
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#record/5/allele/2",
+          "[ sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:alleleValue ]",
+          "https://w3id.org/vcf-core/vocab#alleleValue",
+          "Less than 1 values on <file://fixture.vcf#record/5/allele/2>->vcfc:alleleValue"
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "drop_alt_definition",
+      "representation": "condensed",
+      "vcfElement": "ALT declaration",
+      "expectedDetectedBy": "q09_predicate_census",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#header/line/12",
+          "[ sh:datatype xsd:string ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:altId ]",
+          "https://w3id.org/vcf-core/vocab#altId",
+          "Less than 1 values on <file://fixture.vcf#header/line/12>->vcfc:altId"
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "drop_contig_attribute",
+      "representation": "condensed",
+      "vcfElement": "contig declaration",
+      "expectedDetectedBy": "q09_predicate_census",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "PASS",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "drop_contig_link",
+      "representation": "condensed",
+      "vcfElement": "allele layer",
+      "expectedDetectedBy": "q09_predicate_census",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "PASS",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "drop_file_date",
+      "representation": "condensed",
+      "vcfElement": "file metadata",
+      "expectedDetectedBy": "q09_predicate_census",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "PASS",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "drop_filter",
+      "representation": "condensed",
+      "vcfElement": "FILTER",
+      "expectedDetectedBy": "q04_filter_distribution",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "PASS",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "drop_filter_definition",
+      "representation": "condensed",
+      "vcfElement": "FILTER declaration",
+      "expectedDetectedBy": "q09_predicate_census",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#header/line/5",
+          "[ sh:datatype xsd:string ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:not [ sh:hasValue Literal(\"0\") ] ; sh:path vcfc:filterId ]",
+          "https://w3id.org/vcf-core/vocab#filterId",
+          "Less than 1 values on <file://fixture.vcf#header/line/5>->vcfc:filterId"
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "drop_header_attribute",
+      "representation": "condensed",
+      "vcfElement": "header attributes",
+      "expectedDetectedBy": "q09_predicate_census, q10_class_census",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#header/line/6/attribute/1",
+          "[ sh:datatype xsd:string ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:attributeKey ]",
+          "https://w3id.org/vcf-core/vocab#attributeKey",
+          "Less than 1 values on <file://fixture.vcf#header/line/6/attribute/1>->vcfc:attributeKey"
+        ],
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#header/line/6/attribute/1",
+          "[ sh:datatype xsd:string ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:attributeValue ]",
+          "https://w3id.org/vcf-core/vocab#attributeValue",
+          "Less than 1 values on <file://fixture.vcf#header/line/6/attribute/1>->vcfc:attributeValue"
+        ],
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#header/line/6/attribute/1",
+          "[ sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:minInclusive Literal(\"1\", datatype=xsd:integer) ; sh:node vcfc:IntegerLiteralShape ; sh:path vcfc:attributeIndex ]",
+          "https://w3id.org/vcf-core/vocab#attributeIndex",
+          "Less than 1 values on <file://fixture.vcf#header/line/6/attribute/1>->vcfc:attributeIndex"
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "drop_header_line",
+      "representation": "condensed",
+      "vcfElement": "header line",
+      "expectedDetectedBy": "q08_header_line_census (Phase 1c)",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#header/line/5",
+          "[ sh:datatype xsd:string ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:not [ sh:hasValue Literal(\"0\") ] ; sh:path vcfc:filterId ]",
+          "https://w3id.org/vcf-core/vocab#filterId",
+          "Less than 1 values on <file://fixture.vcf#header/line/5>->vcfc:filterId"
+        ],
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#header/line/5",
+          "[ sh:datatype xsd:string ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:headerKey ]",
+          "https://w3id.org/vcf-core/vocab#headerKey",
+          "Less than 1 values on <file://fixture.vcf#header/line/5>->vcfc:headerKey"
+        ],
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#header/line/5",
+          "[ sh:datatype xsd:string ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldDescription ]",
+          "https://w3id.org/vcf-core/vocab#fieldDescription",
+          "Less than 1 values on <file://fixture.vcf#header/line/5>->vcfc:fieldDescription"
+        ],
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#header/line/5",
+          "[ sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:minInclusive Literal(\"1\", datatype=xsd:integer) ; sh:node vcfc:IntegerLiteralShape ; sh:path vcfc:lineIndex ]",
+          "https://w3id.org/vcf-core/vocab#lineIndex",
+          "Less than 1 values on <file://fixture.vcf#header/line/5>->vcfc:lineIndex"
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "drop_info_definition",
+      "representation": "condensed",
+      "vcfElement": "INFO declaration",
+      "expectedDetectedBy": "q09_predicate_census",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#header/line/6",
+          "[ sh:in ( vcfc:IntegerType vcfc:FloatType vcfc:FlagType vcfc:CharacterType vcfc:StringType ) ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldType ]",
+          "https://w3id.org/vcf-core/vocab#fieldType",
+          "Less than 1 values on <file://fixture.vcf#header/line/6>->vcfc:fieldType"
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "drop_info_value",
+      "representation": "condensed",
+      "vcfElement": "INFO",
+      "expectedDetectedBy": "q09_predicate_census",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "PASS",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "drop_line_index",
+      "representation": "condensed",
+      "vcfElement": "header ordering",
+      "expectedDetectedBy": "q09_predicate_census",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#header/line/1",
+          "[ sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:minInclusive Literal(\"1\", datatype=xsd:integer) ; sh:node vcfc:IntegerLiteralShape ; sh:path vcfc:lineIndex ]",
+          "https://w3id.org/vcf-core/vocab#lineIndex",
+          "Less than 1 values on <file://fixture.vcf#header/line/1>->vcfc:lineIndex"
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "drop_pos",
+      "representation": "condensed",
+      "vcfElement": "POS",
+      "expectedDetectedBy": "preflight_record_cardinality",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "BLOCKED_BY_PREFLIGHT",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#record/1",
+          "[ sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:minInclusive Literal(\"0\", datatype=xsd:integer) ; sh:node vcfc:IntegerLiteralShape ; sh:path vcfc:pos ]",
+          "https://w3id.org/vcf-core/vocab#pos",
+          "Less than 1 values on <file://fixture.vcf#record/1>->vcfc:pos"
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "drop_qual",
+      "representation": "condensed",
+      "vcfElement": "QUAL",
+      "expectedDetectedBy": "q09_predicate_census",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "PASS",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "drop_record",
+      "representation": "condensed",
+      "vcfElement": "record",
+      "expectedDetectedBy": "q01/q02 record totals",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#record/1",
+          "[ sh:datatype xsd:string ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:chrom ]",
+          "https://w3id.org/vcf-core/vocab#chrom",
+          "Less than 1 values on <file://fixture.vcf#record/1>->vcfc:chrom"
+        ],
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#record/1",
+          "[ sh:datatype xsd:string ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:ref ; sh:pattern Literal(\"^[ACGTNacgtn]+$\") ]",
+          "https://w3id.org/vcf-core/vocab#ref",
+          "Less than 1 values on <file://fixture.vcf#record/1>->vcfc:ref"
+        ],
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#record/1",
+          "[ sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:minInclusive Literal(\"0\", datatype=xsd:integer) ; sh:node vcfc:IntegerLiteralShape ; sh:path vcfc:pos ]",
+          "https://w3id.org/vcf-core/vocab#pos",
+          "Less than 1 values on <file://fixture.vcf#record/1>->vcfc:pos"
+        ],
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#record/1",
+          "[ sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:minInclusive Literal(\"1\", datatype=xsd:integer) ; sh:node vcfc:IntegerLiteralShape ; sh:path vcfc:recordIndex ]",
+          "https://w3id.org/vcf-core/vocab#recordIndex",
+          "Less than 1 values on <file://fixture.vcf#record/1>->vcfc:recordIndex"
+        ],
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#record/1",
+          "[ sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:or ( [ sh:datatype xsd:string ] [ sh:datatype vcfc:Null ] ) ; sh:path vcfc:alt ]",
+          "https://w3id.org/vcf-core/vocab#alt",
+          "Less than 1 values on <file://fixture.vcf#record/1>->vcfc:alt"
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "drop_reference_genome",
+      "representation": "condensed",
+      "vcfElement": "file metadata",
+      "expectedDetectedBy": "q07_file_metadata (Phase 1c)",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "PASS",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "drop_sample_set",
+      "representation": "condensed",
+      "vcfElement": "sample identity",
+      "expectedDetectedBy": "q09_predicate_census, q10_class_census",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "EXECUTION_FAILED",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#samples",
+          "[ sh:class vcfc:VCFSample ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:hasSample ]",
+          "https://w3id.org/vcf-core/vocab#hasSample",
+          "Less than 1 values on <file://fixture.vcf#samples>->vcfc:hasSample"
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "drop_value_item",
+      "representation": "condensed",
+      "vcfElement": "indexed values",
+      "expectedDetectedBy": "q09_predicate_census, q10_class_census",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#call/5/info/AC/value/1",
+          "[ sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:minInclusive Literal(\"0\", datatype=xsd:integer) ; sh:node vcfc:IntegerLiteralShape ; sh:path vcfc:valueIndex ]",
+          "https://w3id.org/vcf-core/vocab#valueIndex",
+          "Less than 1 values on <file://fixture.vcf#call/5/info/AC/value/1>->vcfc:valueIndex"
+        ],
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#call/5/info/AC/value/1",
+          "[ sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:itemValue ]",
+          "https://w3id.org/vcf-core/vocab#itemValue",
+          "Less than 1 values on <file://fixture.vcf#call/5/info/AC/value/1>->vcfc:itemValue"
+        ],
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf#call/5/info/AC/value/0",
+          "https://w3id.org/vcf-core/vocab#ValueItemCountShape",
+          "",
+          "A materialized field list must contain each source item exactly once."
+        ],
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf#call/5/info/AC/value/1",
+          "https://w3id.org/vcf-core/vocab#ValueItemCountShape",
+          "",
+          "A materialized field list must contain each source item exactly once."
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "drop_version_class",
+      "representation": "condensed",
+      "vcfElement": "VCF version",
+      "expectedDetectedBy": "q10_class_census",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "PASS",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "duplicate_field_definition",
+      "representation": "condensed",
+      "vcfElement": "field declarations",
+      "expectedDetectedBy": "preflight_duplicate_triples",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "BLOCKED_BY_PREFLIGHT",
+      "shaclStatus": "PASS",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "duplicate_record",
+      "representation": "condensed",
+      "vcfElement": "record",
+      "expectedDetectedBy": "q01/q02 record totals",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "PASS",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "duplicate_triple",
+      "representation": "condensed",
+      "vcfElement": "graph integrity",
+      "expectedDetectedBy": "preflight_duplicate_triples",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "BLOCKED_BY_PREFLIGHT",
+      "shaclStatus": "PASS",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "duplicate_whole_graph",
+      "representation": "condensed",
+      "vcfElement": "graph integrity",
+      "expectedDetectedBy": "preflight_duplicate_triples",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "BLOCKED_BY_PREFLIGHT",
+      "shaclStatus": "PASS",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "empty_literal",
+      "representation": "condensed",
+      "vcfElement": "graph integrity",
+      "expectedDetectedBy": "preflight_empty_values",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "BLOCKED_BY_PREFLIGHT",
+      "shaclStatus": "PASS",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "introduce_blank_node",
+      "representation": "condensed",
+      "vcfElement": "graph integrity",
+      "expectedDetectedBy": "preflight_blank_nodes",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "BLOCKED_BY_PREFLIGHT",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "[ rdf:type prov:Entity, rdfs:Resource, vcfc:VCFRecord ; vcfc:chrom Literal(\"20\") ]",
+          "[ sh:datatype xsd:string ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:ref ; sh:pattern Literal(\"^[ACGTNacgtn]+$\") ]",
+          "https://w3id.org/vcf-core/vocab#ref",
+          "Less than 1 values on [ rdf:type prov:Entity, rdfs:Resource, vcfc:VCFRecord ; vcfc:chrom Literal(\"20\") ]->vcfc:ref"
+        ],
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "[ rdf:type prov:Entity, rdfs:Resource, vcfc:VCFRecord ; vcfc:chrom Literal(\"20\") ]",
+          "[ sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:minInclusive Literal(\"0\", datatype=xsd:integer) ; sh:node vcfc:IntegerLiteralShape ; sh:path vcfc:pos ]",
+          "https://w3id.org/vcf-core/vocab#pos",
+          "Less than 1 values on [ rdf:type prov:Entity, rdfs:Resource, vcfc:VCFRecord ; vcfc:chrom Literal(\"20\") ]->vcfc:pos"
+        ],
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "[ rdf:type prov:Entity, rdfs:Resource, vcfc:VCFRecord ; vcfc:chrom Literal(\"20\") ]",
+          "[ sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:minInclusive Literal(\"1\", datatype=xsd:integer) ; sh:node vcfc:IntegerLiteralShape ; sh:path vcfc:recordIndex ]",
+          "https://w3id.org/vcf-core/vocab#recordIndex",
+          "Less than 1 values on [ rdf:type prov:Entity, rdfs:Resource, vcfc:VCFRecord ; vcfc:chrom Literal(\"20\") ]->vcfc:recordIndex"
+        ],
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "[ rdf:type prov:Entity, rdfs:Resource, vcfc:VCFRecord ; vcfc:chrom Literal(\"20\") ]",
+          "[ sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:or ( [ sh:datatype xsd:string ] [ sh:datatype vcfc:Null ] ) ; sh:path vcfc:alt ]",
+          "https://w3id.org/vcf-core/vocab#alt",
+          "Less than 1 values on [ rdf:type prov:Entity, rdfs:Resource, vcfc:VCFRecord ; vcfc:chrom Literal(\"20\") ]->vcfc:alt"
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "permute_pos",
+      "representation": "condensed",
+      "vcfElement": "record identity",
+      "expectedDetectedBy": "q11_record_digest",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf",
+          "https://w3id.org/vcf-core/vocab#VCFFileOrderingSparqlShape",
+          "",
+          "Record positions must be nondecreasing within a CHROM block."
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "permute_ref_alt",
+      "representation": "condensed",
+      "vcfElement": "record identity",
+      "expectedDetectedBy": "q11_record_digest",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf#record/1",
+          "https://w3id.org/vcf-core/vocab#AlleleRawAgreementShape",
+          "",
+          "REF/ALT components must agree with their raw columns and indices."
+        ],
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf#record/3",
+          "https://w3id.org/vcf-core/vocab#AlleleRawAgreementShape",
+          "",
+          "REF/ALT components must agree with their raw columns and indices."
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "plain_dot_literal",
+      "representation": "condensed",
+      "vcfElement": "missing-value policy",
+      "expectedDetectedBy": "preflight_missing_token_conformance (--strict-conformance)",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "PASS",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "retype_info_value",
+      "representation": "condensed",
+      "vcfElement": "INFO typing",
+      "expectedDetectedBy": "q09_predicate_census",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "PASS",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "retype_pos_as_string",
+      "representation": "condensed",
+      "vcfElement": "POS datatype",
+      "expectedDetectedBy": "preflight_position_datatype",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "BLOCKED_BY_PREFLIGHT",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent",
+          "file://fixture.vcf#record/1",
+          "[ sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:minInclusive Literal(\"0\", datatype=xsd:integer) ; sh:node vcfc:IntegerLiteralShape ; sh:path vcfc:pos ]",
+          "https://w3id.org/vcf-core/vocab#pos",
+          "Value is not >= Literal(\"0\", datatype=xsd:integer)"
+        ],
+        [
+          "http://www.w3.org/ns/shacl#NodeConstraintComponent",
+          "file://fixture.vcf#record/1",
+          "[ sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:minInclusive Literal(\"0\", datatype=xsd:integer) ; sh:node vcfc:IntegerLiteralShape ; sh:path vcfc:pos ]",
+          "https://w3id.org/vcf-core/vocab#pos",
+          "Value does not conform to Shape vcfc:IntegerLiteralShape. See details for more information."
+        ],
+        [
+          "http://www.w3.org/ns/shacl#OrConstraintComponent",
+          "Literal(\"100\")",
+          "https://w3id.org/vcf-core/vocab#IntegerLiteralShape",
+          "",
+          "Node Literal(\"100\") must conform to one or more shapes in [ sh:datatype xsd:integer ] , [ sh:datatype xsd:nonNegativeInteger ] , [ sh:datatype xsd:positiveInteger ] , [ sh:datatype xsd:nonPositiveInteger ] , [ sh:datatype xsd:negativeInteger ] , [ sh:datatype xsd:long ] , [ sh:datatype xsd:int ] , [ sh:datatype xsd:short ] , [ sh:datatype xsd:byte ] , [ sh:datatype xsd:unsignedLong ] , [ sh:datatype xsd:unsignedInt ] , [ sh:datatype xsd:unsignedShort ] , [ sh:datatype xsd:unsignedByte ]"
+        ],
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf",
+          "https://w3id.org/vcf-core/vocab#VCFFileOrderingSparqlShape",
+          "",
+          "Record positions must be nondecreasing within a CHROM block."
+        ],
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf#record/1",
+          "https://w3id.org/vcf-core/vocab#RecordContigBoundSparqlShape",
+          "",
+          "POS must not exceed the declared contig length plus one."
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "spurious_predicate",
+      "representation": "condensed",
+      "vcfElement": "graph completeness",
+      "expectedDetectedBy": "q09_predicate_census (extra row)",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "PASS",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "untype_header_line",
+      "representation": "condensed",
+      "vcfElement": "header line typing",
+      "expectedDetectedBy": "q10_class_census",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "PASS",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "whitespace_only_literal",
+      "representation": "condensed",
+      "vcfElement": "graph integrity",
+      "expectedDetectedBy": "preflight_empty_values",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "BLOCKED_BY_PREFLIGHT",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf",
+          "https://w3id.org/vcf-core/vocab#VCFFileOrderingSparqlShape",
+          "",
+          "Records for one CHROM must form a contiguous record-index block."
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "wrong_declaration_owner",
+      "representation": "condensed",
+      "vcfElement": "field declarations",
+      "expectedDetectedBy": "nothing yet",
+      "detected": true,
+      "detectedByShacl": true,
+      "status": "SHACL_VIOLATION",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf#header/line/6",
+          "https://w3id.org/vcf-core/vocab#HeaderDeclarationAgreementShape",
+          "",
+          "Header attributes must agree with their parsed declaration properties."
+        ]
+      ],
+      "knownUndetected": "Field IDs are counted but not tied to their header line. q08 counts lines per '##' key and q09 counts fieldId triples, so swapping which line carries which ID changes neither.",
+      "graphOptions": {}
+    },
+    {
+      "id": "wrong_representation_profile",
+      "representation": "condensed",
+      "vcfElement": "representation profile",
+      "expectedDetectedBy": "preflight_representation_profile",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "BLOCKED_BY_PREFLIGHT",
+      "shaclStatus": "PASS",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "wrong_version_class",
+      "representation": "condensed",
+      "vcfElement": "VCF version",
+      "expectedDetectedBy": "q10_class_census",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#HasValueConstraintComponent",
+          "file://fixture.vcf",
+          "[ sh:hasValue Literal(\"VCFv4.5\") ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:message Literal(\"VCF 4.5 conformance requires fileFormat VCFv4.5.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fileFormat ]",
+          "https://w3id.org/vcf-core/vocab#fileFormat",
+          "VCF 4.5 conformance requires fileFormat VCFv4.5."
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "blank_node_object",
+      "representation": "expanded",
+      "vcfElement": "graph integrity",
+      "expectedDetectedBy": "preflight_blank_nodes",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "BLOCKED_BY_PREFLIGHT",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "corrupt_allele_kind",
+      "representation": "expanded",
+      "vcfElement": "allele layer",
+      "expectedDetectedBy": "nothing yet",
+      "detected": true,
+      "detectedByShacl": true,
+      "status": "SHACL_VIOLATION",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf#record/1/allele/1",
+          "vcfr:AlleleKindAgreementShape",
+          "",
+          "An allele's kind must agree with its lexical form (missing, overlapping deletion, symbolic, unspecified, breakend or base sequence)."
+        ]
+      ],
+      "knownUndetected": "alleleKind is counted but its value is not compared. q02 already classifies variant shape from REF/ALT, so cross-checking the two would close this without a new oracle.",
+      "graphOptions": {}
+    },
+    {
+      "id": "corrupt_allele_value",
+      "representation": "expanded",
+      "vcfElement": "allele layer",
+      "expectedDetectedBy": "nothing yet",
+      "detected": true,
+      "detectedByShacl": true,
+      "status": "SHACL_VIOLATION",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf#record/1",
+          "https://w3id.org/vcf-core/vocab#AlleleRawAgreementShape",
+          "",
+          "REF/ALT components must agree with their raw columns and indices."
+        ]
+      ],
+      "knownUndetected": "Allele values are counted but not compared against the raw ALT column. A digest joining vcfc:alleleValue to vcfc:alt would close it; the vocabulary's own consistency SHACL profile already checks this agreement.",
+      "graphOptions": {}
+    },
+    {
+      "id": "corrupt_alt",
+      "representation": "expanded",
+      "vcfElement": "ALT",
+      "expectedDetectedBy": "q02_variant_shape_counts",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf#record/1",
+          "https://w3id.org/vcf-core/vocab#AlleleRawAgreementShape",
+          "",
+          "REF/ALT components must agree with their raw columns and indices."
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "corrupt_attribute_value",
+      "representation": "expanded",
+      "vcfElement": "header attributes",
+      "expectedDetectedBy": "nothing yet",
+      "detected": true,
+      "detectedByShacl": true,
+      "status": "SHACL_VIOLATION",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf#header/line/6",
+          "https://w3id.org/vcf-core/vocab#HeaderDeclarationAgreementShape",
+          "",
+          "Header attributes must agree with their parsed declaration properties."
+        ]
+      ],
+      "knownUndetected": "Attribute values are counted but not compared. Closing this needs a digest over the structured header attributes, the way q11 covers record fields.",
+      "graphOptions": {}
+    },
+    {
+      "id": "corrupt_called_allele",
+      "representation": "expanded",
+      "vcfElement": "genotype layer",
+      "expectedDetectedBy": "nothing yet",
+      "detected": true,
+      "detectedByShacl": true,
+      "status": "SHACL_VIOLATION",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf#sample/1/HG001/genotype",
+          "https://w3id.org/vcf-core/vocab#GenotypeAlleleAgreementShape",
+          "",
+          "Each parsed GT allele and phase indicator must match its source position."
+        ]
+      ],
+      "knownUndetected": "calledAllele is counted but the join is not checked. q05 reads the raw GT, so a parsed call pointing at the wrong allele is invisible to it.",
+      "graphOptions": {}
+    },
+    {
+      "id": "corrupt_chrom",
+      "representation": "expanded",
+      "vcfElement": "CHROM",
+      "expectedDetectedBy": "q01_record_density_1mb",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "corrupt_contig_count",
+      "representation": "expanded",
+      "vcfElement": "contig declaration",
+      "expectedDetectedBy": "header census",
+      "detected": true,
+      "detectedByShacl": true,
+      "status": "SHACL_VIOLATION",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf",
+          "vcfr:ContigCountAgreementShape",
+          "",
+          "A file's contig count must equal its number of identified ##contig header lines."
+        ]
+      ],
+      "knownUndetected": "contigCount is a derived scalar: the census counts that one triple exists but never reads its value.",
+      "graphOptions": {}
+    },
+    {
+      "id": "corrupt_file_metadata",
+      "representation": "expanded",
+      "vcfElement": "file metadata",
+      "expectedDetectedBy": "q07_file_metadata (Phase 1c)",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#PatternConstraintComponent",
+          "file://fixture.vcf",
+          "[ sh:datatype xsd:string ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fileFormat ; sh:pattern Literal(\"^VCFv4\\.[0-5]$\") ]",
+          "https://w3id.org/vcf-core/vocab#fileFormat",
+          "Value does not match pattern '^VCFv4\\.[0-5]$'"
+        ],
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf",
+          "https://w3id.org/vcf-core/vocab#HeaderVersionAgreementShape",
+          "",
+          "File and fileformat header versions must agree."
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "corrupt_filter_lexical",
+      "representation": "expanded",
+      "vcfElement": "FILTER",
+      "expectedDetectedBy": "q04_filter_distribution",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf#call/4/filter/1",
+          "https://w3id.org/vcf-core/vocab#FilterRawShape",
+          "",
+          "Parsed filter failures must agree with FILTER or FT."
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "corrupt_format_value_dp",
+      "representation": "expanded",
+      "vcfElement": "FORMAT/DP",
+      "expectedDetectedBy": "q13_format_value_digest",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "corrupt_info_raw",
+      "representation": "expanded",
+      "vcfElement": "INFO",
+      "expectedDetectedBy": "q11_record_digest",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "corrupt_info_value",
+      "representation": "expanded",
+      "vcfElement": "INFO",
+      "expectedDetectedBy": "q12_info_value_digest",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf#call/1/info/AC/value/0",
+          "https://w3id.org/vcf-core/vocab#ValueItemRawAgreementShape",
+          "",
+          "Value items must agree with raw field tokens and contiguous zero-based indices."
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "corrupt_pos",
+      "representation": "expanded",
+      "vcfElement": "POS",
+      "expectedDetectedBy": "q01_record_density_1mb",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf",
+          "https://w3id.org/vcf-core/vocab#VCFFileOrderingSparqlShape",
+          "",
+          "Record positions must be nondecreasing within a CHROM block."
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "corrupt_qual",
+      "representation": "expanded",
+      "vcfElement": "QUAL",
+      "expectedDetectedBy": "q11_record_digest",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#OrConstraintComponent",
+          "file://fixture.vcf#call/1",
+          "[ sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"0\", datatype=xsd:integer) ; sh:or ( [ sh:datatype vcfc:VCFFloat ; sh:flags Literal(\"i\") ; sh:pattern Literal(\"^([-+]?[0-9]*[.]?[0-9]+([eE][-+]?[0-9]+)?|[-+]?(INF|INFINITY|NAN))$\") ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:double ] [ sh:datatype xsd:float ] [ sh:datatype vcfc:Null ] [ sh:datatype xsd:string ; sh:flags Literal(\"i\") ; sh:pattern Literal(\"^[-+]?(INF|INFINITY|NAN)$\") ] ) ; sh:path vcfc:qual ]",
+          "https://w3id.org/vcf-core/vocab#qual",
+          "Node Literal(\"0\") must conform to one or more shapes in [ sh:datatype vcfc:VCFFloat ; sh:flags Literal(\"i\") ; sh:pattern Literal(\"^([-+]?[0-9]*[.]?[0-9]+([eE][-+]?[0-9]+)?|[-+]?(INF|INFINITY|NAN))$\") ] , [ sh:datatype xsd:decimal ] , [ sh:datatype xsd:double ] , [ sh:datatype xsd:float ] , [ sh:datatype vcfc:Null ] , [ sh:datatype xsd:string ; sh:flags Literal(\"i\") ; sh:pattern Literal(\"^[-+]?(INF|INFINITY|NAN)$\") ]"
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "corrupt_record_index",
+      "representation": "expanded",
+      "vcfElement": "record ordering",
+      "expectedDetectedBy": "nothing yet",
+      "detected": true,
+      "detectedByShacl": true,
+      "status": "SHACL_VIOLATION",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf",
+          "https://w3id.org/vcf-core/vocab#VCFFileOrderingSparqlShape",
+          "",
+          "Record positions must be nondecreasing within a CHROM block."
+        ],
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf",
+          "https://w3id.org/vcf-core/vocab#VCFFileOrderingSparqlShape",
+          "",
+          "Records for one CHROM must form a contiguous record-index block."
+        ]
+      ],
+      "knownUndetected": "recordIndex is counted by q09 but its values are not compared. The SPARQL SHACL profile checks uniqueness and ordering; the aggregate queries do not.",
+      "graphOptions": {}
+    },
+    {
+      "id": "corrupt_sample_index_expanded",
+      "representation": "expanded",
+      "vcfElement": "sample identity",
+      "expectedDetectedBy": "nothing yet",
+      "detected": true,
+      "detectedByShacl": true,
+      "status": "SHACL_VIOLATION",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf",
+          "https://w3id.org/vcf-core/vocab#VCFFileOrderingSparqlShape",
+          "",
+          "Sample names and sample indices must be unique within a VCF file's SampleSet."
+        ]
+      ],
+      "knownUndetected": "In the expanded profile the sample set is a convenience: each SampleCall carries vcfc:sampleId and vcfc:forSample, so no query reads the ordinal. The SPARQL SHACL profile rejects duplicate sampleIndex values within a file, so the shape layer covers it.",
+      "graphOptions": {}
+    },
+    {
+      "id": "corrupt_value_item_allele",
+      "representation": "expanded",
+      "vcfElement": "indexed values",
+      "expectedDetectedBy": "nothing yet",
+      "detected": true,
+      "detectedByShacl": true,
+      "status": "SHACL_VIOLATION",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf#call/5/info/AC/value/0",
+          "vcfr:ValueItemAlleleAgreementShape",
+          "",
+          "A Number=A or Number=R value item must point at the allele its position names: ALT i + 1 for item i of Number=A, allele i for Number=R."
+        ]
+      ],
+      "knownUndetected": "forAllele is counted but the join is not checked. The vocabulary's consistency profile checks item/raw agreement; an equivalent aggregate here would need a per-item digest.",
+      "graphOptions": {}
+    },
+    {
+      "id": "drop_all_qual",
+      "representation": "expanded",
+      "vcfElement": "QUAL",
+      "expectedDetectedBy": "q09_predicate_census",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "EXECUTION_FAILED",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "drop_alt_allele",
+      "representation": "expanded",
+      "vcfElement": "allele layer",
+      "expectedDetectedBy": "q09_predicate_census, q10_class_census",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#record/5/allele/2",
+          "[ sh:in ( vcfc:BaseSequenceAllele vcfc:OverlappingDeletionAllele vcfc:MissingAllele vcfc:SymbolicAllele vcfc:UnspecifiedAllele vcfc:BreakendAllele ) ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:alleleKind ]",
+          "https://w3id.org/vcf-core/vocab#alleleKind",
+          "Less than 1 values on <file://fixture.vcf#record/5/allele/2>->vcfc:alleleKind"
+        ],
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#record/5/allele/2",
+          "[ sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:minInclusive Literal(\"0\", datatype=xsd:integer) ; sh:node vcfc:IntegerLiteralShape ; sh:path vcfc:alleleIndex ]",
+          "https://w3id.org/vcf-core/vocab#alleleIndex",
+          "Less than 1 values on <file://fixture.vcf#record/5/allele/2>->vcfc:alleleIndex"
+        ],
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#record/5/allele/2",
+          "[ sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:alleleValue ]",
+          "https://w3id.org/vcf-core/vocab#alleleValue",
+          "Less than 1 values on <file://fixture.vcf#record/5/allele/2>->vcfc:alleleValue"
+        ],
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf#sample/5/HG001/genotype",
+          "https://w3id.org/vcf-core/vocab#GenotypeAlleleAgreementShape",
+          "",
+          "Each parsed GT allele and phase indicator must match its source position."
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "drop_alt_definition",
+      "representation": "expanded",
+      "vcfElement": "ALT declaration",
+      "expectedDetectedBy": "q09_predicate_census",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#header/line/12",
+          "[ sh:datatype xsd:string ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:altId ]",
+          "https://w3id.org/vcf-core/vocab#altId",
+          "Less than 1 values on <file://fixture.vcf#header/line/12>->vcfc:altId"
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "drop_contig_attribute",
+      "representation": "expanded",
+      "vcfElement": "contig declaration",
+      "expectedDetectedBy": "q09_predicate_census",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "drop_contig_link",
+      "representation": "expanded",
+      "vcfElement": "allele layer",
+      "expectedDetectedBy": "q09_predicate_census",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "drop_file_date",
+      "representation": "expanded",
+      "vcfElement": "file metadata",
+      "expectedDetectedBy": "q09_predicate_census",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "drop_filter",
+      "representation": "expanded",
+      "vcfElement": "FILTER",
+      "expectedDetectedBy": "q04_filter_distribution",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "drop_filter_definition",
+      "representation": "expanded",
+      "vcfElement": "FILTER declaration",
+      "expectedDetectedBy": "q09_predicate_census",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#header/line/5",
+          "[ sh:datatype xsd:string ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:not [ sh:hasValue Literal(\"0\") ] ; sh:path vcfc:filterId ]",
+          "https://w3id.org/vcf-core/vocab#filterId",
+          "Less than 1 values on <file://fixture.vcf#header/line/5>->vcfc:filterId"
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "drop_format_value_dp",
+      "representation": "expanded",
+      "vcfElement": "FORMAT/DP",
+      "expectedDetectedBy": "q09_predicate_census",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "drop_genotype",
+      "representation": "expanded",
+      "vcfElement": "genotype layer",
+      "expectedDetectedBy": "q09_predicate_census, q10_class_census",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#sample/1/HG001/genotype",
+          "[ sh:class vcfc:GenotypeAlleleCall ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:hasAlleleCall ]",
+          "https://w3id.org/vcf-core/vocab#hasAlleleCall",
+          "Less than 1 values on <file://fixture.vcf#sample/1/HG001/genotype>->vcfc:hasAlleleCall"
+        ],
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#sample/1/HG001/genotype",
+          "[ sh:datatype vcfc:GenotypeString ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:genotypeString ; sh:pattern Literal(\"^[|/]?([0-9]+|[.])([|/]([0-9]+|[.]))*$\") ]",
+          "https://w3id.org/vcf-core/vocab#genotypeString",
+          "Less than 1 values on <file://fixture.vcf#sample/1/HG001/genotype>->vcfc:genotypeString"
+        ],
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#sample/1/HG001/genotype",
+          "[ sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:minInclusive Literal(\"1\", datatype=xsd:integer) ; sh:node vcfc:IntegerLiteralShape ; sh:path vcfc:ploidy ]",
+          "https://w3id.org/vcf-core/vocab#ploidy",
+          "Less than 1 values on <file://fixture.vcf#sample/1/HG001/genotype>->vcfc:ploidy"
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "drop_header_attribute",
+      "representation": "expanded",
+      "vcfElement": "header attributes",
+      "expectedDetectedBy": "q09_predicate_census, q10_class_census",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#header/line/6/attribute/1",
+          "[ sh:datatype xsd:string ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:attributeKey ]",
+          "https://w3id.org/vcf-core/vocab#attributeKey",
+          "Less than 1 values on <file://fixture.vcf#header/line/6/attribute/1>->vcfc:attributeKey"
+        ],
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#header/line/6/attribute/1",
+          "[ sh:datatype xsd:string ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:attributeValue ]",
+          "https://w3id.org/vcf-core/vocab#attributeValue",
+          "Less than 1 values on <file://fixture.vcf#header/line/6/attribute/1>->vcfc:attributeValue"
+        ],
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#header/line/6/attribute/1",
+          "[ sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:minInclusive Literal(\"1\", datatype=xsd:integer) ; sh:node vcfc:IntegerLiteralShape ; sh:path vcfc:attributeIndex ]",
+          "https://w3id.org/vcf-core/vocab#attributeIndex",
+          "Less than 1 values on <file://fixture.vcf#header/line/6/attribute/1>->vcfc:attributeIndex"
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "drop_header_line",
+      "representation": "expanded",
+      "vcfElement": "header line",
+      "expectedDetectedBy": "q08_header_line_census (Phase 1c)",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#header/line/5",
+          "[ sh:datatype xsd:string ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:not [ sh:hasValue Literal(\"0\") ] ; sh:path vcfc:filterId ]",
+          "https://w3id.org/vcf-core/vocab#filterId",
+          "Less than 1 values on <file://fixture.vcf#header/line/5>->vcfc:filterId"
+        ],
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#header/line/5",
+          "[ sh:datatype xsd:string ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:headerKey ]",
+          "https://w3id.org/vcf-core/vocab#headerKey",
+          "Less than 1 values on <file://fixture.vcf#header/line/5>->vcfc:headerKey"
+        ],
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#header/line/5",
+          "[ sh:datatype xsd:string ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldDescription ]",
+          "https://w3id.org/vcf-core/vocab#fieldDescription",
+          "Less than 1 values on <file://fixture.vcf#header/line/5>->vcfc:fieldDescription"
+        ],
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#header/line/5",
+          "[ sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:minInclusive Literal(\"1\", datatype=xsd:integer) ; sh:node vcfc:IntegerLiteralShape ; sh:path vcfc:lineIndex ]",
+          "https://w3id.org/vcf-core/vocab#lineIndex",
+          "Less than 1 values on <file://fixture.vcf#header/line/5>->vcfc:lineIndex"
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "drop_info_definition",
+      "representation": "expanded",
+      "vcfElement": "INFO declaration",
+      "expectedDetectedBy": "q09_predicate_census",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#header/line/6",
+          "[ sh:in ( vcfc:IntegerType vcfc:FloatType vcfc:FlagType vcfc:CharacterType vcfc:StringType ) ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldType ]",
+          "https://w3id.org/vcf-core/vocab#fieldType",
+          "Less than 1 values on <file://fixture.vcf#header/line/6>->vcfc:fieldType"
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "drop_info_value",
+      "representation": "expanded",
+      "vcfElement": "INFO",
+      "expectedDetectedBy": "q09_predicate_census",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "drop_line_index",
+      "representation": "expanded",
+      "vcfElement": "header ordering",
+      "expectedDetectedBy": "q09_predicate_census",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#header/line/1",
+          "[ sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:minInclusive Literal(\"1\", datatype=xsd:integer) ; sh:node vcfc:IntegerLiteralShape ; sh:path vcfc:lineIndex ]",
+          "https://w3id.org/vcf-core/vocab#lineIndex",
+          "Less than 1 values on <file://fixture.vcf#header/line/1>->vcfc:lineIndex"
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "drop_pos",
+      "representation": "expanded",
+      "vcfElement": "POS",
+      "expectedDetectedBy": "preflight_record_cardinality",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "BLOCKED_BY_PREFLIGHT",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#record/1",
+          "[ sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:minInclusive Literal(\"0\", datatype=xsd:integer) ; sh:node vcfc:IntegerLiteralShape ; sh:path vcfc:pos ]",
+          "https://w3id.org/vcf-core/vocab#pos",
+          "Less than 1 values on <file://fixture.vcf#record/1>->vcfc:pos"
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "drop_qual",
+      "representation": "expanded",
+      "vcfElement": "QUAL",
+      "expectedDetectedBy": "q09_predicate_census",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "drop_record",
+      "representation": "expanded",
+      "vcfElement": "record",
+      "expectedDetectedBy": "q01/q02 record totals",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#record/1",
+          "[ sh:datatype xsd:string ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:chrom ]",
+          "https://w3id.org/vcf-core/vocab#chrom",
+          "Less than 1 values on <file://fixture.vcf#record/1>->vcfc:chrom"
+        ],
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#record/1",
+          "[ sh:datatype xsd:string ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:ref ; sh:pattern Literal(\"^[ACGTNacgtn]+$\") ]",
+          "https://w3id.org/vcf-core/vocab#ref",
+          "Less than 1 values on <file://fixture.vcf#record/1>->vcfc:ref"
+        ],
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#record/1",
+          "[ sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:minInclusive Literal(\"0\", datatype=xsd:integer) ; sh:node vcfc:IntegerLiteralShape ; sh:path vcfc:pos ]",
+          "https://w3id.org/vcf-core/vocab#pos",
+          "Less than 1 values on <file://fixture.vcf#record/1>->vcfc:pos"
+        ],
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#record/1",
+          "[ sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:minInclusive Literal(\"1\", datatype=xsd:integer) ; sh:node vcfc:IntegerLiteralShape ; sh:path vcfc:recordIndex ]",
+          "https://w3id.org/vcf-core/vocab#recordIndex",
+          "Less than 1 values on <file://fixture.vcf#record/1>->vcfc:recordIndex"
+        ],
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#record/1",
+          "[ sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:or ( [ sh:datatype xsd:string ] [ sh:datatype vcfc:Null ] ) ; sh:path vcfc:alt ]",
+          "https://w3id.org/vcf-core/vocab#alt",
+          "Less than 1 values on <file://fixture.vcf#record/1>->vcfc:alt"
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "drop_reference_genome",
+      "representation": "expanded",
+      "vcfElement": "file metadata",
+      "expectedDetectedBy": "q07_file_metadata (Phase 1c)",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "drop_sample_call",
+      "representation": "expanded",
+      "vcfElement": "sample call",
+      "expectedDetectedBy": "q05 per-sample totals",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#sample/1/HG001",
+          "[ sh:datatype xsd:string ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:sampleId ]",
+          "https://w3id.org/vcf-core/vocab#sampleId",
+          "Less than 1 values on <file://fixture.vcf#sample/1/HG001>->vcfc:sampleId"
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "drop_sample_set",
+      "representation": "expanded",
+      "vcfElement": "sample identity",
+      "expectedDetectedBy": "q09_predicate_census, q10_class_census",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#samples",
+          "[ sh:class vcfc:VCFSample ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:hasSample ]",
+          "https://w3id.org/vcf-core/vocab#hasSample",
+          "Less than 1 values on <file://fixture.vcf#samples>->vcfc:hasSample"
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "drop_value_item",
+      "representation": "expanded",
+      "vcfElement": "indexed values",
+      "expectedDetectedBy": "q09_predicate_census, q10_class_census",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#call/5/info/AC/value/1",
+          "[ sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:minInclusive Literal(\"0\", datatype=xsd:integer) ; sh:node vcfc:IntegerLiteralShape ; sh:path vcfc:valueIndex ]",
+          "https://w3id.org/vcf-core/vocab#valueIndex",
+          "Less than 1 values on <file://fixture.vcf#call/5/info/AC/value/1>->vcfc:valueIndex"
+        ],
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "file://fixture.vcf#call/5/info/AC/value/1",
+          "[ sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:itemValue ]",
+          "https://w3id.org/vcf-core/vocab#itemValue",
+          "Less than 1 values on <file://fixture.vcf#call/5/info/AC/value/1>->vcfc:itemValue"
+        ],
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf#call/5/info/AC/value/0",
+          "https://w3id.org/vcf-core/vocab#ValueItemCountShape",
+          "",
+          "A materialized field list must contain each source item exactly once."
+        ],
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf#call/5/info/AC/value/1",
+          "https://w3id.org/vcf-core/vocab#ValueItemCountShape",
+          "",
+          "A materialized field list must contain each source item exactly once."
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "drop_version_class",
+      "representation": "expanded",
+      "vcfElement": "VCF version",
+      "expectedDetectedBy": "q10_class_census",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "duplicate_field_definition",
+      "representation": "expanded",
+      "vcfElement": "field declarations",
+      "expectedDetectedBy": "preflight_duplicate_triples",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "BLOCKED_BY_PREFLIGHT",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "duplicate_record",
+      "representation": "expanded",
+      "vcfElement": "record",
+      "expectedDetectedBy": "q01/q02 record totals",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "duplicate_triple",
+      "representation": "expanded",
+      "vcfElement": "graph integrity",
+      "expectedDetectedBy": "preflight_duplicate_triples",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "BLOCKED_BY_PREFLIGHT",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "duplicate_whole_graph",
+      "representation": "expanded",
+      "vcfElement": "graph integrity",
+      "expectedDetectedBy": "preflight_duplicate_triples",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "BLOCKED_BY_PREFLIGHT",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "empty_literal",
+      "representation": "expanded",
+      "vcfElement": "graph integrity",
+      "expectedDetectedBy": "preflight_empty_values",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "BLOCKED_BY_PREFLIGHT",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "flip_genotype",
+      "representation": "expanded",
+      "vcfElement": "FORMAT/GT",
+      "expectedDetectedBy": "q05_sample_genotype_counts",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "flip_phasing_status",
+      "representation": "expanded",
+      "vcfElement": "genotype layer",
+      "expectedDetectedBy": "nothing yet",
+      "detected": true,
+      "detectedByShacl": true,
+      "status": "SHACL_VIOLATION",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf#sample/1/HG001/genotype",
+          "vcfr:PhasingStatusAgreementShape",
+          "",
+          "A genotype's phasing status must agree with its GT string: mixed if it holds both '|' and '/', phased if it holds only '|', unphased otherwise."
+        ]
+      ],
+      "knownUndetected": "Phasing is counted but not compared. q05 classifies genotypes from the raw GT string and normalizes '|' to '/', so it cannot see the difference; cross-checking vcfc:phasingStatus against the raw genotypeString would close it.",
+      "graphOptions": {}
+    },
+    {
+      "id": "introduce_blank_node",
+      "representation": "expanded",
+      "vcfElement": "graph integrity",
+      "expectedDetectedBy": "preflight_blank_nodes",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "BLOCKED_BY_PREFLIGHT",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "[ rdf:type prov:Entity, rdfs:Resource, vcfc:VCFRecord ; vcfc:chrom Literal(\"20\") ]",
+          "[ sh:datatype xsd:string ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:ref ; sh:pattern Literal(\"^[ACGTNacgtn]+$\") ]",
+          "https://w3id.org/vcf-core/vocab#ref",
+          "Less than 1 values on [ rdf:type prov:Entity, rdfs:Resource, vcfc:VCFRecord ; vcfc:chrom Literal(\"20\") ]->vcfc:ref"
+        ],
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "[ rdf:type prov:Entity, rdfs:Resource, vcfc:VCFRecord ; vcfc:chrom Literal(\"20\") ]",
+          "[ sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:minInclusive Literal(\"0\", datatype=xsd:integer) ; sh:node vcfc:IntegerLiteralShape ; sh:path vcfc:pos ]",
+          "https://w3id.org/vcf-core/vocab#pos",
+          "Less than 1 values on [ rdf:type prov:Entity, rdfs:Resource, vcfc:VCFRecord ; vcfc:chrom Literal(\"20\") ]->vcfc:pos"
+        ],
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "[ rdf:type prov:Entity, rdfs:Resource, vcfc:VCFRecord ; vcfc:chrom Literal(\"20\") ]",
+          "[ sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:minInclusive Literal(\"1\", datatype=xsd:integer) ; sh:node vcfc:IntegerLiteralShape ; sh:path vcfc:recordIndex ]",
+          "https://w3id.org/vcf-core/vocab#recordIndex",
+          "Less than 1 values on [ rdf:type prov:Entity, rdfs:Resource, vcfc:VCFRecord ; vcfc:chrom Literal(\"20\") ]->vcfc:recordIndex"
+        ],
+        [
+          "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "[ rdf:type prov:Entity, rdfs:Resource, vcfc:VCFRecord ; vcfc:chrom Literal(\"20\") ]",
+          "[ sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:or ( [ sh:datatype xsd:string ] [ sh:datatype vcfc:Null ] ) ; sh:path vcfc:alt ]",
+          "https://w3id.org/vcf-core/vocab#alt",
+          "Less than 1 values on [ rdf:type prov:Entity, rdfs:Resource, vcfc:VCFRecord ; vcfc:chrom Literal(\"20\") ]->vcfc:alt"
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "permute_pos",
+      "representation": "expanded",
+      "vcfElement": "record identity",
+      "expectedDetectedBy": "q11_record_digest",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf",
+          "https://w3id.org/vcf-core/vocab#VCFFileOrderingSparqlShape",
+          "",
+          "Record positions must be nondecreasing within a CHROM block."
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "permute_ref_alt",
+      "representation": "expanded",
+      "vcfElement": "record identity",
+      "expectedDetectedBy": "q11_record_digest",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf#record/1",
+          "https://w3id.org/vcf-core/vocab#AlleleRawAgreementShape",
+          "",
+          "REF/ALT components must agree with their raw columns and indices."
+        ],
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf#record/3",
+          "https://w3id.org/vcf-core/vocab#AlleleRawAgreementShape",
+          "",
+          "REF/ALT components must agree with their raw columns and indices."
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "plain_dot_literal",
+      "representation": "expanded",
+      "vcfElement": "missing-value policy",
+      "expectedDetectedBy": "preflight_missing_token_conformance (--strict-conformance)",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "retype_info_value",
+      "representation": "expanded",
+      "vcfElement": "INFO typing",
+      "expectedDetectedBy": "q09_predicate_census",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "retype_pos_as_string",
+      "representation": "expanded",
+      "vcfElement": "POS datatype",
+      "expectedDetectedBy": "preflight_position_datatype",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "BLOCKED_BY_PREFLIGHT",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent",
+          "file://fixture.vcf#record/1",
+          "[ sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:minInclusive Literal(\"0\", datatype=xsd:integer) ; sh:node vcfc:IntegerLiteralShape ; sh:path vcfc:pos ]",
+          "https://w3id.org/vcf-core/vocab#pos",
+          "Value is not >= Literal(\"0\", datatype=xsd:integer)"
+        ],
+        [
+          "http://www.w3.org/ns/shacl#NodeConstraintComponent",
+          "file://fixture.vcf#record/1",
+          "[ sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:minInclusive Literal(\"0\", datatype=xsd:integer) ; sh:node vcfc:IntegerLiteralShape ; sh:path vcfc:pos ]",
+          "https://w3id.org/vcf-core/vocab#pos",
+          "Value does not conform to Shape vcfc:IntegerLiteralShape. See details for more information."
+        ],
+        [
+          "http://www.w3.org/ns/shacl#OrConstraintComponent",
+          "Literal(\"100\")",
+          "https://w3id.org/vcf-core/vocab#IntegerLiteralShape",
+          "",
+          "Node Literal(\"100\") must conform to one or more shapes in [ sh:datatype xsd:integer ] , [ sh:datatype xsd:nonNegativeInteger ] , [ sh:datatype xsd:positiveInteger ] , [ sh:datatype xsd:nonPositiveInteger ] , [ sh:datatype xsd:negativeInteger ] , [ sh:datatype xsd:long ] , [ sh:datatype xsd:int ] , [ sh:datatype xsd:short ] , [ sh:datatype xsd:byte ] , [ sh:datatype xsd:unsignedLong ] , [ sh:datatype xsd:unsignedInt ] , [ sh:datatype xsd:unsignedShort ] , [ sh:datatype xsd:unsignedByte ]"
+        ],
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf",
+          "https://w3id.org/vcf-core/vocab#VCFFileOrderingSparqlShape",
+          "",
+          "Record positions must be nondecreasing within a CHROM block."
+        ],
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf#record/1",
+          "https://w3id.org/vcf-core/vocab#RecordContigBoundSparqlShape",
+          "",
+          "POS must not exceed the declared contig length plus one."
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "spurious_predicate",
+      "representation": "expanded",
+      "vcfElement": "graph completeness",
+      "expectedDetectedBy": "q09_predicate_census (extra row)",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "untype_header_line",
+      "representation": "expanded",
+      "vcfElement": "header line typing",
+      "expectedDetectedBy": "q10_class_census",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "whitespace_only_literal",
+      "representation": "expanded",
+      "vcfElement": "graph integrity",
+      "expectedDetectedBy": "preflight_empty_values",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "BLOCKED_BY_PREFLIGHT",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf",
+          "https://w3id.org/vcf-core/vocab#VCFFileOrderingSparqlShape",
+          "",
+          "Records for one CHROM must form a contiguous record-index block."
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    },
+    {
+      "id": "wrong_declaration_owner",
+      "representation": "expanded",
+      "vcfElement": "field declarations",
+      "expectedDetectedBy": "nothing yet",
+      "detected": true,
+      "detectedByShacl": true,
+      "status": "SHACL_VIOLATION",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "file://fixture.vcf#header/line/6",
+          "https://w3id.org/vcf-core/vocab#HeaderDeclarationAgreementShape",
+          "",
+          "Header attributes must agree with their parsed declaration properties."
+        ]
+      ],
+      "knownUndetected": "Field IDs are counted but not tied to their header line. q08 counts lines per '##' key and q09 counts fieldId triples, so swapping which line carries which ID changes neither.",
+      "graphOptions": {}
+    },
+    {
+      "id": "wrong_version_class",
+      "representation": "expanded",
+      "vcfElement": "VCF version",
+      "expectedDetectedBy": "q10_class_census",
+      "detected": true,
+      "detectedByShacl": false,
+      "status": "MISMATCH",
+      "shaclStatus": "FAIL",
+      "newShaclViolations": [
+        [
+          "http://www.w3.org/ns/shacl#HasValueConstraintComponent",
+          "file://fixture.vcf",
+          "[ sh:hasValue Literal(\"VCFv4.5\") ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:message Literal(\"VCF 4.5 conformance requires fileFormat VCFv4.5.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fileFormat ]",
+          "https://w3id.org/vcf-core/vocab#fileFormat",
+          "VCF 4.5 conformance requires fileFormat VCFv4.5."
+        ]
+      ],
+      "knownUndetected": null,
+      "graphOptions": {}
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "run_id": "20261201T134305",
+  "timestamp": "2026-12-01T13:43:05",
+  "stage": "validation",
+  "validation_id": "test-10k__hdt",
+  "vcf_path": "/home/ubuntu/vrdev-test/v334-ae/VCF-RDFizer/test/test_vcf_files/test-10k.vcf",
+  "rdf_path": "/home/ubuntu/vrdev-test/v334-ae/core_outputs/06_equivalence/encoding__space-optimized__expanded/out/test-10k/test-10k.hdt",
+  "rdf_format": "hdt",
+  "engine": "comunica",
+  "engines": [
+    "comunica",
+    "qlever",
+    "hdt",
+    "cottas"
+  ],
+  "strict_conformance": false,
+  "representation": "expanded",
+  "results_dir": "/home/ubuntu/vrdev-test/v334-ae/core_outputs/06_equivalence/encoding__space-optimized__expanded/out/run_metrics/test-10k__20261201T134305/reports/validation/test-10k__hdt",
+  "summary_path": "/home/ubuntu/vrdev-test/v334-ae/core_outputs/06_equivalence/encoding__space-optimized__expanded/out/run_metrics/test-10k__20261201T134305/reports/validation/test-10k__hdt/summary.json",
+  "engine_statuses": {
+    "comunica": "PASS",
+    "cottas": "PASS",
+    "hdt": "PASS",
+    "qlever": "PASS"
+  },
+  "engine_agreement": true,
+  "benchmark": {
+    "engineQuerySeconds": {
+      "comunica": 78.37858434114605,
+      "cottas": 613.0819709990174,
+      "hdt": 103.00600208900869,
+      "qlever": 5.907276305370033
+    },
+    "engineSetupSeconds": {
+      "comunica": 10.223041942343116,
+      "cottas": 35.15667150821537,
+      "hdt": 6.064545823261142,
+      "qlever": 1.9637431325390935
+    },
+    "oracleSeconds": 0.7012324752286077
+  },
+  "benchmark_csv_path": "/home/ubuntu/vrdev-test/v334-ae/core_outputs/06_equivalence/encoding__space-optimized__expanded/out/run_metrics/test-10k__20261201T134305/reports/validation/test-10k__hdt/benchmark.csv",
+  "input_rdf_size_bytes": 6029849,
+  "exit_code": 0,
+  "status": "PASS",
+  "timing": {
+    "wall_seconds": 1037.7935327775776,
+    "user_seconds": 509.52,
+    "sys_seconds": 8.91,
+    "max_rss_kb": 2165024
+  },
+  "temporary_rdf": {
+    "decompressed_inside_container": true,
+    "persisted_on_host": false,
+    "cleanup_confirmed_by_runner": true
+  }
+}

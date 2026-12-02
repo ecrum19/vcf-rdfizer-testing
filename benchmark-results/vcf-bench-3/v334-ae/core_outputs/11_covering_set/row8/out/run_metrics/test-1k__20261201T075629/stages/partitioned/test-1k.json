@@ -1,0 +1,369 @@
+{
+  "runtime_environment": "docker-volume",
+  "source_rdf_path": "/home/ubuntu/vrdev-test/v334-ae/core_outputs/11_covering_set/row8/out/test-1k/test-1k.nt",
+  "output_name": "test-1k",
+  "container_result": {
+    "exit_code": 0,
+    "methods": {
+      "hdt": {
+        "exit_code": 0,
+        "wall_seconds": 0.15203294903039932,
+        "user_seconds": null,
+        "sys_seconds": null,
+        "max_rss_kb": 255084,
+        "output_path": "/home/ubuntu/vrdev-test/v334-ae/core_outputs/11_covering_set/row8/out/test-1k/test-1k.hdt",
+        "output_size_bytes": 290122,
+        "source": "partitioned_generated",
+        "details": {
+          "source_file_count": 1,
+          "source_paths": [
+            "/home/ubuntu/vrdev-test/v334-ae/core_outputs/11_covering_set/row8/out/test-1k/test-1k.nt"
+          ],
+          "chunk_count": 1,
+          "chunk_input_bytes": 4725020,
+          "record_count": 39700,
+          "target_chunk_bytes": 536870912,
+          "min_chunk_bytes": 134217728,
+          "max_chunk_bytes": 1073741824,
+          "chunk_stream_seconds": 0.023483939468860626,
+          "chunks": [
+            {
+              "chunk_id": 0,
+              "path": "chunk-00000.nt",
+              "start_record": 0,
+              "end_record": 39700,
+              "start_uncompressed_byte": 0,
+              "end_uncompressed_byte": 4725020,
+              "record_count": 39700,
+              "payload_bytes": 4725020,
+              "write_seconds": 0.023290757089853287
+            }
+          ],
+          "merge_rounds": 0,
+          "index_path": "/home/ubuntu/vrdev-test/v334-ae/core_outputs/11_covering_set/row8/out/test-1k/test-1k.hdt.index.v1-1",
+          "index_size_bytes": 162569,
+          "index_status": "ready",
+          "index_warning": null,
+          "validation": {
+            "valid": true,
+            "source_triples": 39700,
+            "decoded_triples": 39700,
+            "expected_triples": 39700,
+            "count_match": true,
+            "validator": "hdt2rdf",
+            "timing": {
+              "wall_seconds": 0.10912600997835398,
+              "user_seconds": null,
+              "sys_seconds": null,
+              "max_rss_kb": 255084
+            }
+          },
+          "workspace": "docker-volume",
+          "workspace_cleanup": "removed"
+        }
+      },
+      "cottas": {
+        "exit_code": 0,
+        "wall_seconds": 2.8677938105538487,
+        "user_seconds": null,
+        "sys_seconds": null,
+        "max_rss_kb": 255084,
+        "output_path": "/home/ubuntu/vrdev-test/v334-ae/core_outputs/11_covering_set/row8/out/test-1k/test-1k.cottas",
+        "output_size_bytes": 73203,
+        "source": "partitioned_generated",
+        "details": {
+          "source_file_count": 1,
+          "source_paths": [
+            "/home/ubuntu/vrdev-test/v334-ae/core_outputs/11_covering_set/row8/out/test-1k/test-1k.nt"
+          ],
+          "chunk_count": 1,
+          "chunk_input_bytes": 4725020,
+          "record_count": 39700,
+          "target_chunk_bytes": 536870912,
+          "min_chunk_bytes": 134217728,
+          "max_chunk_bytes": 1073741824,
+          "chunk_stream_seconds": 0.023483939468860626,
+          "chunks": [
+            {
+              "chunk_id": 0,
+              "path": "chunk-00000.nt",
+              "start_record": 0,
+              "end_record": 39700,
+              "start_uncompressed_byte": 0,
+              "end_uncompressed_byte": 4725020,
+              "record_count": 39700,
+              "payload_bytes": 4725020,
+              "write_seconds": 0.023290757089853287
+            }
+          ],
+          "merge_rounds": 0,
+          "merge_strategy": "pyarrow_streaming_k_way",
+          "merge_batch_rows": "2048",
+          "index": "spo",
+          "indexes": {
+            "spo": {
+              "output_path": "/home/ubuntu/vrdev-test/v334-ae/core_outputs/11_covering_set/row8/out/test-1k/test-1k.cottas",
+              "output_size_bytes": 73203,
+              "validation": {
+                "valid": true,
+                "source_triples": 39700,
+                "decoded_triples": 39700,
+                "expected_triples": 39700,
+                "count_match": true,
+                "validator": "cottas_tool.decompress",
+                "timing": {
+                  "wall_seconds": 1.0532870199531317,
+                  "user_seconds": null,
+                  "sys_seconds": null,
+                  "max_rss_kb": 255084
+                }
+              }
+            }
+          },
+          "validation": {
+            "valid": true,
+            "source_triples": 39700,
+            "decoded_triples": 39700,
+            "expected_triples": 39700,
+            "count_match": true,
+            "validator": "cottas_tool.decompress",
+            "timing": {
+              "wall_seconds": 1.0532870199531317,
+              "user_seconds": null,
+              "sys_seconds": null,
+              "max_rss_kb": 255084
+            }
+          },
+          "workspace": "docker-volume",
+          "workspace_cleanup": "removed"
+        }
+      },
+      "hdt_gzip": {
+        "stage_name": "hdt-gzip",
+        "exit_code": 0,
+        "wall_seconds": 0.004982947371900082,
+        "output_path": "/home/ubuntu/vrdev-test/v334-ae/core_outputs/11_covering_set/row8/out/test-1k/test-1k.hdt.gz",
+        "output_size_bytes": 40662,
+        "workspace_tree_bytes_before": 0,
+        "workspace_tree_bytes_after": 0,
+        "workspace_free_bytes_after": 127873003520,
+        "workspace_total_bytes": 203053957120,
+        "workspace_free_bytes_before": 127873044480,
+        "user_seconds": null,
+        "sys_seconds": null,
+        "max_rss_kb": 255084,
+        "max_rss_source": "rusage_children_highwater",
+        "details": {
+          "workspace": "docker-volume",
+          "workspace_cleanup": "removed"
+        }
+      },
+      "cottas_gzip": {
+        "stage_name": "cottas-gzip-spo",
+        "exit_code": 0,
+        "wall_seconds": 0.004346965812146664,
+        "output_path": "/home/ubuntu/vrdev-test/v334-ae/core_outputs/11_covering_set/row8/out/test-1k/test-1k.cottas.gz",
+        "output_size_bytes": 68673,
+        "workspace_tree_bytes_before": 0,
+        "workspace_tree_bytes_after": 0,
+        "workspace_free_bytes_after": 127872933888,
+        "workspace_total_bytes": 203053957120,
+        "workspace_free_bytes_before": 127873003520,
+        "user_seconds": null,
+        "sys_seconds": null,
+        "max_rss_kb": 255084,
+        "max_rss_source": "rusage_children_highwater",
+        "details": {
+          "index": "spo",
+          "indexes": {
+            "spo": {
+              "stage_name": "cottas-gzip-spo",
+              "exit_code": 0,
+              "wall_seconds": 0.004346965812146664,
+              "output_path": "/home/ubuntu/vrdev-test/v334-ae/core_outputs/11_covering_set/row8/out/test-1k/test-1k.cottas.gz",
+              "output_size_bytes": 68673,
+              "workspace_tree_bytes_before": 0,
+              "workspace_tree_bytes_after": 0,
+              "workspace_free_bytes_after": 127872933888,
+              "workspace_total_bytes": 203053957120,
+              "workspace_free_bytes_before": 127873003520,
+              "user_seconds": null,
+              "sys_seconds": null,
+              "max_rss_kb": 255084,
+              "max_rss_source": "rusage_children_highwater"
+            }
+          },
+          "workspace": "docker-volume",
+          "workspace_cleanup": "removed"
+        }
+      }
+    },
+    "stages": [
+      {
+        "name": "hdt-build-00000",
+        "stage_name": "hdt-build-00000",
+        "exit_code": 0,
+        "wall_seconds": 0.12083570752292871,
+        "output_path": "/work/chunk-00000.hdt",
+        "output_size_bytes": 290122,
+        "workspace_tree_bytes_before": 4725020,
+        "workspace_tree_bytes_after": 5015142,
+        "workspace_free_bytes_after": 127868559360,
+        "workspace_total_bytes": 203053957120,
+        "workspace_free_bytes_before": 127868850176,
+        "user_seconds": null,
+        "sys_seconds": null,
+        "max_rss_kb": 19396,
+        "max_rss_source": "rusage_children_highwater"
+      },
+      {
+        "name": "cottas-build-00000",
+        "stage_name": "cottas-build-00000",
+        "exit_code": 0,
+        "wall_seconds": 2.8677938105538487,
+        "output_path": "/work/chunk-00000.cottas",
+        "output_size_bytes": 73203,
+        "workspace_tree_bytes_before": 5015142,
+        "workspace_tree_bytes_after": 5088345,
+        "workspace_free_bytes_after": 127868485632,
+        "workspace_total_bytes": 203053957120,
+        "workspace_free_bytes_before": 127868559360,
+        "user_seconds": null,
+        "sys_seconds": null,
+        "max_rss_kb": 255084,
+        "max_rss_source": "rusage_children_highwater"
+      },
+      {
+        "name": "hdt-index",
+        "stage_name": "hdt-index",
+        "exit_code": 0,
+        "wall_seconds": 0.031197241507470608,
+        "output_path": "/data/out/test-1k.hdt.index.v1-1",
+        "output_size_bytes": 162569,
+        "workspace_tree_bytes_before": 73203,
+        "workspace_tree_bytes_after": 73203,
+        "workspace_free_bytes_after": 127873044480,
+        "workspace_total_bytes": 203053957120,
+        "workspace_free_bytes_before": 127873212416,
+        "user_seconds": null,
+        "sys_seconds": null,
+        "max_rss_kb": 255084,
+        "max_rss_source": "rusage_children_highwater"
+      },
+      {
+        "name": "hdt-validate",
+        "stage_name": "hdt-validate",
+        "exit_code": 0,
+        "wall_seconds": 0.10912600997835398,
+        "output_path": "/work/.hdt-validate.validation.json",
+        "output_size_bytes": 153,
+        "workspace_tree_bytes_before": 73203,
+        "workspace_tree_bytes_after": 73356,
+        "workspace_free_bytes_after": 127873040384,
+        "workspace_total_bytes": 203053957120,
+        "workspace_free_bytes_before": 127873044480,
+        "user_seconds": null,
+        "sys_seconds": null,
+        "max_rss_kb": 255084,
+        "max_rss_source": "rusage_children_highwater"
+      },
+      {
+        "name": "cottas-validate",
+        "stage_name": "cottas-validate",
+        "exit_code": 0,
+        "wall_seconds": 1.0532870199531317,
+        "output_path": "/work/.cottas-validate.validation.json",
+        "output_size_bytes": 168,
+        "workspace_tree_bytes_before": 0,
+        "workspace_tree_bytes_after": 168,
+        "workspace_free_bytes_after": 127873040384,
+        "workspace_total_bytes": 203053957120,
+        "workspace_free_bytes_before": 127873044480,
+        "user_seconds": null,
+        "sys_seconds": null,
+        "max_rss_kb": 255084,
+        "max_rss_source": "rusage_children_highwater"
+      },
+      {
+        "name": "hdt-gzip",
+        "stage_name": "hdt-gzip",
+        "exit_code": 0,
+        "wall_seconds": 0.004982947371900082,
+        "output_path": "/data/out/test-1k.hdt.gz",
+        "output_size_bytes": 40662,
+        "workspace_tree_bytes_before": 0,
+        "workspace_tree_bytes_after": 0,
+        "workspace_free_bytes_after": 127873003520,
+        "workspace_total_bytes": 203053957120,
+        "workspace_free_bytes_before": 127873044480,
+        "user_seconds": null,
+        "sys_seconds": null,
+        "max_rss_kb": 255084,
+        "max_rss_source": "rusage_children_highwater"
+      },
+      {
+        "name": "cottas-gzip-spo",
+        "stage_name": "cottas-gzip-spo",
+        "exit_code": 0,
+        "wall_seconds": 0.004346965812146664,
+        "output_path": "/data/out/test-1k.cottas.gz",
+        "output_size_bytes": 68673,
+        "workspace_tree_bytes_before": 0,
+        "workspace_tree_bytes_after": 0,
+        "workspace_free_bytes_after": 127872933888,
+        "workspace_total_bytes": 203053957120,
+        "workspace_free_bytes_before": 127873003520,
+        "user_seconds": null,
+        "sys_seconds": null,
+        "max_rss_kb": 255084,
+        "max_rss_source": "rusage_children_highwater"
+      }
+    ],
+    "index_warnings": [],
+    "build_profile": {
+      "chunk_stream_seconds": 0.023483939468860626,
+      "chunk_count": 1,
+      "chunk_input_bytes": 4725020,
+      "by_stage_kind": {
+        "hdt-chunk-build": {
+          "stage_count": 1,
+          "wall_seconds": 0.12083570752292871,
+          "max_rss_kb": 19396
+        },
+        "cottas-chunk-build": {
+          "stage_count": 1,
+          "wall_seconds": 2.8677938105538487,
+          "max_rss_kb": 255084
+        },
+        "hdt-index": {
+          "stage_count": 1,
+          "wall_seconds": 0.031197241507470608,
+          "max_rss_kb": 255084
+        },
+        "hdt-validate": {
+          "stage_count": 1,
+          "wall_seconds": 0.10912600997835398,
+          "max_rss_kb": 255084
+        },
+        "cottas-validate": {
+          "stage_count": 1,
+          "wall_seconds": 1.0532870199531317,
+          "max_rss_kb": 255084
+        },
+        "hdt-gzip": {
+          "stage_count": 1,
+          "wall_seconds": 0.004982947371900082,
+          "max_rss_kb": 255084
+        },
+        "cottas-gzip-spo": {
+          "stage_count": 1,
+          "wall_seconds": 0.004346965812146664,
+          "max_rss_kb": 255084
+        }
+      },
+      "merge_rounds": {},
+      "peak_volume_workspace_bytes": 5088345,
+      "max_rss_kb": 255084
+    }
+  }
+}

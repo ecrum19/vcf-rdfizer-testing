@@ -32,7 +32,7 @@ Each question gets one of these outcomes:
 The script refuses to run when a question in scope has neither a query nor a recorded reason, so a
 missing port cannot be reported as a missing capability.
 
-**Why Q01–Q08 only.** The validator asks 13 questions. Q09 and Q10 count the VCF Core predicates
+**Why Q01–Q08 only.** The validator asks 13 questions. Q09 and Q10 count the *vcfcv* predicates
 and classes, and Q11–Q13 hash VCF-RDFizer's own record IRIs into their digests. None of the five has
 a counterpart in another vocabulary. Q01–Q08 ask about the VCF's content: record density, variant
 shape, Ti/Tv, FILTER values, genotype classes, AC/AN from genotypes, file metadata, and header lines.
@@ -62,6 +62,18 @@ packages taken from `snapshot.debian.org` at a fixed date, and every upstream ar
 against the checksum in [`pins.env`](pins.env). Results land in
 `$BM_RESULTS/18_converter_comparison/`, one cell per conversion and per comparison, recorded like
 every other experiment (`bench.json`, command line, logs).
+
+The BioInterchange follow-up (missing values and the HG005 header) uses the images this builds:
+
+```bash
+benchmarks/converters/bi_followup.sh <HG005_GRCh38_r100000.vcf> <out-dir>
+```
+
+It converts the HG005 header with the first record and reports any line that is not valid JSON.
+It also runs three VCFs with missing values through BioInterchange's four steps (convert, JSON-LD
+to N-Triples, riot, compare Q1–Q8): the core benchmark's `awkward_half_and_haploid_calls` and
+`awkward_missing_values`, and [`fixtures/bi_partly_missing_genotypes.vcf`](fixtures/bi_partly_missing_genotypes.vcf).
+The archived run is `benchmark-results/vcf-bench-1/18_converter_comparison-bi-followup`.
 
 ## Converters
 
@@ -165,7 +177,9 @@ comparison then shows whether it costs anything on these inputs.
   - FILTER is an ordered list, with PASS as the empty list.
   - Genotypes are letter strings (`AB`), with hom-ref calls kept.
 - **Conflations:**
-  - A missing allele `.` is written as REF, so MISSING reads as HOM_REF or HET.
+  - A missing allele `.` is written as REF in some calls (`0/.` becomes `AA`) and drops the call's
+    genotype and DP in others (`./1`, `./.`), so MISSING reads as HOM_REF, HET or NO_GT_FIELD.
+    `bi_followup.sh` reproduces this. Its archived run is `benchmark-results/vcf-bench-1/18_converter_comparison-bi-followup`.
   - `*` is written as `""`, and the port restores it.
   - `##fileformat` loses its `VCFv` prefix, and the port restores it.
   - INFO and ALT definitions share one property and are told apart by whether they have a type.

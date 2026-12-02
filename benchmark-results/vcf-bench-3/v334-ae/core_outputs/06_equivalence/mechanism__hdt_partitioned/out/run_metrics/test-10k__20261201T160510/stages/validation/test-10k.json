@@ -1,0 +1,57 @@
+{
+  "run_id": "20261201T160510",
+  "timestamp": "2026-12-01T16:05:10",
+  "stage": "validation",
+  "validation_id": "test-10k",
+  "vcf_path": "/home/ubuntu/vrdev-test/v334-ae/VCF-RDFizer/test/test_vcf_files/test-10k.vcf",
+  "rdf_path": "/home/ubuntu/vrdev-test/v334-ae/core_outputs/06_equivalence/mechanism__hdt_partitioned/out/test-10k/test-10k.nt",
+  "rdf_format": "nt",
+  "engine": "comunica",
+  "engines": [
+    "comunica",
+    "qlever",
+    "hdt",
+    "cottas"
+  ],
+  "strict_conformance": false,
+  "representation": "expanded",
+  "results_dir": "/home/ubuntu/vrdev-test/v334-ae/core_outputs/06_equivalence/mechanism__hdt_partitioned/out/run_metrics/test-10k__20261201T160510/reports/validation/test-10k",
+  "summary_path": "/home/ubuntu/vrdev-test/v334-ae/core_outputs/06_equivalence/mechanism__hdt_partitioned/out/run_metrics/test-10k__20261201T160510/reports/validation/test-10k/summary.json",
+  "engine_statuses": {
+    "comunica": "PASS",
+    "cottas": "PASS",
+    "hdt": "PASS",
+    "qlever": "PASS"
+  },
+  "engine_agreement": true,
+  "benchmark": {
+    "engineQuerySeconds": {
+      "comunica": 79.52936269622296,
+      "cottas": 624.0031309965998,
+      "hdt": 103.64935228880495,
+      "qlever": 5.870543324388564
+    },
+    "engineSetupSeconds": {
+      "comunica": 9.9319157153368,
+      "cottas": 36.408470935188234,
+      "hdt": 10.675478035584092,
+      "qlever": 2.0372409438714385
+    },
+    "oracleSeconds": 0.7167707122862339
+  },
+  "benchmark_csv_path": "/home/ubuntu/vrdev-test/v334-ae/core_outputs/06_equivalence/mechanism__hdt_partitioned/out/run_metrics/test-10k__20261201T160510/reports/validation/test-10k/benchmark.csv",
+  "input_rdf_size_bytes": 122644300,
+  "exit_code": 0,
+  "status": "PASS",
+  "timing": {
+    "wall_seconds": 1053.5496306624264,
+    "user_seconds": 528.15,
+    "sys_seconds": 9.29,
+    "max_rss_kb": 2166488
+  },
+  "temporary_rdf": {
+    "decompressed_inside_container": false,
+    "persisted_on_host": false,
+    "cleanup_confirmed_by_runner": true
+  }
+}
