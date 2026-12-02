@@ -70,7 +70,6 @@ CORE_RERUNS = CORE_RUN / "core_rerun09"
 CORE_RERUN_REASON = ("the Comunica endpoint crashed on the runner's readiness probe during a preflight "
                      "query, before the answers were compared")
 VCF_CORE_SHAPES = ("https://w3id.org/vcf-core/vocab#", "vcfc:")
-NATIVE_ENGINES = ("hdt", "cottas")
 ACMG = ROOT / "benchmarks" / "use_case" / "acmg"
 REPO_URL = "https://github.com/ecrum19/vcf-rdfizer-testing"
 
