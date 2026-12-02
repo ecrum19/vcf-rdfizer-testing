@@ -1,0 +1,260 @@
+{
+  "tool": "biointerchange",
+  "vcf": {
+    "path": "/home/ubuntu/vrdev-test/bi-followup/run1/fixtures/bi_partly_missing_genotypes/input.vcf",
+    "sha256": "c2d1dd8670f138274ba116b6b74b420b35c76e57ad939c4a8af8649b9e9705a8",
+    "records": 5,
+    "samples": 2
+  },
+  "graph": {
+    "path": "/home/ubuntu/vrdev-test/bi-followup/run1/fixtures/bi_partly_missing_genotypes/norm.nt",
+    "sha256": "3605f8e22e4bd358ab2bb516b277178d79b649b83bbb6d5d38f8d2b535834425",
+    "triples": 172,
+    "triplesPerRecord": 34.4
+  },
+  "oracleSeconds": 0.004080912098288536,
+  "engine": {
+    "engine": "qlever",
+    "setupSeconds": 0.11366623640060425,
+    "version": "/opt/qlever/bin/qlever-server: error while loading shared libraries: libjemalloc.so.2: cannot open shared object file: No such file or directory",
+    "mode": "on-disk index served over HTTP",
+    "indexDirectory": "/home/ubuntu/vrdev-test/bi-followup/run1/fixtures/bi_partly_missing_genotypes/scratch/qlever-index",
+    "indexBuildSeconds": 0.08823812007904053,
+    "memoryLimitGb": 8,
+    "port": 7019,
+    "commands": {
+      "index": [
+        "/opt/qlever/bin/qlever-index",
+        "-i",
+        "/home/ubuntu/vrdev-test/bi-followup/run1/fixtures/bi_partly_missing_genotypes/scratch/qlever-index/vcf-rdfizer",
+        "-f",
+        "/home/ubuntu/vrdev-test/bi-followup/run1/fixtures/bi_partly_missing_genotypes/scratch/graph.nt",
+        "-F",
+        "nt",
+        "-m",
+        "8G"
+      ],
+      "server": [
+        "/opt/qlever/bin/qlever-server",
+        "-i",
+        "/home/ubuntu/vrdev-test/bi-followup/run1/fixtures/bi_partly_missing_genotypes/scratch/qlever-index/vcf-rdfizer",
+        "-p",
+        "7019",
+        "-m",
+        "8G",
+        "-s",
+        "3600s"
+      ]
+    },
+    "buildStatus": "QLever binaries linked cleanly at image build time."
+  },
+  "questions": {
+    "q01_record_density_1mb": {
+      "query": "q01_record_density_1mb.rq",
+      "querySha256": "7129bd94774817023db4474f35f54a1284c22853412ed779d28c6becefbbee60",
+      "renderedSha256": "7129bd94774817023db4474f35f54a1284c22853412ed779d28c6becefbbee60",
+      "wallSeconds": 0.009147733449935913,
+      "status": "MISMATCH",
+      "missingRows": 0,
+      "extraRows": 0,
+      "differingRows": 1,
+      "examples": {
+        "differingRows": [
+          {
+            "expected": {
+              "chrom": "20",
+              "windowIndex": 0,
+              "recordCount": 5
+            },
+            "actual": {
+              "chrom": "20",
+              "windowIndex": 0,
+              "recordCount": 4
+            }
+          }
+        ]
+      }
+    },
+    "q02_variant_shape_counts": {
+      "query": "q02_variant_shape_counts.rq",
+      "querySha256": "8c70c5d95a0d30088e74c170a44a61c071cfb0cbbbdc8f63ff065737805292c5",
+      "renderedSha256": "8c70c5d95a0d30088e74c170a44a61c071cfb0cbbbdc8f63ff065737805292c5",
+      "wallSeconds": 0.019185012206435204,
+      "status": "MISMATCH",
+      "missingRows": 0,
+      "extraRows": 0,
+      "differingRows": 1,
+      "examples": {
+        "differingRows": [
+          {
+            "expected": {
+              "variantClass": "SNV",
+              "recordCount": 5
+            },
+            "actual": {
+              "variantClass": "SNV",
+              "recordCount": 4
+            }
+          }
+        ]
+      }
+    },
+    "q03_titv": {
+      "query": "q03_titv.rq",
+      "querySha256": "f6a422fb11f8246bed370d60e1edd000f218742e7531958bb00891b202e8bd31",
+      "renderedSha256": "f6a422fb11f8246bed370d60e1edd000f218742e7531958bb00891b202e8bd31",
+      "wallSeconds": 0.016449764370918274,
+      "status": "MISMATCH",
+      "expected": {
+        "biallelicSnvCount": 5,
+        "transitionCount": 5,
+        "transversionCount": 0
+      },
+      "actual": {
+        "biallelicSnvCount": 4,
+        "transitionCount": 4,
+        "transversionCount": 0
+      }
+    },
+    "q04_filter_distribution": {
+      "query": "q04_filter_distribution.rq",
+      "querySha256": "75562f6cd7de629e876fb55e44abf09f947744568f0fa4754241b6c7a1ed1e3c",
+      "renderedSha256": "75562f6cd7de629e876fb55e44abf09f947744568f0fa4754241b6c7a1ed1e3c",
+      "wallSeconds": 0.022814016789197922,
+      "status": "MISMATCH",
+      "missingRows": 0,
+      "extraRows": 0,
+      "differingRows": 1,
+      "examples": {
+        "differingRows": [
+          {
+            "expected": {
+              "filterStatus": "PASS",
+              "filterLexical": "PASS",
+              "recordCount": 5
+            },
+            "actual": {
+              "filterStatus": "PASS",
+              "filterLexical": "PASS",
+              "recordCount": 4
+            }
+          }
+        ]
+      }
+    },
+    "q05_sample_genotype_counts": {
+      "query": "q05_sample_genotype_counts.rq",
+      "querySha256": "2fcd1ff8b05f35a46db3ac08767ddf6c632117f7c7f979aa303cf3739922bb07",
+      "renderedSha256": "2fcd1ff8b05f35a46db3ac08767ddf6c632117f7c7f979aa303cf3739922bb07",
+      "wallSeconds": 0.013953922316432,
+      "status": "MISMATCH",
+      "missingRows": 3,
+      "extraRows": 2,
+      "differingRows": 1,
+      "examples": {
+        "missingRows": [
+          {
+            "sampleId": "S1",
+            "genotypeClass": "MISSING",
+            "callCount": 3
+          },
+          {
+            "sampleId": "S2",
+            "genotypeClass": "HOM_REF",
+            "callCount": 1
+          },
+          {
+            "sampleId": "S2",
+            "genotypeClass": "MISSING",
+            "callCount": 2
+          }
+        ],
+        "extraRows": [
+          {
+            "sampleId": "S1",
+            "genotypeClass": "HOM_REF",
+            "callCount": 1
+          },
+          {
+            "sampleId": "S2",
+            "genotypeClass": "NO_GT_FIELD",
+            "callCount": 2
+          }
+        ],
+        "differingRows": [
+          {
+            "expected": {
+              "sampleId": "S1",
+              "genotypeClass": "HET",
+              "callCount": 2
+            },
+            "actual": {
+              "sampleId": "S1",
+              "genotypeClass": "HET",
+              "callCount": 3
+            }
+          }
+        ]
+      }
+    },
+    "q06_ac_an_distribution": {
+      "query": "q06_ac_an_distribution.rq",
+      "querySha256": "6f3affbeabc7e418dcee3d35ecf07fdfd903ad1dd49996210ea2f51f3834fa5b",
+      "renderedSha256": "6f3affbeabc7e418dcee3d35ecf07fdfd903ad1dd49996210ea2f51f3834fa5b",
+      "wallSeconds": 0.023998113349080086,
+      "status": "MISMATCH",
+      "missingRows": 2,
+      "extraRows": 1,
+      "differingRows": 0,
+      "examples": {
+        "missingRows": [
+          {
+            "an": 2,
+            "ac": 2,
+            "siteCount": 1
+          },
+          {
+            "an": 4,
+            "ac": 1,
+            "siteCount": 1
+          }
+        ],
+        "extraRows": [
+          {
+            "an": 4,
+            "ac": 2,
+            "siteCount": 2
+          }
+        ]
+      }
+    },
+    "q07_file_metadata": {
+      "query": "q07_file_metadata.rq",
+      "querySha256": "a1e7eb511e89656ebada7459639683316088c3361f851579ab33437756f7d281",
+      "renderedSha256": "a1e7eb511e89656ebada7459639683316088c3361f851579ab33437756f7d281",
+      "wallSeconds": 0.008519692346453667,
+      "status": "PASS",
+      "expected": {
+        "fileFormat": "VCFv4.2",
+        "referenceGenome": "(absent)",
+        "sourceSoftware": "(absent)"
+      },
+      "actual": {
+        "fileFormat": "VCFv4.2",
+        "referenceGenome": "(absent)",
+        "sourceSoftware": "(absent)"
+      }
+    },
+    "q08_header_line_census": {
+      "query": "q08_header_line_census.rq",
+      "querySha256": "c5ac435022c6c4d913b129a9dfd55dafa522508a12acf46c80fb1a027fc67625",
+      "renderedSha256": "c5ac435022c6c4d913b129a9dfd55dafa522508a12acf46c80fb1a027fc67625",
+      "wallSeconds": 0.06344988942146301,
+      "status": "PASS",
+      "missingRows": 0,
+      "extraRows": 0,
+      "differingRows": 0,
+      "examples": {}
+    }
+  }
+}

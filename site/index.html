@@ -54,7 +54,9 @@
           Five evidence groups, A–E, match the paper and its validation figure. They distinguish what is checked;
           their counts measure different properties and are not pooled. A and B draw on the core benchmark;
           C, D and E are additional experiments. All five were rerun with VCF-RDFizer <span data-fill="rq1Version"></span>,
-          and every check reproduced its earlier result. The native Comunica cells of D come from the <span data-fill="nativeVersion"></span> rerun.
+          including D's native Comunica cells, and every check reproduced its earlier result, except that native Comunica-HDT
+          now answers one more question. D's QLever runs on the complete HG005 VCF ran with both <span data-fill="completeGraphVersions"></span>,
+          and gave the same answers.<span id="coreVersionNote"></span>
         </p>
         <h3 class="subhead" id="rq1-core-validation" data-fill="fidelityA"></h3>
         <p>
@@ -76,7 +78,7 @@
         <p>QLever answers are compared with source-derived answers on larger HG005 graphs.
           Each question below must agree in every recorded replicate. These retrieval runs measure query agreement and time alone,
           so they omit preflight checks and SHACL and their archive status is <code>TIMING_ONLY</code>, even when all answers agree.
-          The full SHACL profile's SPARQL constraints were run on the complete HG005 VCF separately (E).</p>
+          The SHACL-SPARQL constraints of the full SHACL profile were run on the complete HG005 VCF separately (E).</p>
         <div class="table-wrap" id="largeGraphTable"></div>
         <p>
           These are the same <span data-fill="questions"></span> questions (<span data-fill="qRange"></span>),
@@ -92,15 +94,15 @@
         <h3 class="subhead" id="rq1-faults" data-fill="fidelityE"></h3>
         <p><span data-fill="faults"></span> deliberate faults are injected, one at a time, into otherwise correct
           expanded and condensed RDF graphs, with the <span data-fill="shaclVersion"></span> validator. The comparison tests queries alone, queries with default SHACL shapes,
-          with VCF Core's full profile, and with the full profile, which adds VCF-RDFizer's four agreement constraints.
+          with all <a href="https://ecrum19.github.io/vcf-core-vocabulary/"><em>vcfcv</em></a> shapes, and with the full SHACL profile, which adds VCF-RDFizer's four agreement constraints to all <em>vcfcv</em> shapes.
           A shape detects a fault only when it reports a violation that the uncorrupted control graph does not.
-          The full profile ran in pyshacl (<span data-fill="shaclPyshaclMinutes"></span> min) and on QLever
+          The full SHACL profile ran in pyshacl (<span data-fill="shaclPyshaclMinutes"></span> min) and on QLever
           (<span data-fill="shaclQleverMinutes"></span> min) with the same detections.</p>
         <p>On the complete HG005 VCF (<span data-fill="completeShaclTriples"></span> triples), all
-          <span data-fill="completeShaclConstraints"></span> SPARQL constraints of the full profile ran on QLever with no violations:
+          <span data-fill="completeShaclConstraints"></span> SHACL-SPARQL constraints of the full SHACL profile ran on QLever with no violations:
           <span data-fill="completeShaclIndexMinutes"></span> min to build the index and
           <span data-fill="completeShaclQueryMinutes"></span> min for the queries, at a peak of
-          <span data-fill="completeShaclPeakGb"></span> GB. The resource-local shapes were not run at that size.</p>
+          <span data-fill="completeShaclPeakGb"></span> GB. The default SHACL shapes were not run at that size.</p>
         <div class="chart-grid">
           <div class="chart-card wide" id="rq1-mutation-scores" data-chart="mutationScores"></div>
           <div class="chart-card wide" id="rq1-mutation-classes" data-chart="mutationClasses"></div>
@@ -119,9 +121,9 @@
             A, C and D establish agreement for the summaries the queries cover, not biological correctness or
             identity of every triple. B separately checks artifact decoding. In E, queries miss
             <span data-fill="faultsMissed"></span> faults across <span data-fill="faultClasses"></span> mutation classes.
-            Default shapes detect none of those faults. VCF Core's full profile detects <span data-fill="faultsVcfCore"></span>,
+            Default SHACL shapes detect none of those faults. All <em>vcfcv</em> shapes together detect <span data-fill="faultsVcfCore"></span>,
             and VCF-RDFizer's four agreement constraints detect the other <span data-fill="faultsAgreement"></span>.
-            The full profile's SPARQL constraints also validated the complete HG005 VCF.
+            The SHACL-SPARQL constraints of the full SHACL profile also validated the complete HG005 VCF.
           </p>
           <p class="source" id="fidelitySource"></p>
         </aside>
@@ -211,6 +213,7 @@
         </p>
         <div class="chart-grid">
           <div class="chart-card wide" id="rq3-converters" data-chart="converters"></div>
+          <div class="chart-card wide" id="rq3-biointerchange" data-chart="bioInterchange"></div>
         </div>
 
         <h3 class="rq-sub" id="rq3-conversion">Conversion cost</h3>
@@ -310,7 +313,7 @@
           <li>The core benchmark ran the published image <code><span data-fill="campaignImage"></span></code> on <span data-fill="campaignHosts"></span> hosts with identical hardware (below).</li>
           <li>The large-graph builds and retrieval and the index-storage measurements ran on a third host, vcf-bench-3, with the same CPU model and core count and an older kernel (below). Its harness wrote no environment record, so its details were read from the host after its runs; the running kernel was booted, and Docker installed, before the first of them, and neither has changed since.</li>
           <li>The linked workflow, regional retrieval, large-graph retrieval at <span data-fill="midTriples"></span> and <span data-fill="maxTriples"></span> triples, and the converter comparison used the published VCF-RDFizer <span data-fill="useCaseVersion"></span>. On the same <span data-fill="sliceRecords"></span> HG005 records, both releases wrote identical sorted triples.</li>
-          <li>The RQ1 results (A–E) are the <span data-fill="rq1Version"></span> rerun: A, C, D and E on vcf-bench-3, which reconverted A's <span data-fill="validations"></span> validation inputs with the core harness, and B on vcf-bench-1 and vcf-bench-2, which decoded copies of the recorded HDT and COTTAS artifacts. D's QLever runs queried the <span data-fill="campaignVersion"></span> graphs. Converting the same <span data-fill="sliceRecords"></span> HG005 records with <span data-fill="rq1Version"></span> again wrote identical sorted triples.</li>
+          <li>The RQ1 results (A–E) are the <span data-fill="rq1Version"></span> rerun: B on vcf-bench-1 and vcf-bench-2, which decoded copies of the recorded HDT and COTTAS artifacts, and C, D and E on vcf-bench-3. A shows the <span data-fill="coreVersion"></span> rerun on vcf-bench-3, which reconverted A's <span data-fill="validations"></span> validation inputs with the core harness. D's QLever runs queried the <span data-fill="campaignVersion"></span> graphs: one million records with <span data-fill="rq1Version"></span>, and the complete HG005 VCF with both <span data-fill="completeGraphVersions"></span>. Converting the same <span data-fill="sliceRecords"></span> HG005 records with <span data-fill="rq1Version"></span> again wrote identical sorted triples.</li>
           <li>The linked workflow's consents are simulated and do not express any real participant's wishes.</li>
           <li>Only the runs behind reported results are shown, including reported execution failures. Superseded and pre-release runs are on the repository's <a href="https://github.com/ecrum19/vcf-rdfizer-testing/tree/legacy/benchmark-results">legacy branch</a>.</li>
           <li>The generated RDF is not archived; every cell records the command, commit and image digest that produced it.</li>

@@ -11,8 +11,12 @@ v3.1.0 graphs in `scale_store/`. The two releases write the same graph: see vcf-
 | 1,000,000 HG005 records, native HDT (24 GB heap) | 1 | 3.6 h | Did not complete (exit 1) |
 | 1,000,000 HG005 records, native COTTAS (24 GB heap) | 1 | 29 min | Did not complete (exit 1) |
 
-The native paths' failures match the core benchmark's, which the paper reports. Per-cell records are in
-`results/16_scale_retrieval/`. Its `retrieval.csv` and `retrieval-raw.json`, which the figures and the paper
+The native paths' failures match the core benchmark's, which the paper reports. The revised manuscript reports
+the two native cells from the v3.3.4 rerun ([`../v334-ae/`](../v334-ae/README.md)), so these two cells
+(`r1000000__hdt__hdt__core__r1`, `r1000000__cottas__cottas__core__r1`) are on the legacy branch, in
+[`vcf-bench-3/v331-rerun/results/16_scale_retrieval/`](https://github.com/ecrum19/vcf-rdfizer-testing/tree/legacy/benchmark-results/vcf-bench-3/v331-rerun/results/16_scale_retrieval).
+The QLever cells' records are in `results/16_scale_retrieval/`. Its `retrieval.csv` and `retrieval-raw.json`
+still list the two native cells, as they were built. Its `retrieval.csv` and `retrieval-raw.json`, which the figures and the paper
 read, were built from those cells with
 `python3 benchmarks/analysis/scale_retrieval.py 16_scale_retrieval --results benchmark-results/vcf-bench-3/v331-rerun/results`.
 On the complete HG005 VCF, QLever answered the thirteen questions in 646.4 s after an 880.8 s index build

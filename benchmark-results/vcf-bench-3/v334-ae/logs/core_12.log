@@ -1,0 +1,41 @@
+    - biomedsem profile: manuscript configuration; every claim covered
+    -   reps=3 (at scale: 1)  corpus truncated to 250000 records (whole: HG005_GRCh38.vcf.gz)
+
+=== 12_modes_smoke.sh ===
+
+=== §5.3 --mode tsv ===
+    - mode_tsv
+
+=== §5.2 Phase A — conversion, validation OFF ===
+    - phaseA_convert
+    - aggregate: /home/ubuntu/vrdev-test/v334-ae/core_outputs/12_modes_smoke/phaseA_convert/out/test-1k/test-1k.nt.gz
+    - hdt:       /home/ubuntu/vrdev-test/v334-ae/core_outputs/12_modes_smoke/phaseA_convert/out/test-1k/test-1k.hdt
+    - cottas:    /home/ubuntu/vrdev-test/v334-ae/core_outputs/12_modes_smoke/phaseA_convert/out/test-1k/test-1k.cottas
+
+=== §5.2 Phase B — validation against Phase A's artifacts ===
+    - phaseB_validate_aggregate
+
+=== §5.3 --mode compress / decompress / index ===
+    - mode_compress
+    - mode_decompress
+    - mode_index_hdt
+    - mode_index_cottas
+[1m==>[0m Done. Every mode the plan lists in §5.3 now has a recorded run.
+At scale, prefer --validation-engine qlever or --validate-artifacts hdt;
+--validation-engine all belongs on small inputs only, where cross-engine
+agreement is the actual deliverable (§4.1).
+
+=== Collecting ===
+09_awkward_inputs: 16 cells — 10 ok, 4 non-zero, 2 skipped
+  /home/ubuntu/vrdev-test/v334-ae/core_outputs/09_awkward_inputs/tidy.csv
+  exit 1: awkward_missing_values
+  exit 1: awkward_truncated
+  exit 1: link__gene-demo
+  exit 1: link__rsid-dbsnp
+11_covering_set: 10 cells — 10 ok, 0 non-zero, 0 skipped
+  /home/ubuntu/vrdev-test/v334-ae/core_outputs/11_covering_set/tidy.csv
+12_modes_smoke: 7 cells — 7 ok, 0 non-zero, 0 skipped
+  /home/ubuntu/vrdev-test/v334-ae/core_outputs/12_modes_smoke/tidy.csv
+
+All selected experiments completed.
+pruned 0 files, 0.0 GB, under /home/ubuntu/vrdev-test/v334-ae/core_outputs/12_modes_smoke

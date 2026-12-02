@@ -118,14 +118,14 @@ const archivedQueryLink = (r) => r.sources.length
 const CHARTS = {
   mutationScores: {
     title: "Detection of injected faults by validation layer",
-    help: "{faults} targeted changes to coordinates, alleles, filters, metadata, phasing, sample indexes and relationships were injected into a converted graph. Bars give the number detected by the source-comparison queries alone, with the default SHACL profile, with VCF Core's full profile, and with the full profile including VCF-RDFizer's four agreement constraints. A shape detects a fault only when it reports a violation the uncorrupted control graph does not.",
+    help: "{faults} targeted changes to coordinates, alleles, filters, metadata, phasing, sample indexes and relationships were injected into a converted graph. Bars give the number detected by the source-comparison queries alone, with the default SHACL shapes, with all vcfcv shapes, and with the full SHACL profile, which adds VCF-RDFizer's four agreement constraints to all vcfcv shapes. A shape detects a fault only when it reports a violation the uncorrupted control graph does not.",
     rows: () => {
       const s = D.fidelity.mutation.scores;
       return [
         { layer: "Source-comparison queries", detected: s.queries.detected, total: s.queries.total },
-        { layer: "Queries and default SHACL profile", detected: s.core.detected, total: s.core.total },
-        { layer: "Queries and VCF Core's full profile", detected: s.vcfCore.detected, total: s.vcfCore.total },
-        { layer: "Queries and the full profile", detected: s.full.detected, total: s.full.total },
+        { layer: "Queries and default SHACL shapes", detected: s.core.detected, total: s.core.total },
+        { layer: "Queries and all vcfcv shapes", detected: s.vcfCore.detected, total: s.vcfCore.total },
+        { layer: "Queries and the full SHACL profile", detected: s.full.detected, total: s.full.total },
       ];
     },
     columns: [{ key: "layer", label: "Layer" }, { key: "detected", label: "Detected", num: true }, { key: "total", label: "Injected", num: true }],
@@ -148,12 +148,12 @@ const CHARTS = {
 
   mutationClasses: {
     title: "The {faultClasses} mutation classes not detected by the source-comparison queries",
-    help: "Each row is a mutation class that the source-comparison queries do not detect. Cells give the number of its mutations detected by each shape profile. The default profile checks cardinality and datatypes and detects none of them. VCF Core's full profile adds uniqueness and value-agreement constraints. VCF-RDFizer {shaclVersion} adds four constraints for derived values no VCF Core shape reads: allele kind, contig count, per-allele value links and phasing status.",
-    caption: "Since {shaclVersion} the full profile's SPARQL constraints run once each over a QLever index, so the profile has no graph-size limit.",
+    help: "Each row is a mutation class that the source-comparison queries do not detect. Cells give the number of its mutations detected by each set of shapes. The default SHACL shapes check cardinality and datatypes and detect none of them. All vcfcv shapes add the vcfcv SHACL-SPARQL constraints for value agreement, index uniqueness and record order. The full SHACL profile adds VCF-RDFizer's four agreement constraints ({shaclVersion}) for derived values no vcfcv shape reads: allele kind, contig count, per-allele value links and phasing status.",
+    caption: "In {shaclVersion}, the SHACL-SPARQL constraints run once each over a QLever index, so they have no graph-size limit.",
     rows: () => D.fidelity.mutation.missedByQueries.flatMap((m) => [
-      { class: m.class.replace(/_/g, " "), profile: "Default profile", caught: m.core, mutations: m.mutations },
-      { class: m.class.replace(/_/g, " "), profile: "VCF Core full profile", caught: m.vcfCore, mutations: m.mutations },
-      { class: m.class.replace(/_/g, " "), profile: "Full profile", caught: m.full, mutations: m.mutations },
+      { class: m.class.replace(/_/g, " "), profile: "Default SHACL shapes", caught: m.core, mutations: m.mutations },
+      { class: m.class.replace(/_/g, " "), profile: "All vcfcv shapes", caught: m.vcfCore, mutations: m.mutations },
+      { class: m.class.replace(/_/g, " "), profile: "Full SHACL profile", caught: m.full, mutations: m.mutations },
     ]),
     columns: [{ key: "class", label: "Mutation class" }, { key: "profile", label: "Shape profile" }, { key: "caught", label: "Detected", num: true }, { key: "mutations", label: "Mutations", num: true }],
     spec(t, rows) {
@@ -162,7 +162,7 @@ const CHARTS = {
         transform: [{ calculate: "datum.caught / datum.mutations", as: "share" }],
         encoding: {
           y: { field: "class", type: "nominal", title: null },
-          x: { field: "profile", type: "nominal", title: null, sort: ["Default profile", "VCF Core full profile", "Full profile"], axis: { orient: "top", labelAngle: 0 } },
+          x: { field: "profile", type: "nominal", title: null, sort: ["Default SHACL shapes", "All vcfcv shapes", "Full SHACL profile"], axis: { orient: "top", labelAngle: 0 } },
           tooltip: [{ field: "class", title: "Mutation class" }, { field: "profile", title: "Shape profile" }, { field: "caught", title: "Detected" }, { field: "mutations", title: "Mutations" }],
         },
         layer: [
@@ -376,6 +376,48 @@ const CHARTS = {
     },
   },
 
+  bioInterchange: {
+    title: "BioInterchange and VCF-RDFizer: same answers on the shared inputs, different graphs",
+    help: "BioInterchange is the only other converter that answered all eight content questions on one shared input. This compares it with VCF-RDFizer on what the eight questions do not show: the HG005 header, the core benchmark's difficult-input VCFs (BioInterchange in the reviewer follow-up, VCF-RDFizer in the core benchmark), how records and alleles are represented, and conversion cost. Hover a cell for details.",
+    caption: "Colour marks whether the source VCF's content is kept; cost cells are measurements, not judgements. BioInterchange converts far faster with less memory, but loses the HG005 header, fails on missing values, and writes records, alleles and samples as blank nodes. On a small VCF written for the follow-up, it also wrote a call with one missing allele as homozygous reference. VCF-RDFizer's time spans all its stages and container start-ups.",
+    ownWidth: true,
+    rows: () => D.converters.bioInterchange.map((r) => ({ ...r,
+      outcome: { kept: "Kept or agrees", altered: "Partly kept", lost: "Lost or failed", measured: "Measured cost" }[r.assessment] })),
+    columns: [{ key: "group", label: "Comparison" }, { key: "aspect", label: "Aspect" }, { key: "tool", label: "Converter" },
+      { key: "value", label: "Result" }, { key: "outcome", label: "Assessment" }, { key: "detail", label: "Detail" },
+      { label: "Archived evidence", html: (r) => r.source ? `<a href="${REPO}/tree/main/${esc(r.source)}" target="_blank" rel="noopener">Open</a>` : "Supplement S2" }],
+    spec(t, rows, width) {
+      const groups = [...new Set(rows.map((r) => r.group))];
+      const outcomes = ["Kept or agrees", "Partly kept", "Lost or failed", "Measured cost"];
+      const colors = [t.series[0], t.series[3], t.series[1], t.grid];
+      const colWidth = Math.max(110, Math.min(220, (width - 230) / 2));
+      return {
+        data: { values: rows }, spacing: 14,
+        facet: { row: { field: "group", type: "nominal", sort: groups, title: null,
+          header: { labelFontSize: 12, labelFontWeight: 600, labelColor: t.text, labelAnchor: "start", labelOrient: "top" } } },
+        spec: {
+          width: colWidth * 2, height: { step: 30 },
+          encoding: {
+            y: { field: "aspect", type: "nominal", sort: null, title: null, axis: { labelLimit: 220 } },
+            x: { field: "tool", type: "nominal", sort: ["BioInterchange", "VCF-RDFizer"], title: null,
+                 axis: { orient: "top", labelAngle: 0, labelFontWeight: 600 } },
+            tooltip: [{ field: "group", title: "Comparison" }, { field: "aspect", title: "Aspect" }, { field: "tool", title: "Converter" },
+              { field: "value", title: "Result" }, { field: "outcome", title: "Assessment" }, { field: "detail", title: "Detail" }],
+          },
+          layer: [
+            { mark: { type: "rect", stroke: t.surface, strokeWidth: 2, cornerRadius: 3 },
+              encoding: { color: { field: "outcome", type: "nominal", title: null,
+                scale: { domain: outcomes, range: colors }, legend: { orient: "top", direction: "horizontal" } } } },
+            { mark: { type: "text", fontWeight: 600, fontSize: 12 },
+              encoding: { text: { field: "value" },
+                color: { condition: { test: "datum.assessment == 'measured'", value: t.text }, value: t.onSeqStrong } } },
+          ],
+        },
+        resolve: { scale: { y: "independent" } },
+      };
+    },
+  },
+
   records: {
     title: "Record scaling of conversion cost",
     help: "Each line is one measure of conversion on the HG005 record-count series ({ladder} records, {ladderReplicates} replicates each, then the complete {wholeRecords}-record VCF), relative to its value on the smallest input. Medians of the replicates.",
@@ -584,14 +626,19 @@ const CHARTS = {
     help: "Each cell is one of the {questions} source-comparison questions. QLever cells combine all recorded replicates: an answer must match the source VCF in every run. Completed native answers are checked against the source-verified QLever answers. Native means Comunica over HDT or COTTAS (DuckDB). Hover for timings and open the table for raw responses.",
     caption: "QLever decodes each input to N-Triples and builds its own index; native engines query the compressed stores directly. QLever: {scaleQleverRuns} runs per tested path; native engines: {scaleNativeRuns} each, with the endpoint restarted after a timeout or crash so that every question has its own outcome. A dot means not run. The full validation suite was omitted.",
     ownWidth: true,
-    rows: scaleQueryRows,
+    // QLever was run on the 1M-record subset from N-Triples only, by design: HDT and COTTAS
+    // inputs to QLever were measured on the complete VCF. Those two never-run paths are left
+    // out rather than drawn as empty rows, which would read as missing data.
+    rows: () => scaleQueryRows().filter((r) => !(r.scale === "r1000000" && r.engine === "qlever" && r.status === "NOT_RUN")),
     columns: [{ key: "graph", label: "Graph" }, { key: "path", label: "Engine ← input" },
       { key: "label", label: "Question" }, { key: "outcome", label: "Outcome" },
       { key: "replicates", label: "Runs", num: true }, { key: "completed", label: "Agreeing questions" },
       { key: "seconds", label: "Median elapsed", num: true, format: (v) => secs(v) }, { label: "Raw responses", html: archivedQueryLink }],
     spec(t, rows, width) {
       const questions = [...new Set(rows.map((r) => r.question))];
-      const paths = [...new Set(rows.map((r) => r.path))];
+      // The full path order (QLever inputs, then native engines), so a graph that lacks some
+      // paths keeps the same order as the others.
+      const paths = [...new Set(scaleQueryRows().map((r) => r.path))].filter((p) => rows.some((r) => r.path === p));
       const outcomes = Object.values(SCALE_OUTCOME).filter((o) => rows.some((r) => r.outcome === o));
       const colors = { "Answer agrees": t.series[0], Timeout: t.series[3], "Engine crashed": t.series[1], "Execution failed": t.series[1],
         "Endpoint unavailable": t.context, "Not run": t.grid, "Answer differs": t.series[1], "Mixed outcomes": t.series[3] };
@@ -600,7 +647,8 @@ const CHARTS = {
         facet: { row: { field: "graph", type: "nominal", sort: [...new Set(rows.map((r) => r.graph))], title: null,
           header: { labelFontSize: 12, labelFontWeight: 600, labelColor: t.text, labelAnchor: "start", labelOrient: "top" } } },
         spec: {
-          width: Math.max(questions.length * 24, width - 175), height: paths.length * 30,
+          // Each graph lists only its own paths, so the rows are sized per facet.
+          width: Math.max(questions.length * 24, width - 175), height: { step: 30 },
           encoding: {
             y: { field: "path", type: "nominal", sort: paths, title: null, axis: { labelLimit: 160 } },
             x: { field: "question", type: "nominal", sort: questions, title: null, axis: { orient: "top", labelAngle: 0 } },
@@ -617,7 +665,7 @@ const CHARTS = {
               encoding: { text: { field: "symbol" }, color: { condition: { test: "datum.status == 'NOT_RUN'", value: t.muted }, value: t.text } } },
           ],
         },
-        resolve: { scale: { x: "shared", y: "shared" } },
+        resolve: { scale: { x: "shared", y: "independent" } },
       };
     },
   },
@@ -779,7 +827,7 @@ function renderKpis() {
     .filter((o) => o.tool === "vcf-rdfizer" && o.question === q.id).every((o) => o.status === "PASS")).length;
   const kpis = [
     ["RQ1", `${num(v.comparisons.PASS)} / ${num(applicableComparisons(v))}`, fill("applicable SPARQL results agreed exactly with their source-derived counterparts; {comparisonsOther} more verified not applicable")],
-    ["RQ1", `${m.queries.detected} · ${m.core.detected} · ${m.full.detected}`, `of ${m.full.total} injected faults detected: source-comparison queries · with the default SHACL profile · with the full profile`],
+    ["RQ1", `${m.queries.detected} · ${m.core.detected} · ${m.full.detected}`, `of ${m.full.total} injected faults detected: source-comparison queries · with the default SHACL shapes · with the full SHACL profile`],
     ["RQ2", `${agreeing} / ${arms.length} scenarios`, "with identical requester-specific match sets from the RDF and conventional workflows"],
     ["RQ3", `${ownPassed} / ${D.converters.questions.length}`, fill("content questions matched the source-derived oracle on both inputs; {converterAllPass} was the only converter to match all")],
     ["RQ3", `${millions(largest)} triples`, "largest graph queried; QLever query time remained approximately linear in graph size"],
@@ -808,8 +856,13 @@ function renderEvidence() {
           `. In ${num(n)} runs, ${engine === "cottas" ? "COTTAS" : engine} answered every query but timed out on one preflight check`).join("") },
     { check: "Default SHACL shapes", passed: `${v.shacl.validations} runs; ${v.shacl.violations} violations`, what: `On graphs up to ${D.facts.shaclMaxTriples} triples; ${secs(v.shacl.seconds[0])}–${secs(v.shacl.seconds[1])} per run` },
   ];
+  const reruns = (v.reruns || []).map((r) =>
+    `<p class="table-meta">One run, ${esc(r.validation)} in <code>${esc(r.family)}/${esc(r.cell)}</code>, ended ` +
+    `<code>${esc(r.firstStatus)}</code> in its first attempt: ${esc(r.reason)}. It was run again ${esc(r.rerunCount)} times ` +
+    `with the same command, and ${r.reruns.every((s) => s === "PASS") ? "every rerun passed" : `the reruns ended ${esc(r.reruns.join(", "))}`}. ` +
+    `Its counts above are those of the first rerun (<a href="https://github.com/ecrum19/vcf-rdfizer-testing/tree/main/${esc(r.rerunSource)}"><code>${esc(r.rerunSource)}</code></a>).</p>`).join("");
   document.getElementById("evidenceTable").innerHTML = table(
-    [{ key: "check", label: "Check" }, { key: "passed", label: "Result", num: true }, { key: "what", label: "Scope" }], rows);
+    [{ key: "check", label: "Check" }, { key: "passed", label: "Result", num: true }, { key: "what", label: "Scope" }], rows) + reruns;
   document.getElementById("decodeTable").innerHTML = table(
     [{ key: "artifact", label: "Artifact" }, { key: "passed", label: "Decoded count equals source count", num: true }],
     ["hdt", "cottas"].map((kind) => ({ artifact: kind.toUpperCase(),
@@ -828,12 +881,14 @@ function renderEvidence() {
     { key: "records", label: "HG005 records", format: (v) => num(v), num: true },
     { key: "triples", label: "Triples", format: (v) => num(v), num: true },
     { key: "artifact", label: "QLever input", format: (v) => v === "nt.gz" ? "N-Triples (gzip)" : v.toUpperCase() },
+    { key: "release", label: "Validator" },
     { key: "replicates", label: "Runs", num: true },
     { key: "passed", label: "Queries agreeing in every run", format: (v, r) => `${v} / ${r.total}`, num: true },
+    { key: "releasesAgree", label: "Same answers in every run and release", format: (v) => v ? "yes" : "no" },
   ], large.rows);
-  const sources = [...new Set([real.source, large.source, ...Object.values(D.fidelity.mutation.scores).map((s) => s.source), D.fidelity.mutation.complete.source])];
+  const sources = [...new Set([real.source, large.source, ...large.completeSources, ...Object.values(D.fidelity.mutation.scores).map((s) => s.source), D.fidelity.mutation.complete.source])];
   document.getElementById("fidelitySource").innerHTML = `Sources: the ${esc(v.version)} rerun's validation reports (<a href="https://github.com/ecrum19/vcf-rdfizer-testing/tree/main/${esc(v.source)}"><code>${esc(v.source)}</code></a>) ` +
-    `and decoding checks (${v.decodeSources.map((s) => `<a href="https://github.com/ecrum19/vcf-rdfizer-testing/tree/main/${esc(s)}"><code>${esc(s)}</code></a>`).join(", ")}); ` +
+    `and the ${esc(v.decodeVersion)} rerun's decoding checks (${v.decodeSources.map((s) => `<a href="https://github.com/ecrum19/vcf-rdfizer-testing/tree/main/${esc(s)}"><code>${esc(s)}</code></a>`).join(", ")}); ` +
     sources.map((source) => `<a href="https://github.com/ecrum19/vcf-rdfizer-testing/tree/main/${esc(source)}"><code>${esc(source)}</code></a>`).join("; ") + ".";
 }
 
@@ -1069,7 +1124,7 @@ function renderQueryItem(item, group, star = "") {
 }
 
 // A SHACL shape: its constraints in words, then the shape exactly as the tool ships it.
-const CONSTRAINT_LABELS = { node: "The resource as a whole", sparql: "SPARQL constraint" };
+const CONSTRAINT_LABELS = { node: "The resource as a whole", sparql: "SHACL-SPARQL constraint" };
 
 function renderShapeItem(item, group) {
   const rows = item.constraints.map((c) => {
@@ -1464,6 +1519,11 @@ async function main() {
     (meta.repoCommit ? ` from commit ${meta.repoCommit}.` : ".");
   if (meta.repoCommit) document.getElementById("commitLink").href = `${REPO}/tree/${meta.repoCommit}`;
   for (const el of document.querySelectorAll("[data-fill]")) el.textContent = D.facts[el.dataset.fill] ?? "N/A";
+  // A reads the earlier rerun until its own rerun is archived. Say so only while that is the case.
+  const coreNote = document.getElementById("coreVersionNote");
+  if (coreNote && D.facts.coreVersion && D.facts.coreVersion !== D.facts.rq1Version) {
+    coreNote.textContent = ` A is shown from the ${D.facts.coreVersion} rerun until the ${D.facts.rq1Version} rerun of its validation runs is archived.`;
+  }
   renderKpis();
   renderEvidence();
   renderLinking();
@@ -1474,7 +1534,7 @@ async function main() {
   document.getElementById("retrievalSource").textContent = "Sources: 18_converter_comparison; 04_scaling_records, " +
     "03_sample_representation, 01_storage_mode and 05_corpus_breadth, through scripts/figure_data.py; 13_query_cost and the " +
     "N-Triples-only rerun (vcf-bench-2/nt-only); 14_regional_access and 16_scale_retrieval from the v3.3.1 rerun, " +
-    "with the native Comunica cells of 16_scale_retrieval from the v3.3.2 rerun (vcf-bench-3/v332-comunica).";
+    `with the native Comunica cells of 16_scale_retrieval from the ${D.facts.nativeVersion} rerun (vcf-bench-3/v334-ae/native_outputs).`;
   wireModal();
   wireQueryCatalogs();
   wirePolicyView();

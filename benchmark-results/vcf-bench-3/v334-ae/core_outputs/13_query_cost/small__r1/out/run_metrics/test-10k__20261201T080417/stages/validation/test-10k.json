@@ -1,0 +1,58 @@
+{
+  "run_id": "20261201T080417",
+  "timestamp": "2026-12-01T08:04:17",
+  "stage": "validation",
+  "validation_id": "test-10k",
+  "vcf_path": "/home/ubuntu/vrdev-test/v334-ae/VCF-RDFizer/test/test_vcf_files/test-10k.vcf",
+  "rdf_path": "/home/ubuntu/vrdev-test/v334-ae/core_outputs/13_query_cost/small__r1/out/test-10k/test-10k.nt.gz",
+  "rdf_format": "nt.gz",
+  "engine": "comunica",
+  "engines": [
+    "comunica",
+    "qlever",
+    "hdt",
+    "cottas"
+  ],
+  "strict_conformance": false,
+  "representation": "expanded",
+  "results_dir": "/home/ubuntu/vrdev-test/v334-ae/core_outputs/13_query_cost/small__r1/out/run_metrics/test-10k__20261201T080417/reports/validation/test-10k",
+  "summary_path": "/home/ubuntu/vrdev-test/v334-ae/core_outputs/13_query_cost/small__r1/out/run_metrics/test-10k__20261201T080417/reports/validation/test-10k/summary.json",
+  "engine_statuses": {
+    "comunica": "PASS",
+    "cottas": "PASS",
+    "hdt": "PASS",
+    "qlever": "PASS"
+  },
+  "engine_agreement": true,
+  "benchmark": {
+    "engineQuerySeconds": {
+      "comunica": 77.36345036234707,
+      "cottas": 613.0222812239081,
+      "hdt": 103.21646124031395,
+      "qlever": 5.872530356049538
+    },
+    "engineSetupSeconds": {
+      "comunica": 10.164401261135936,
+      "cottas": 36.07482299860567,
+      "hdt": 10.633135482668877,
+      "qlever": 2.074837889522314
+    },
+    "oracleSeconds": 0.7124625956639647
+  },
+  "benchmark_csv_path": "/home/ubuntu/vrdev-test/v334-ae/core_outputs/13_query_cost/small__r1/out/run_metrics/test-10k__20261201T080417/reports/validation/test-10k/benchmark.csv",
+  "input_rdf_size_bytes": 4059056,
+  "exit_code": 0,
+  "status": "PASS",
+  "timing": {
+    "wall_seconds": 865.2062389263883,
+    "user_seconds": 184.55,
+    "sys_seconds": 6.87,
+    "max_rss_kb": 2158064
+  },
+  "temporary_rdf": {
+    "decompressed_inside_container": true,
+    "persisted_on_host": false,
+    "cleanup_confirmed_by_runner": true
+  },
+  "rdf_gzip_path": "/home/ubuntu/vrdev-test/v334-ae/core_outputs/13_query_cost/small__r1/out/test-10k/test-10k.nt.gz"
+}

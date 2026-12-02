@@ -63,6 +63,18 @@ against the checksum in [`pins.env`](pins.env). Results land in
 `$BM_RESULTS/18_converter_comparison/`, one cell per conversion and per comparison, recorded like
 every other experiment (`bench.json`, command line, logs).
 
+The BioInterchange follow-up (missing values and the HG005 header) uses the images this builds:
+
+```bash
+benchmarks/converters/bi_followup.sh <HG005_GRCh38_r100000.vcf> <out-dir>
+```
+
+It converts the HG005 header with the first record and reports any line that is not valid JSON.
+It also runs three VCFs with missing values through BioInterchange's four steps (convert, JSON-LD
+to N-Triples, riot, compare Q1–Q8): the core benchmark's `awkward_half_and_haploid_calls` and
+`awkward_missing_values`, and [`fixtures/bi_partly_missing_genotypes.vcf`](fixtures/bi_partly_missing_genotypes.vcf).
+The archived run is `benchmark-results/vcf-bench-1/18_converter_comparison-bi-followup`.
+
 ## Converters
 
 Each converter runs in its upstream image, unmodified, wherever upstream publishes one. The
@@ -167,7 +179,7 @@ comparison then shows whether it costs anything on these inputs.
 - **Conflations:**
   - A missing allele `.` is written as REF in some calls (`0/.` becomes `AA`) and drops the call's
     genotype and DP in others (`./1`, `./.`), so MISSING reads as HOM_REF, HET or NO_GT_FIELD.
-    See `benchmark-results/vcf-bench-1/18_converter_comparison-r2-rerun`.
+    `bi_followup.sh` reproduces this. Its archived run is `benchmark-results/vcf-bench-1/18_converter_comparison-bi-followup`.
   - `*` is written as `""`, and the port restores it.
   - `##fileformat` loses its `VCFv` prefix, and the port restores it.
   - INFO and ALT definitions share one property and are told apart by whether they have a type.

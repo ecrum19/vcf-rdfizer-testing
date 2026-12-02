@@ -1,0 +1,57 @@
+{
+  "engine": "qlever",
+  "constraintCount": 44,
+  "inputTriples": 657428470,
+  "rdfsTypingTriples": 420628116,
+  "indexSeconds": 2692.7927002627403,
+  "setupSeconds": 2694.8208000371233,
+  "index": {
+    "memoryLimitGb": 20,
+    "commands": {
+      "index": [
+        "/opt/qlever/bin/qlever-index",
+        "-i",
+        "/work/qlever-shacl-index/shacl",
+        "-f",
+        "-",
+        "-F",
+        "nt",
+        "-m",
+        "20G"
+      ],
+      "server": [
+        "/opt/qlever/bin/qlever-server",
+        "-i",
+        "/work/qlever-shacl-index/shacl",
+        "-p",
+        "7019",
+        "-m",
+        "20G",
+        "-s",
+        "7200s"
+      ]
+    },
+    "buildStatus": "QLever binaries linked cleanly at image build time."
+  },
+  "querySeconds": 7901.494505638257,
+  "status": "PASS",
+  "rewritten": [
+    "chrom-contiguous-index-ranges",
+    "field-cardinality-sample-optionals-in-format-branch",
+    "pos-nondecreasing-neighbours-and-segments",
+    "record-id-unique-grouped"
+  ],
+  "wallSeconds": 10598.240017889999,
+  "resultCount": 1,
+  "bySeverity": {
+    "Warning": 1
+  },
+  "graph": "/graph/HG005_GRCh38.nt.gz",
+  "shapes": [
+    "/src/vcf_rdfizer_data/shacl/vcf-core-vocabulary.shacl.ttl",
+    "/src/vcf_rdfizer_data/shacl/vcf-core-consistency.shacl.ttl",
+    "/src/vcf_rdfizer_data/shacl/vcf-core-vocabulary-sparql.shacl.ttl",
+    "/src/vcf_rdfizer_data/shacl/vcf-rdfizer-agreement.shacl.ttl"
+  ]
+}
+388K	/home/ubuntu/vrdev-test/v334-ae/work/complete_shacl

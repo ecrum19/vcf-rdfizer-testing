@@ -1,0 +1,220 @@
+{
+  "tool": "biointerchange",
+  "vcf": {
+    "path": "/home/ubuntu/vrdev-test/bi-followup/run1/fixtures/awkward_missing_values/input.vcf",
+    "sha256": "01192f0e57e3ef6a121bf88b7400d00d2e27016737fe1cf31ea01cb26fcbcb74",
+    "records": 2,
+    "samples": 1
+  },
+  "graph": {
+    "path": "/home/ubuntu/vrdev-test/bi-followup/run1/fixtures/awkward_missing_values/norm.nt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "triples": 0,
+    "triplesPerRecord": 0.0
+  },
+  "oracleSeconds": 0.003929298371076584,
+  "engine": {
+    "engine": "qlever",
+    "setupSeconds": 0.11336079612374306,
+    "version": "/opt/qlever/bin/qlever-server: error while loading shared libraries: libjemalloc.so.2: cannot open shared object file: No such file or directory",
+    "mode": "on-disk index served over HTTP",
+    "indexDirectory": "/home/ubuntu/vrdev-test/bi-followup/run1/fixtures/awkward_missing_values/scratch/qlever-index",
+    "indexBuildSeconds": 0.08903788775205612,
+    "memoryLimitGb": 8,
+    "port": 7019,
+    "commands": {
+      "index": [
+        "/opt/qlever/bin/qlever-index",
+        "-i",
+        "/home/ubuntu/vrdev-test/bi-followup/run1/fixtures/awkward_missing_values/scratch/qlever-index/vcf-rdfizer",
+        "-f",
+        "/home/ubuntu/vrdev-test/bi-followup/run1/fixtures/awkward_missing_values/scratch/graph.nt",
+        "-F",
+        "nt",
+        "-m",
+        "8G"
+      ],
+      "server": [
+        "/opt/qlever/bin/qlever-server",
+        "-i",
+        "/home/ubuntu/vrdev-test/bi-followup/run1/fixtures/awkward_missing_values/scratch/qlever-index/vcf-rdfizer",
+        "-p",
+        "7019",
+        "-m",
+        "8G",
+        "-s",
+        "3600s"
+      ]
+    },
+    "buildStatus": "QLever binaries linked cleanly at image build time."
+  },
+  "questions": {
+    "q01_record_density_1mb": {
+      "query": "q01_record_density_1mb.rq",
+      "querySha256": "7129bd94774817023db4474f35f54a1284c22853412ed779d28c6becefbbee60",
+      "renderedSha256": "7129bd94774817023db4474f35f54a1284c22853412ed779d28c6becefbbee60",
+      "wallSeconds": 0.007349655032157898,
+      "status": "MISMATCH",
+      "missingRows": 1,
+      "extraRows": 0,
+      "differingRows": 0,
+      "examples": {
+        "missingRows": [
+          {
+            "chrom": "20",
+            "windowIndex": 0,
+            "recordCount": 2
+          }
+        ]
+      }
+    },
+    "q02_variant_shape_counts": {
+      "query": "q02_variant_shape_counts.rq",
+      "querySha256": "8c70c5d95a0d30088e74c170a44a61c071cfb0cbbbdc8f63ff065737805292c5",
+      "renderedSha256": "8c70c5d95a0d30088e74c170a44a61c071cfb0cbbbdc8f63ff065737805292c5",
+      "wallSeconds": 0.022521983832120895,
+      "status": "MISMATCH",
+      "missingRows": 1,
+      "extraRows": 0,
+      "differingRows": 0,
+      "examples": {
+        "missingRows": [
+          {
+            "variantClass": "SNV",
+            "recordCount": 2
+          }
+        ]
+      }
+    },
+    "q03_titv": {
+      "query": "q03_titv.rq",
+      "querySha256": "f6a422fb11f8246bed370d60e1edd000f218742e7531958bb00891b202e8bd31",
+      "renderedSha256": "f6a422fb11f8246bed370d60e1edd000f218742e7531958bb00891b202e8bd31",
+      "wallSeconds": 0.011206656694412231,
+      "status": "MISMATCH",
+      "expected": {
+        "biallelicSnvCount": 2,
+        "transitionCount": 2,
+        "transversionCount": 0
+      },
+      "actual": {
+        "biallelicSnvCount": 0,
+        "transitionCount": 0,
+        "transversionCount": 0
+      }
+    },
+    "q04_filter_distribution": {
+      "query": "q04_filter_distribution.rq",
+      "querySha256": "75562f6cd7de629e876fb55e44abf09f947744568f0fa4754241b6c7a1ed1e3c",
+      "renderedSha256": "75562f6cd7de629e876fb55e44abf09f947744568f0fa4754241b6c7a1ed1e3c",
+      "wallSeconds": 0.018188633024692535,
+      "status": "MISMATCH",
+      "missingRows": 1,
+      "extraRows": 0,
+      "differingRows": 0,
+      "examples": {
+        "missingRows": [
+          {
+            "filterStatus": "NOT_APPLIED",
+            "filterLexical": ".",
+            "recordCount": 2
+          }
+        ]
+      }
+    },
+    "q05_sample_genotype_counts": {
+      "query": "q05_sample_genotype_counts.rq",
+      "querySha256": "2fcd1ff8b05f35a46db3ac08767ddf6c632117f7c7f979aa303cf3739922bb07",
+      "renderedSha256": "2fcd1ff8b05f35a46db3ac08767ddf6c632117f7c7f979aa303cf3739922bb07",
+      "wallSeconds": 0.01032688096165657,
+      "status": "MISMATCH",
+      "missingRows": 2,
+      "extraRows": 0,
+      "differingRows": 0,
+      "examples": {
+        "missingRows": [
+          {
+            "sampleId": "SAMPLE_A",
+            "genotypeClass": "HET",
+            "callCount": 1
+          },
+          {
+            "sampleId": "SAMPLE_A",
+            "genotypeClass": "MISSING",
+            "callCount": 1
+          }
+        ]
+      }
+    },
+    "q06_ac_an_distribution": {
+      "query": "q06_ac_an_distribution.rq",
+      "querySha256": "6f3affbeabc7e418dcee3d35ecf07fdfd903ad1dd49996210ea2f51f3834fa5b",
+      "renderedSha256": "6f3affbeabc7e418dcee3d35ecf07fdfd903ad1dd49996210ea2f51f3834fa5b",
+      "wallSeconds": 0.020246678963303566,
+      "status": "MISMATCH",
+      "missingRows": 1,
+      "extraRows": 0,
+      "differingRows": 0,
+      "examples": {
+        "missingRows": [
+          {
+            "an": 2,
+            "ac": 1,
+            "siteCount": 1
+          }
+        ]
+      }
+    },
+    "q07_file_metadata": {
+      "query": "q07_file_metadata.rq",
+      "querySha256": "a1e7eb511e89656ebada7459639683316088c3361f851579ab33437756f7d281",
+      "renderedSha256": "a1e7eb511e89656ebada7459639683316088c3361f851579ab33437756f7d281",
+      "wallSeconds": 0.0074147749692201614,
+      "status": "MISMATCH",
+      "expected": {
+        "fileFormat": "VCFv4.2",
+        "referenceGenome": "file:///ref/GRCh38.fa",
+        "sourceSoftware": "(absent)"
+      },
+      "actual": {
+        "fileFormat": "(absent)",
+        "referenceGenome": "(absent)",
+        "sourceSoftware": "(absent)"
+      }
+    },
+    "q08_header_line_census": {
+      "query": "q08_header_line_census.rq",
+      "querySha256": "c5ac435022c6c4d913b129a9dfd55dafa522508a12acf46c80fb1a027fc67625",
+      "renderedSha256": "c5ac435022c6c4d913b129a9dfd55dafa522508a12acf46c80fb1a027fc67625",
+      "wallSeconds": 0.0292434673756361,
+      "status": "MISMATCH",
+      "missingRows": 6,
+      "extraRows": 0,
+      "differingRows": 0,
+      "examples": {
+        "missingRows": [
+          {
+            "headerKey": "FILTER",
+            "lineCount": 1
+          },
+          {
+            "headerKey": "FORMAT",
+            "lineCount": 2
+          },
+          {
+            "headerKey": "INFO",
+            "lineCount": 2
+          },
+          {
+            "headerKey": "contig",
+            "lineCount": 1
+          },
+          {
+            "headerKey": "fileformat",
+            "lineCount": 1
+          }
+        ]
+      }
+    }
+  }
+}

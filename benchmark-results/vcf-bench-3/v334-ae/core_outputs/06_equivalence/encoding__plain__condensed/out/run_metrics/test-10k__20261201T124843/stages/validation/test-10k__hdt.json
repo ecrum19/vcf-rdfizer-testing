@@ -1,0 +1,57 @@
+{
+  "run_id": "20261201T124843",
+  "timestamp": "2026-12-01T12:48:43",
+  "stage": "validation",
+  "validation_id": "test-10k__hdt",
+  "vcf_path": "/home/ubuntu/vrdev-test/v334-ae/VCF-RDFizer/test/test_vcf_files/test-10k.vcf",
+  "rdf_path": "/home/ubuntu/vrdev-test/v334-ae/core_outputs/06_equivalence/encoding__plain__condensed/out/test-10k/test-10k.hdt",
+  "rdf_format": "hdt",
+  "engine": "comunica",
+  "engines": [
+    "comunica",
+    "qlever",
+    "hdt",
+    "cottas"
+  ],
+  "strict_conformance": false,
+  "representation": "condensed",
+  "results_dir": "/home/ubuntu/vrdev-test/v334-ae/core_outputs/06_equivalence/encoding__plain__condensed/out/run_metrics/test-10k__20261201T124843/reports/validation/test-10k__hdt",
+  "summary_path": "/home/ubuntu/vrdev-test/v334-ae/core_outputs/06_equivalence/encoding__plain__condensed/out/run_metrics/test-10k__20261201T124843/reports/validation/test-10k__hdt/summary.json",
+  "engine_statuses": {
+    "comunica": "PASS",
+    "cottas": "PASS",
+    "hdt": "PASS",
+    "qlever": "PASS"
+  },
+  "engine_agreement": true,
+  "benchmark": {
+    "engineQuerySeconds": {
+      "comunica": 223.58591061551124,
+      "cottas": 550.0810642158613,
+      "hdt": 67.17434689961374,
+      "qlever": 5.247857604175806
+    },
+    "engineSetupSeconds": {
+      "comunica": 9.265092487446964,
+      "cottas": 30.436185576952994,
+      "hdt": 6.067233219742775,
+      "qlever": 1.8072663638740778
+    },
+    "oracleSeconds": 0.7281783614307642
+  },
+  "benchmark_csv_path": "/home/ubuntu/vrdev-test/v334-ae/core_outputs/06_equivalence/encoding__plain__condensed/out/run_metrics/test-10k__20261201T124843/reports/validation/test-10k__hdt/benchmark.csv",
+  "input_rdf_size_bytes": 5127665,
+  "exit_code": 0,
+  "status": "PASS",
+  "timing": {
+    "wall_seconds": 1065.112593238242,
+    "user_seconds": 394.2,
+    "sys_seconds": 7.67,
+    "max_rss_kb": 1804628
+  },
+  "temporary_rdf": {
+    "decompressed_inside_container": true,
+    "persisted_on_host": false,
+    "cleanup_confirmed_by_runner": true
+  }
+}

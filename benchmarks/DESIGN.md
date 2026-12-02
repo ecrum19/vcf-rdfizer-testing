@@ -199,8 +199,10 @@ its artifacts:
 
 - **Consumer WGS validation run.** The first 250,000 records of the
   `NG131FQA1I` consumer WGS VCF (58,231,176 triples, expanded profile), validated
-  with v3.3.1 on QLever. Default shapes are checked in record batches, 117
-  batches on four workers. It is the driver `run_v331.sh`'s job `consumer_wgs`.
+  with v3.3.4 on QLever. Default shapes are checked in record batches, 117
+  batches on four workers. It is the driver `run_v334_ae.sh`'s stage `consumer_wgs`
+  (`benchmark-results/vcf-bench-3/v334-ae/`). The v3.3.1 run of the same command
+  gave the same result and is on the `legacy` branch.
   The v3.1.0 runs on the same slice, which the supplement cites for the oracle's
   corrections, are on the repository's `legacy` branch. Reported in Figure 4a
   and Section S4.2.

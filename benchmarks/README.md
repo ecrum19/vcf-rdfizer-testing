@@ -82,7 +82,7 @@ an experiment, directly. Each driver is archived with its records.
 | --- | --- | --- | --- |
 | Default-profile mutation rerun (Figure 4b) | RQ1, §1.3 | `review_runs.sh` | `b2/review-runs/` |
 | Minimal RDF setup and the repeated-question crossover: `13_query_cost`'s large input converted to N-Triples only (Figure 7a) | RQ3, §3.8 | `run_nt_only.sh` | `b2/nt-only/` |
-| Consumer WGS validation run: the first 250,000 NG131FQA1I records, validated on QLever with batched default shapes (Figure 4a; Section S4.2) | RQ1, §1.7 | `run_v331.sh`, job `consumer_wgs` | `b2/v331-rerun/results/consumer_wgs__NG131FQA1I__first250000/` |
+| Consumer WGS validation run: the first 250,000 NG131FQA1I records, validated on QLever with batched default shapes (Figure 4a; Section S4.2) | RQ1, §1.7 | `run_v334_ae.sh`, stage `consumer_wgs` (v3.3.4) | `b3/v334-ae/results/consumer_wgs__NG131FQA1I__first250000/` |
 | Release conversion check: v3.3.1 and v3.1.0 write the same sorted triples for 100,000 HG005 records (Section S6.2) | RQ3, §3.10 | `run_v331.sh`, job `bridge` | `b2/v331-rerun/bridge/` |
 | `09`'s sites-only cell, rerun on 2026-10-10 because the core benchmark's fixture declared a FORMAT column without samples and its paired validation could not run (Section S7; Table S15) | RQ1, §1.5 | `rerun_sites_only.sh`: `bm_run` with `09`'s arguments, v3.1.0 | `b1/benchmarks_outputs/09_awkward_inputs/awkward_sites_only/`; driver and log in `b1/sites-only-rerun/` |
 
