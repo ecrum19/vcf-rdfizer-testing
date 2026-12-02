@@ -1,0 +1,660 @@
+{
+  "benchmark": {
+    "engineQuerySeconds": {
+      "qlever": 19.162083299830556
+    },
+    "engineSetupSeconds": {
+      "qlever": 3.42175205424428
+    },
+    "oracleSeconds": 1.522019635885954
+  },
+  "comparisonStatus": "PASS",
+  "datasetId": "HG005_first12000",
+  "engine": "qlever",
+  "engineAgreement": true,
+  "engineStatuses": {
+    "qlever": "PASS"
+  },
+  "engines": [
+    "qlever"
+  ],
+  "gtRecordCount": 12000,
+  "mappingPolicy": "strict",
+  "preflight": {
+    "preflight_blank_nodes": {
+      "anomalyCount": 0,
+      "anomalyCountReturned": 0,
+      "limitedTo": 100,
+      "sampleTruncated": false,
+      "status": "PASS"
+    },
+    "preflight_distinct_triple_count": {
+      "rows": 1,
+      "status": "PASS"
+    },
+    "preflight_duplicate_triples": {
+      "distinctTripleCount": 2060986,
+      "duplicateTripleCount": 0,
+      "parsedTripleCount": 2060986,
+      "status": "PASS"
+    },
+    "preflight_empty_values": {
+      "anomalyCount": 0,
+      "anomalyCountReturned": 0,
+      "limitedTo": 100,
+      "sampleTruncated": false,
+      "status": "PASS"
+    },
+    "preflight_missing_token_conformance": {
+      "anomalyCount": 0,
+      "limitedTo": 100,
+      "plainDotCountReturned": 0,
+      "sampleTruncated": false,
+      "status": "PASS"
+    },
+    "preflight_position_datatype": {
+      "anomalyCount": 0,
+      "anomalyCountReturned": 0,
+      "limitedTo": 100,
+      "sampleTruncated": false,
+      "status": "PASS"
+    },
+    "preflight_record_cardinality": {
+      "anomalyCount": 0,
+      "anomalyCountReturned": 0,
+      "limitedTo": 100,
+      "sampleTruncated": false,
+      "status": "PASS"
+    },
+    "preflight_representation_profile": {
+      "anomalyCount": 0,
+      "anomalyCountReturned": 0,
+      "limitedTo": 100,
+      "note": null,
+      "sampleTruncated": false,
+      "status": "PASS"
+    },
+    "preflight_sample_gt_inventory": {
+      "actual": {
+        "gtValueNodeCount": 12000,
+        "sampleCallCount": 12000,
+        "sampleIdCount": 1
+      },
+      "expected": {
+        "gtValueNodeCount": 12000,
+        "sampleCallCount": 12000,
+        "sampleIdCount": 1
+      },
+      "status": "PASS"
+    }
+  },
+  "recordCount": 12000,
+  "representation": "expanded",
+  "results": {
+    "benchmark": "/spike/out/e2e/12000/benchmark.csv",
+    "comparison": "/spike/out/e2e/12000/comparison.json",
+    "manifest": "/spike/out/e2e/12000/manifest.json",
+    "parser": "/spike/out/e2e/12000/parser.json",
+    "sparql": "/spike/out/e2e/12000/sparql.json"
+  },
+  "sampleCount": 1,
+  "shacl": {
+    "advisoryCount": 33,
+    "advisoryKinds": [
+      "Warning"
+    ],
+    "advisorySample": [
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Source on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldSource ; sh:severity sh:Warning ]\n\tFocus Node: <file://HG005_first12000.vcf.gz#header/line/211>\n\tResult Path: vcfc:fieldSource\n\tMessage: VCF 4.5 recommends Source on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Source on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldSource ; sh:severity sh:Warning ]\n\tFocus Node: <file://HG005_first12000.vcf.gz#header/line/216>\n\tResult Path: vcfc:fieldSource\n\tMessage: VCF 4.5 recommends Source on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Source on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldSource ; sh:severity sh:Warning ]\n\tFocus Node: <file://HG005_first12000.vcf.gz#header/line/219>\n\tResult Path: vcfc:fieldSource\n\tMessage: VCF 4.5 recommends Source on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Source on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldSource ; sh:severity sh:Warning ]\n\tFocus Node: <file://HG005_first12000.vcf.gz#header/line/225>\n\tResult Path: vcfc:fieldSource\n\tMessage: VCF 4.5 recommends Source on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Source on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldSource ; sh:severity sh:Warning ]\n\tFocus Node: <file://HG005_first12000.vcf.gz#header/line/221>\n\tResult Path: vcfc:fieldSource\n\tMessage: VCF 4.5 recommends Source on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Source on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldSource ; sh:severity sh:Warning ]\n\tFocus Node: <file://HG005_first12000.vcf.gz#header/line/217>\n\tResult Path: vcfc:fieldSource\n\tMessage: VCF 4.5 recommends Source on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Source on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldSource ; sh:severity sh:Warning ]\n\tFocus Node: <file://HG005_first12000.vcf.gz#header/line/215>\n\tResult Path: vcfc:fieldSource\n\tMessage: VCF 4.5 recommends Source on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Source on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldSource ; sh:severity sh:Warning ]\n\tFocus Node: <file://HG005_first12000.vcf.gz#header/line/220>\n\tResult Path: vcfc:fieldSource\n\tMessage: VCF 4.5 recommends Source on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Source on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldSource ; sh:severity sh:Warning ]\n\tFocus Node: <file://HG005_first12000.vcf.gz#header/line/218>\n\tResult Path: vcfc:fieldSource\n\tMessage: VCF 4.5 recommends Source on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Source on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldSource ; sh:severity sh:Warning ]\n\tFocus Node: <file://HG005_first12000.vcf.gz#header/line/212>\n\tResult Path: vcfc:fieldSource\n\tMessage: VCF 4.5 recommends Source on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Source on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldSource ; sh:severity sh:Warning ]\n\tFocus Node: <file://HG005_first12000.vcf.gz#header/line/224>\n\tResult Path: vcfc:fieldSource\n\tMessage: VCF 4.5 recommends Source on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Source on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldSource ; sh:severity sh:Warning ]\n\tFocus Node: <file://HG005_first12000.vcf.gz#header/line/213>\n\tResult Path: vcfc:fieldSource\n\tMessage: VCF 4.5 recommends Source on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Source on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldSource ; sh:severity sh:Warning ]\n\tFocus Node: <file://HG005_first12000.vcf.gz#header/line/223>\n\tResult Path: vcfc:fieldSource\n\tMessage: VCF 4.5 recommends Source on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Source on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldSource ; sh:severity sh:Warning ]\n\tFocus Node: <file://HG005_first12000.vcf.gz#header/line/222>\n\tResult Path: vcfc:fieldSource\n\tMessage: VCF 4.5 recommends Source on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Source on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldSource ; sh:severity sh:Warning ]\n\tFocus Node: <file://HG005_first12000.vcf.gz#header/line/210>\n\tResult Path: vcfc:fieldSource\n\tMessage: VCF 4.5 recommends Source on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Source on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldSource ; sh:severity sh:Warning ]\n\tFocus Node: <file://HG005_first12000.vcf.gz#header/line/214>\n\tResult Path: vcfc:fieldSource\n\tMessage: VCF 4.5 recommends Source on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Version on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldVersion ; sh:severity sh:Warning ]\n\tFocus Node: <file://HG005_first12000.vcf.gz#header/line/211>\n\tResult Path: vcfc:fieldVersion\n\tMessage: VCF 4.5 recommends Version on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Version on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldVersion ; sh:severity sh:Warning ]\n\tFocus Node: <file://HG005_first12000.vcf.gz#header/line/216>\n\tResult Path: vcfc:fieldVersion\n\tMessage: VCF 4.5 recommends Version on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Version on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldVersion ; sh:severity sh:Warning ]\n\tFocus Node: <file://HG005_first12000.vcf.gz#header/line/219>\n\tResult Path: vcfc:fieldVersion\n\tMessage: VCF 4.5 recommends Version on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Version on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldVersion ; sh:severity sh:Warning ]\n\tFocus Node: <file://HG005_first12000.vcf.gz#header/line/225>\n\tResult Path: vcfc:fieldVersion\n\tMessage: VCF 4.5 recommends Version on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Version on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldVersion ; sh:severity sh:Warning ]\n\tFocus Node: <file://HG005_first12000.vcf.gz#header/line/221>\n\tResult Path: vcfc:fieldVersion\n\tMessage: VCF 4.5 recommends Version on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Version on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldVersion ; sh:severity sh:Warning ]\n\tFocus Node: <file://HG005_first12000.vcf.gz#header/line/217>\n\tResult Path: vcfc:fieldVersion\n\tMessage: VCF 4.5 recommends Version on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Version on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldVersion ; sh:severity sh:Warning ]\n\tFocus Node: <file://HG005_first12000.vcf.gz#header/line/215>\n\tResult Path: vcfc:fieldVersion\n\tMessage: VCF 4.5 recommends Version on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Version on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldVersion ; sh:severity sh:Warning ]\n\tFocus Node: <file://HG005_first12000.vcf.gz#header/line/220>\n\tResult Path: vcfc:fieldVersion\n\tMessage: VCF 4.5 recommends Version on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Version on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldVersion ; sh:severity sh:Warning ]\n\tFocus Node: <file://HG005_first12000.vcf.gz#header/line/218>\n\tResult Path: vcfc:fieldVersion\n\tMessage: VCF 4.5 recommends Version on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Version on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldVersion ; sh:severity sh:Warning ]\n\tFocus Node: <file://HG005_first12000.vcf.gz#header/line/212>\n\tResult Path: vcfc:fieldVersion\n\tMessage: VCF 4.5 recommends Version on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Version on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldVersion ; sh:severity sh:Warning ]\n\tFocus Node: <file://HG005_first12000.vcf.gz#header/line/224>\n\tResult Path: vcfc:fieldVersion\n\tMessage: VCF 4.5 recommends Version on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Version on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldVersion ; sh:severity sh:Warning ]\n\tFocus Node: <file://HG005_first12000.vcf.gz#header/line/213>\n\tResult Path: vcfc:fieldVersion\n\tMessage: VCF 4.5 recommends Version on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Version on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldVersion ; sh:severity sh:Warning ]\n\tFocus Node: <file://HG005_first12000.vcf.gz#header/line/223>\n\tResult Path: vcfc:fieldVersion\n\tMessage: VCF 4.5 recommends Version on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Version on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldVersion ; sh:severity sh:Warning ]\n\tFocus Node: <file://HG005_first12000.vcf.gz#header/line/222>\n\tResult Path: vcfc:fieldVersion\n\tMessage: VCF 4.5 recommends Version on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Version on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldVersion ; sh:severity sh:Warning ]\n\tFocus Node: <file://HG005_first12000.vcf.gz#header/line/210>\n\tResult Path: vcfc:fieldVersion\n\tMessage: VCF 4.5 recommends Version on INFO declarations.",
+      "Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: [ sh:datatype xsd:string ; sh:message Literal(\"VCF 4.5 recommends Version on INFO declarations.\", lang=en) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path vcfc:fieldVersion ; sh:severity sh:Warning ]\n\tFocus Node: <file://HG005_first12000.vcf.gz#header/line/214>\n\tResult Path: vcfc:fieldVersion\n\tMessage: VCF 4.5 recommends Version on INFO declarations.",
+      "Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):\n\tSeverity: sh:Warning\n\tSource Shape: <https://w3id.org/vcf-core/vocab#RecommendedHeaderSparqlShape>\n\tFocus Node: <file://HG005_first12000.vcf.gz>\n\tMessage: VCF 4.5 recommends reference metadata for files with records."
+    ],
+    "batches": 5,
+    "conforms": false,
+    "ontology": "/src/vcf_rdfizer_data/ontology/vcf-core-vocabulary.bundle.ttl",
+    "recordsPerBatch": 2911,
+    "report": "/spike/out/e2e/12000/shacl-report.txt",
+    "sample": [],
+    "sampleLimitedTo": 50,
+    "shapes": [
+      "/src/vcf_rdfizer_data/shacl/vcf-core-vocabulary.shacl.ttl",
+      "/src/vcf_rdfizer_data/shacl/vcf-core-consistency.shacl.ttl",
+      "/src/vcf_rdfizer_data/shacl/vcf-core-vocabulary-sparql.shacl.ttl",
+      "/src/vcf_rdfizer_data/shacl/vcf-rdfizer-agreement.shacl.ttl"
+    ],
+    "sparqlConstraints": {
+      "constraintCount": 44,
+      "constraints": [
+        {
+          "equivalent": null,
+          "focusNodes": 0,
+          "id": "c00",
+          "message": "A materialized ALT collection must contain every ALT allele.",
+          "severity": "Violation",
+          "shape": "https://w3id.org/vcf-core/vocab#AlleleCountAgreementShape",
+          "status": "PASS",
+          "wallSeconds": 0.18242064397782087
+        },
+        {
+          "equivalent": null,
+          "focusNodes": 0,
+          "id": "c01",
+          "message": "REF/ALT components must agree with their raw columns and indices.",
+          "severity": "Violation",
+          "shape": "https://w3id.org/vcf-core/vocab#AlleleRawAgreementShape",
+          "status": "PASS",
+          "wallSeconds": 0.3143582660704851
+        },
+        {
+          "equivalent": null,
+          "focusNodes": 0,
+          "id": "c02",
+          "message": "A bracketed CHROM must agree with its parsed assembly contig and must not also name a declared contig.",
+          "severity": "Violation",
+          "shape": "https://w3id.org/vcf-core/vocab#AssemblyContigAgreementShape",
+          "status": "PASS",
+          "wallSeconds": 0.038335833698511124
+        },
+        {
+          "equivalent": null,
+          "focusNodes": 0,
+          "id": "c03",
+          "message": "Individual record identifiers must be unique across records.",
+          "severity": "Violation",
+          "shape": "https://w3id.org/vcf-core/vocab#ComponentIdentifierShape",
+          "status": "PASS",
+          "wallSeconds": 0.015757410787045956
+        },
+        {
+          "equivalent": null,
+          "focusNodes": 0,
+          "id": "c04",
+          "message": "fieldArity must agree with the lossless fieldNumber token.",
+          "severity": "Violation",
+          "shape": "https://w3id.org/vcf-core/vocab#FieldAritySparqlShape",
+          "status": "PASS",
+          "wallSeconds": 0.007712351158261299
+        },
+        {
+          "equivalent": null,
+          "focusNodes": 0,
+          "id": "c05",
+          "message": "Parsed filter failures must agree with FILTER or FT.",
+          "severity": "Violation",
+          "shape": "https://w3id.org/vcf-core/vocab#FilterRawShape",
+          "status": "PASS",
+          "wallSeconds": 0.010254895314574242
+        },
+        {
+          "equivalent": null,
+          "focusNodes": 0,
+          "id": "c06",
+          "message": "Fixed Number and fieldNumberInteger must agree.",
+          "severity": "Violation",
+          "shape": "https://w3id.org/vcf-core/vocab#FixedArityAgreementShape",
+          "status": "PASS",
+          "wallSeconds": 0.00311270821839571
+        },
+        {
+          "equivalent": "field-cardinality-sample-optionals-in-format-branch",
+          "focusNodes": 0,
+          "id": "c07",
+          "message": "Field cardinality must agree with Number, alleles and ploidy.",
+          "parts": 2,
+          "severity": "Violation",
+          "shape": "https://w3id.org/vcf-core/vocab#FormatFieldValueCardinalityShape",
+          "status": "PASS",
+          "wallSeconds": 6.427696100436151
+        },
+        {
+          "equivalent": null,
+          "focusNodes": 0,
+          "id": "c08",
+          "message": "Field values must match their declared VCF type.",
+          "severity": "Violation",
+          "shape": "https://w3id.org/vcf-core/vocab#FormatFieldValueLexicalShape",
+          "status": "PASS",
+          "wallSeconds": 2.593607110902667
+        },
+        {
+          "equivalent": null,
+          "focusNodes": 0,
+          "id": "c09",
+          "message": "Declared FORMAT keys must agree with the FORMAT column order.",
+          "severity": "Violation",
+          "shape": "https://w3id.org/vcf-core/vocab#FormatKeyRawAgreementShape",
+          "status": "PASS",
+          "wallSeconds": 0.47364218533039093
+        },
+        {
+          "equivalent": null,
+          "focusNodes": 0,
+          "id": "c10",
+          "message": "Each parsed GT allele and phase indicator must match its source position.",
+          "severity": "Violation",
+          "shape": "https://w3id.org/vcf-core/vocab#GenotypeAlleleAgreementShape",
+          "status": "PASS",
+          "wallSeconds": 0.22181722149252892
+        },
+        {
+          "equivalent": null,
+          "focusNodes": 0,
+          "id": "c11",
+          "message": "GT text, ploidy, call indices and called alleles must agree.",
+          "severity": "Violation",
+          "shape": "https://w3id.org/vcf-core/vocab#GenotypeCallAgreementShape",
+          "status": "PASS",
+          "wallSeconds": 0.04819838609546423
+        },
+        {
+          "equivalent": null,
+          "focusNodes": 0,
+          "id": "c12",
+          "message": "GT call indices must be unique.",
+          "severity": "Violation",
+          "shape": "https://w3id.org/vcf-core/vocab#GenotypeIndexUniqueShape",
+          "status": "PASS",
+          "wallSeconds": 0.02404348272830248
+        },
+        {
+          "equivalent": null,
+          "focusNodes": 0,
+          "id": "c13",
+          "message": "Header attributes must agree with their parsed declaration properties.",
+          "severity": "Violation",
+          "shape": "https://w3id.org/vcf-core/vocab#HeaderDeclarationAgreementShape",
+          "status": "PASS",
+          "wallSeconds": 0.03153866995126009
+        },
+        {
+          "equivalent": null,
+          "focusNodes": 0,
+          "id": "c14",
+          "message": "Header-line indices must be unique within a VCF header.",
+          "severity": "Violation",
+          "shape": "https://w3id.org/vcf-core/vocab#HeaderOrderingSparqlShape",
+          "status": "PASS",
+          "wallSeconds": 0.013350309804081917
+        },
+        {
+          "equivalent": null,
+          "focusNodes": 0,
+          "id": "c15",
+          "message": "The fileformat header line must have lineIndex 1.",
+          "severity": "Violation",
+          "shape": "https://w3id.org/vcf-core/vocab#HeaderOrderingSparqlShape",
+          "status": "PASS",
+          "wallSeconds": 0.006811812520027161
+        },
+        {
+          "equivalent": null,
+          "focusNodes": 0,
+          "id": "c16",
+          "message": "Structured header-line ID attributes must be unique within their header type.",
+          "severity": "Violation",
+          "shape": "https://w3id.org/vcf-core/vocab#HeaderOrderingSparqlShape",
+          "status": "PASS",
+          "wallSeconds": 0.03561725839972496
+        },
+        {
+          "equivalent": null,
+          "focusNodes": 0,
+          "id": "c17",
+          "message": "File and fileformat header versions must agree.",
+          "severity": "Violation",
+          "shape": "https://w3id.org/vcf-core/vocab#HeaderVersionAgreementShape",
+          "status": "PASS",
+          "wallSeconds": 0.012270060367882252
+        },
+        {
+          "equivalent": null,
+          "focusNodes": 0,
+          "id": "c18",
+          "message": "Parsed ID components must agree with their raw ID column.",
+          "severity": "Violation",
+          "shape": "https://w3id.org/vcf-core/vocab#IdentifierRawShape",
+          "status": "PASS",
+          "wallSeconds": 0.006234077736735344
+        },
+        {
+          "equivalent": "field-cardinality-sample-optionals-in-format-branch",
+          "focusNodes": 0,
+          "id": "c19",
+          "message": "Field cardinality must agree with Number, alleles and ploidy.",
+          "parts": 2,
+          "severity": "Violation",
+          "shape": "https://w3id.org/vcf-core/vocab#InfoFieldValueCardinalityShape",
+          "status": "PASS",
+          "wallSeconds": 0.4098177710548043
+        },
+        {
+          "equivalent": null,
+          "focusNodes": 0,
+          "id": "c20",
+          "message": "Field values must match their declared VCF type.",
+          "severity": "Violation",
+          "shape": "https://w3id.org/vcf-core/vocab#InfoFieldValueLexicalShape",
+          "status": "PASS",
+          "wallSeconds": 0.003973040729761124
+        },
+        {
+          "equivalent": null,
+          "focusNodes": 0,
+          "id": "c21",
+          "message": "Local membership order must agree with sample LAA and record-global ALT indices.",
+          "severity": "Violation",
+          "shape": "https://w3id.org/vcf-core/vocab#LocalMembershipShape",
+          "status": "PASS",
+          "wallSeconds": 0.03115200623869896
+        },
+        {
+          "equivalent": null,
+          "focusNodes": 0,
+          "id": "c22",
+          "message": "VCFTextVector must have exactly one position per sample.",
+          "severity": "Violation",
+          "shape": "https://w3id.org/vcf-core/vocab#MatrixDimensionShape",
+          "status": "PASS",
+          "wallSeconds": 0.008073979057371616
+        },
+        {
+          "equivalent": null,
+          "focusNodes": 0,
+          "id": "c23",
+          "message": "A padding interpretation must agree with its rule, and its anchor must follow from POS and side.",
+          "severity": "Violation",
+          "shape": "https://w3id.org/vcf-core/vocab#PaddingInterpretationAgreementShape",
+          "status": "PASS",
+          "wallSeconds": 0.01374236959964037
+        },
+        {
+          "equivalent": null,
+          "focusNodes": 0,
+          "id": "c24",
+          "message": "VCF 4.5 recommends contig declarations for files with records.",
+          "severity": "Warning",
+          "shape": "https://w3id.org/vcf-core/vocab#RecommendedHeaderSparqlShape",
+          "status": "PASS",
+          "wallSeconds": 0.0135455671697855
+        },
+        {
+          "equivalent": null,
+          "focusNodes": 1,
+          "id": "c25",
+          "message": "VCF 4.5 recommends reference metadata for files with records.",
+          "severity": "Warning",
+          "shape": "https://w3id.org/vcf-core/vocab#RecommendedHeaderSparqlShape",
+          "status": "PASS",
+          "wallSeconds": 0.009229127317667007
+        },
+        {
+          "equivalent": null,
+          "focusNodes": 0,
+          "id": "c26",
+          "message": "POS must not exceed the declared contig length plus one.",
+          "severity": "Violation",
+          "shape": "https://w3id.org/vcf-core/vocab#RecordContigBoundSparqlShape",
+          "status": "PASS",
+          "wallSeconds": 0.012798512354493141
+        },
+        {
+          "equivalent": null,
+          "focusNodes": 0,
+          "id": "c27",
+          "message": "A sample reference block must agree with FORMAT LEN and record POS.",
+          "severity": "Violation",
+          "shape": "https://w3id.org/vcf-core/vocab#ReferenceBlockExtentShape",
+          "status": "PASS",
+          "wallSeconds": 0.06760295294225216
+        },
+        {
+          "equivalent": null,
+          "focusNodes": 0,
+          "id": "c28",
+          "message": "A local-allele FORMAT key requires LAA, positioned after GT when GT is present.",
+          "severity": "Violation",
+          "shape": "https://w3id.org/vcf-core/vocab#SampleCallLocalAlleleSparqlShape",
+          "status": "PASS",
+          "wallSeconds": 0.08819472696632147
+        },
+        {
+          "equivalent": null,
+          "focusNodes": 0,
+          "id": "c29",
+          "message": "PS and PSL must not both be populated for the same sample call.",
+          "severity": "Violation",
+          "shape": "https://w3id.org/vcf-core/vocab#SampleCallLocalAlleleSparqlShape",
+          "status": "PASS",
+          "wallSeconds": 0.04084937274456024
+        },
+        {
+          "equivalent": null,
+          "focusNodes": 0,
+          "id": "c30",
+          "message": "VCF Integer values must fit the permitted signed 32-bit range.",
+          "severity": "Violation",
+          "shape": "https://w3id.org/vcf-core/vocab#TypedFieldIntegerBoundsShape",
+          "status": "PASS",
+          "wallSeconds": 0.6047117449343204
+        },
+        {
+          "equivalent": null,
+          "focusNodes": 0,
+          "id": "c31",
+          "message": "GT must be the first FORMAT key when it is present.",
+          "severity": "Violation",
+          "shape": "https://w3id.org/vcf-core/vocab#VCFFileOrderingSparqlShape",
+          "status": "PASS",
+          "wallSeconds": 0.038461437448859215
+        },
+        {
+          "equivalent": null,
+          "focusNodes": 0,
+          "id": "c32",
+          "message": "Record indices must be unique within a VCF file.",
+          "severity": "Violation",
+          "shape": "https://w3id.org/vcf-core/vocab#VCFFileOrderingSparqlShape",
+          "status": "PASS",
+          "wallSeconds": 0.018754364922642708
+        },
+        {
+          "equivalent": null,
+          "focusNodes": 0,
+          "id": "c33",
+          "message": "Sample names and sample indices must be unique within a VCF file's SampleSet.",
+          "severity": "Violation",
+          "shape": "https://w3id.org/vcf-core/vocab#VCFFileOrderingSparqlShape",
+          "status": "PASS",
+          "wallSeconds": 0.060749202966690063
+        },
+        {
+          "equivalent": "record-id-unique-grouped",
+          "focusNodes": 0,
+          "id": "c34",
+          "message": "Non-missing record ID strings must be unique within a VCF file.",
+          "severity": "Violation",
+          "shape": "https://w3id.org/vcf-core/vocab#VCFFileOrderingSparqlShape",
+          "status": "PASS",
+          "wallSeconds": 0.052856593392789364
+        },
+        {
+          "equivalent": "pos-nondecreasing-neighbours-and-segments",
+          "focusNodes": 0,
+          "id": "c35",
+          "message": "Record positions must be nondecreasing within a CHROM block.",
+          "severity": "Violation",
+          "shape": "https://w3id.org/vcf-core/vocab#VCFFileOrderingSparqlShape",
+          "status": "PASS",
+          "wallSeconds": 0.1000932976603508
+        },
+        {
+          "equivalent": "chrom-contiguous-index-ranges",
+          "focusNodes": 0,
+          "id": "c36",
+          "message": "Records for one CHROM must form a contiguous record-index block.",
+          "severity": "Violation",
+          "shape": "https://w3id.org/vcf-core/vocab#VCFFileOrderingSparqlShape",
+          "status": "PASS",
+          "wallSeconds": 0.024837352335453033
+        },
+        {
+          "equivalent": null,
+          "focusNodes": 0,
+          "id": "c37",
+          "message": "A VCF RDF graph must not mix expanded sample calls and condensed call matrices.",
+          "severity": "Violation",
+          "shape": "https://w3id.org/vcf-core/vocab#VCFFileOrderingSparqlShape",
+          "status": "PASS",
+          "wallSeconds": 0.020344135351479053
+        },
+        {
+          "equivalent": null,
+          "focusNodes": 0,
+          "id": "c38",
+          "message": "A materialized field list must contain each source item exactly once.",
+          "severity": "Violation",
+          "shape": "https://w3id.org/vcf-core/vocab#ValueItemCountShape",
+          "status": "PASS",
+          "wallSeconds": 0.12715761549770832
+        },
+        {
+          "equivalent": null,
+          "focusNodes": 0,
+          "id": "c39",
+          "message": "Value items must agree with raw field tokens and contiguous zero-based indices.",
+          "severity": "Violation",
+          "shape": "https://w3id.org/vcf-core/vocab#ValueItemRawAgreementShape",
+          "status": "PASS",
+          "wallSeconds": 0.3116545770317316
+        },
+        {
+          "equivalent": null,
+          "focusNodes": 0,
+          "id": "c40",
+          "message": "An allele's kind must agree with its lexical form (missing, overlapping deletion, symbolic, unspecified, breakend or base sequence).",
+          "severity": "Violation",
+          "shape": "https://w3id.org/vcf-rdfizer/shapes#AlleleKindAgreementShape",
+          "status": "PASS",
+          "wallSeconds": 0.06963609158992767
+        },
+        {
+          "equivalent": null,
+          "focusNodes": 0,
+          "id": "c41",
+          "message": "A file's contig count must equal its number of identified ##contig header lines.",
+          "severity": "Violation",
+          "shape": "https://w3id.org/vcf-rdfizer/shapes#ContigCountAgreementShape",
+          "status": "PASS",
+          "wallSeconds": 0.012160159647464752
+        },
+        {
+          "equivalent": null,
+          "focusNodes": 0,
+          "id": "c42",
+          "message": "A genotype's phasing status must agree with its GT string: mixed if it holds both '|' and '/', phased if it holds only '|', unphased otherwise.",
+          "severity": "Violation",
+          "shape": "https://w3id.org/vcf-rdfizer/shapes#PhasingStatusAgreementShape",
+          "status": "PASS",
+          "wallSeconds": 0.038322074338793755
+        },
+        {
+          "equivalent": null,
+          "focusNodes": 0,
+          "id": "c43",
+          "message": "A Number=A or Number=R value item must point at the allele its position names: ALT i + 1 for item i of Number=A, allele i for Number=R.",
+          "severity": "Violation",
+          "shape": "https://w3id.org/vcf-rdfizer/shapes#ValueItemAlleleAgreementShape",
+          "status": "PASS",
+          "wallSeconds": 3.4694605376571417
+        }
+      ],
+      "engine": "qlever",
+      "index": {
+        "buildStatus": "QLever binaries linked cleanly at image build time.",
+        "commands": {
+          "index": [
+            "/opt/qlever/bin/qlever-index",
+            "-i",
+            "/work/shacl-batches-gqx3xjmr/qlever-shacl-index/shacl",
+            "-f",
+            "-",
+            "-F",
+            "nt",
+            "-m",
+            "12G"
+          ],
+          "server": [
+            "/opt/qlever/bin/qlever-server",
+            "-i",
+            "/work/shacl-batches-gqx3xjmr/qlever-shacl-index/shacl",
+            "-p",
+            "7019",
+            "-m",
+            "12G",
+            "-s",
+            "3600s"
+          ]
+        },
+        "memoryLimitGb": 12
+      },
+      "indexSeconds": 8.298314360901713,
+      "inputTriples": 2063651,
+      "querySeconds": 16.11533683538437,
+      "rdfsTypingTriples": 1318874,
+      "rewritten": [
+        "chrom-contiguous-index-ranges",
+        "field-cardinality-sample-optionals-in-format-branch",
+        "pos-nondecreasing-neighbours-and-segments",
+        "record-id-unique-grouped"
+      ],
+      "setupSeconds": 8.813708028756082,
+      "status": "PASS"
+    },
+    "sparqlEngine": "qlever",
+    "status": "PASS",
+    "violationCount": 0,
+    "violationPaths": [
+      "vcfc:fieldSource",
+      "vcfc:fieldVersion"
+    ],
+    "wallSeconds": 188.41126801352948,
+    "workers": 4
+  },
+  "sourceFormat": "nt",
+  "status": "PASS",
+  "strictConformance": false,
+  "temporaryRdf": {
+    "cleanupConfirmed": true,
+    "decompressedInsideContainer": false,
+    "persisted": false
+  }
+}

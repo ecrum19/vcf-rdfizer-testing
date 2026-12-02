@@ -1,0 +1,170 @@
+{
+  "benchmark": {
+    "engineQuerySeconds": {
+      "hdt": 31062.149584399536
+    },
+    "engineSetupSeconds": {
+      "hdt": 6.205710683949292
+    },
+    "oracleSeconds": 132.14588153362274
+  },
+  "datasetId": "r1000000_hdt_1",
+  "engine": "hdt",
+  "engines": [
+    "hdt"
+  ],
+  "error": null,
+  "normalizationFailures": {},
+  "preflight": {},
+  "queryExecutions": {
+    "q01_record_density_1mb": {
+      "engine": "hdt",
+      "exitCode": 0,
+      "query": "/opt/vcf-rdfizer/validation/queries/common/q01_record_density_1mb.rq",
+      "rawResult": "/data/validation/raw/hdt/q01_record_density_1mb.sparql.json",
+      "resourceMetrics": null,
+      "status": "PASS",
+      "stderr": "/data/validation/raw/hdt/q01_record_density_1mb.stderr.txt",
+      "wallSeconds": 2125.4809630122036
+    },
+    "q02_variant_shape_counts": {
+      "engine": "hdt",
+      "exitCode": 0,
+      "query": "/opt/vcf-rdfizer/validation/queries/common/q02_variant_shape_counts.rq",
+      "rawResult": "/data/validation/raw/hdt/q02_variant_shape_counts.sparql.json",
+      "resourceMetrics": null,
+      "status": "PASS",
+      "stderr": "/data/validation/raw/hdt/q02_variant_shape_counts.stderr.txt",
+      "wallSeconds": 2162.420509595424
+    },
+    "q03_titv": {
+      "engine": "hdt",
+      "exitCode": 0,
+      "query": "/opt/vcf-rdfizer/validation/queries/common/q03_titv.rq",
+      "rawResult": "/data/validation/raw/hdt/q03_titv.sparql.json",
+      "resourceMetrics": null,
+      "status": "PASS",
+      "stderr": "/data/validation/raw/hdt/q03_titv.stderr.txt",
+      "wallSeconds": 2162.0126699795946
+    },
+    "q04_filter_distribution": {
+      "engine": "hdt",
+      "exitCode": 0,
+      "query": "/opt/vcf-rdfizer/validation/queries/common/q04_filter_distribution.rq",
+      "rawResult": "/data/validation/raw/hdt/q04_filter_distribution.sparql.json",
+      "resourceMetrics": null,
+      "status": "PASS",
+      "stderr": "/data/validation/raw/hdt/q04_filter_distribution.stderr.txt",
+      "wallSeconds": 2240.0731186047196
+    },
+    "q05_sample_genotype_counts": {
+      "engine": "hdt",
+      "error": "query exceeded 3600s (the endpoint ended its response with !TIMEDOUT!)",
+      "exitCode": 124,
+      "query": "/opt/vcf-rdfizer/validation/queries/expanded/q05_sample_genotype_counts.rq",
+      "rawResult": "/data/validation/raw/hdt/q05_sample_genotype_counts.sparql.json",
+      "resourceMetrics": null,
+      "status": "EXECUTION_FAILED",
+      "stderr": "/data/validation/raw/hdt/q05_sample_genotype_counts.stderr.txt",
+      "wallSeconds": 3600.1124910060316
+    },
+    "q06_ac_an_distribution": {
+      "endpointRestartSeconds": 6.1291166273877025,
+      "engine": "hdt",
+      "error": "query exceeded 3600s (the endpoint ended its response with !TIMEDOUT!)",
+      "exitCode": 124,
+      "query": "/opt/vcf-rdfizer/validation/queries/expanded/q06_ac_an_distribution.rq",
+      "rawResult": "/data/validation/raw/hdt/q06_ac_an_distribution.sparql.json",
+      "resourceMetrics": null,
+      "status": "EXECUTION_FAILED",
+      "stderr": "/data/validation/raw/hdt/q06_ac_an_distribution.stderr.txt",
+      "wallSeconds": 3600.012745249085
+    },
+    "q07_file_metadata": {
+      "endpointRestartSeconds": 6.130441042594612,
+      "engine": "hdt",
+      "exitCode": 0,
+      "query": "/opt/vcf-rdfizer/validation/queries/common/q07_file_metadata.rq",
+      "rawResult": "/data/validation/raw/hdt/q07_file_metadata.sparql.json",
+      "resourceMetrics": null,
+      "status": "PASS",
+      "stderr": "/data/validation/raw/hdt/q07_file_metadata.stderr.txt",
+      "wallSeconds": 0.029379798099398613
+    },
+    "q08_header_line_census": {
+      "engine": "hdt",
+      "exitCode": 0,
+      "query": "/opt/vcf-rdfizer/validation/queries/common/q08_header_line_census.rq",
+      "rawResult": "/data/validation/raw/hdt/q08_header_line_census.sparql.json",
+      "resourceMetrics": null,
+      "status": "PASS",
+      "stderr": "/data/validation/raw/hdt/q08_header_line_census.stderr.txt",
+      "wallSeconds": 0.054427449591457844
+    },
+    "q09_predicate_census": {
+      "engine": "hdt",
+      "exitCode": 0,
+      "query": "/opt/vcf-rdfizer/validation/queries/common/q09_predicate_census.rq",
+      "rawResult": "/data/validation/raw/hdt/q09_predicate_census.sparql.json",
+      "resourceMetrics": null,
+      "status": "PASS",
+      "stderr": "/data/validation/raw/hdt/q09_predicate_census.stderr.txt",
+      "wallSeconds": 771.8203299865127
+    },
+    "q10_class_census": {
+      "engine": "hdt",
+      "error": "query exceeded 3600s (the endpoint ended its response with !TIMEDOUT!)",
+      "exitCode": 124,
+      "query": "/opt/vcf-rdfizer/validation/queries/common/q10_class_census.rq",
+      "rawResult": "/data/validation/raw/hdt/q10_class_census.sparql.json",
+      "resourceMetrics": null,
+      "status": "EXECUTION_FAILED",
+      "stderr": "/data/validation/raw/hdt/q10_class_census.stderr.txt",
+      "wallSeconds": 3600.1124721607193
+    },
+    "q11_record_digest": {
+      "endpointRestartSeconds": 6.165492559783161,
+      "engine": "hdt",
+      "error": "query exceeded 3600s (the endpoint ended its response with !TIMEDOUT!)",
+      "exitCode": 124,
+      "query": "/opt/vcf-rdfizer/validation/queries/common/q11_record_digest.rq",
+      "rawResult": "/data/validation/raw/hdt/q11_record_digest.sparql.json",
+      "resourceMetrics": null,
+      "status": "EXECUTION_FAILED",
+      "stderr": "/data/validation/raw/hdt/q11_record_digest.stderr.txt",
+      "wallSeconds": 3600.0091404011473
+    },
+    "q12_info_value_digest": {
+      "endpointRestartSeconds": 6.132646422833204,
+      "engine": "hdt",
+      "error": "query exceeded 3600s (the endpoint ended its response with !TIMEDOUT!)",
+      "exitCode": 124,
+      "query": "/opt/vcf-rdfizer/validation/queries/common/q12_info_value_digest.rq",
+      "rawResult": "/data/validation/raw/hdt/q12_info_value_digest.sparql.json",
+      "resourceMetrics": null,
+      "status": "EXECUTION_FAILED",
+      "stderr": "/data/validation/raw/hdt/q12_info_value_digest.stderr.txt",
+      "wallSeconds": 3600.0064001111314
+    },
+    "q13_format_value_digest": {
+      "endpointRestartSeconds": 5.62365747615695,
+      "engine": "hdt",
+      "error": "query exceeded 3600s (the endpoint ended its response with !TIMEDOUT!)",
+      "exitCode": 124,
+      "query": "/opt/vcf-rdfizer/validation/queries/expanded/q13_format_value_digest.rq",
+      "rawResult": "/data/validation/raw/hdt/q13_format_value_digest.sparql.json",
+      "resourceMetrics": null,
+      "status": "EXECUTION_FAILED",
+      "stderr": "/data/validation/raw/hdt/q13_format_value_digest.stderr.txt",
+      "wallSeconds": 3600.004937045276
+    }
+  },
+  "representation": "expanded",
+  "sourceFormat": "hdt",
+  "status": "EXECUTION_FAILED",
+  "temporaryRdf": {
+    "cleanupConfirmed": true,
+    "decompressedInsideContainer": true,
+    "persisted": false
+  }
+}

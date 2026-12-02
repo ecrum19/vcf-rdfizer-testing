@@ -1,0 +1,76 @@
+{
+  "run_id": "20261128T123641",
+  "timestamp": "2026-11-28T12:36:41",
+  "output_name": "test-1k",
+  "rdf_name": "test-1k.nt",
+  "source_rdf_path": "/home/ubuntu/vrdev-test/v333-ae/core_outputs/11_covering_set/row2/out/test-1k/test-1k.nt",
+  "compression_methods": "brotli,hdt,hdt_brotli",
+  "index_warnings": [],
+  "auxiliary_stages": {
+    "hdt-validation": {
+      "exit_code": 0,
+      "wall_seconds": 0.5011656982824206,
+      "user_seconds": 0.13,
+      "sys_seconds": 0.03,
+      "max_rss_kb": 16892,
+      "output_path": "/home/ubuntu/vrdev-test/v333-ae/core_outputs/11_covering_set/row2/out/test-1k/.test-1k.hdt.validation.json",
+      "output_size_bytes": 153
+    }
+  },
+  "build_profile": {},
+  "build_stages": [],
+  "methods": {
+    "brotli": {
+      "exit_code": 0,
+      "wall_seconds": 0.5013180477544665,
+      "user_seconds": 0.04,
+      "sys_seconds": 0.0,
+      "max_rss_kb": 17276,
+      "output_path": "/home/ubuntu/vrdev-test/v333-ae/core_outputs/11_covering_set/row2/out/test-1k/test-1k.nt.br",
+      "output_size_bytes": 86789,
+      "source": null,
+      "details": {},
+      "validation": null
+    },
+    "hdt": {
+      "exit_code": 0,
+      "wall_seconds": 0.7515716794878244,
+      "user_seconds": 0.12,
+      "sys_seconds": 0.0,
+      "max_rss_kb": 9176,
+      "output_path": "/home/ubuntu/vrdev-test/v333-ae/core_outputs/11_covering_set/row2/out/test-1k/test-1k.hdt",
+      "output_size_bytes": 290014,
+      "source": "generated",
+      "details": {},
+      "validation": {
+        "valid": true,
+        "source_triples": 39700,
+        "decoded_triples": 39700,
+        "expected_triples": 39700,
+        "count_match": true,
+        "validator": "hdt2rdf",
+        "execution": {
+          "exit_code": 0,
+          "wall_seconds": 0.5011656982824206,
+          "user_seconds": 0.13,
+          "sys_seconds": 0.03,
+          "max_rss_kb": 16892,
+          "output_path": "/home/ubuntu/vrdev-test/v333-ae/core_outputs/11_covering_set/row2/out/test-1k/.test-1k.hdt.validation.json",
+          "output_size_bytes": 153
+        }
+      }
+    },
+    "hdt_brotli": {
+      "exit_code": 0,
+      "wall_seconds": 0.5011790711432695,
+      "user_seconds": 0.0,
+      "sys_seconds": 0.0,
+      "max_rss_kb": 12096,
+      "output_path": "/home/ubuntu/vrdev-test/v333-ae/core_outputs/11_covering_set/row2/out/test-1k/test-1k.hdt.br",
+      "output_size_bytes": 30180,
+      "source": null,
+      "details": {},
+      "validation": null
+    }
+  }
+}

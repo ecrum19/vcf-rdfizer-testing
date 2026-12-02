@@ -1,0 +1,161 @@
+{
+  "run_id": "20261128T122713",
+  "timestamp": "2026-11-28T12:27:13",
+  "output_name": "awkward_crlf",
+  "rdf_name": "__partitioned_compression__",
+  "source_rdf_path": "/home/ubuntu/vrdev-test/v333-ae/core_outputs/09_awkward_inputs/awkward_crlf/out/awkward_crlf",
+  "compression_methods": "hdt",
+  "index_warnings": [],
+  "auxiliary_stages": {},
+  "build_profile": {
+    "chunk_stream_seconds": 0.0006881458684802055,
+    "chunk_count": 1,
+    "chunk_input_bytes": 33822,
+    "by_stage_kind": {
+      "hdt-chunk-build": {
+        "stage_count": 1,
+        "wall_seconds": 0.004378886893391609,
+        "max_rss_kb": 19236
+      },
+      "hdt-index": {
+        "stage_count": 1,
+        "wall_seconds": 0.011732601560652256,
+        "max_rss_kb": 19368
+      },
+      "hdt-validate": {
+        "stage_count": 1,
+        "wall_seconds": 0.061910136602818966,
+        "max_rss_kb": 19368
+      }
+    },
+    "merge_rounds": {},
+    "peak_volume_workspace_bytes": 39604,
+    "max_rss_kb": 19368
+  },
+  "build_stages": [
+    {
+      "name": "hdt-build-00000",
+      "stage_name": "hdt-build-00000",
+      "exit_code": 0,
+      "wall_seconds": 0.004378886893391609,
+      "output_path": "/work/chunk-00000.hdt",
+      "output_size_bytes": 5782,
+      "workspace_tree_bytes_before": 33822,
+      "workspace_tree_bytes_after": 39604,
+      "workspace_free_bytes_after": 133608304640,
+      "workspace_total_bytes": 203053957120,
+      "workspace_free_bytes_before": 133608312832,
+      "user_seconds": null,
+      "sys_seconds": null,
+      "max_rss_kb": 19236,
+      "max_rss_source": "rusage_children_highwater"
+    },
+    {
+      "name": "hdt-index",
+      "stage_name": "hdt-index",
+      "exit_code": 0,
+      "wall_seconds": 0.011732601560652256,
+      "output_path": "/data/out/awkward_crlf.hdt.index.v1-1",
+      "output_size_bytes": 725,
+      "workspace_tree_bytes_before": 0,
+      "workspace_tree_bytes_after": 0,
+      "workspace_free_bytes_after": 133608333312,
+      "workspace_total_bytes": 203053957120,
+      "workspace_free_bytes_before": 133608341504,
+      "user_seconds": null,
+      "sys_seconds": null,
+      "max_rss_kb": 19368,
+      "max_rss_source": "rusage_children_highwater"
+    },
+    {
+      "name": "hdt-validate",
+      "stage_name": "hdt-validate",
+      "exit_code": 0,
+      "wall_seconds": 0.061910136602818966,
+      "output_path": "/work/.hdt-validate.validation.json",
+      "output_size_bytes": 147,
+      "workspace_tree_bytes_before": 0,
+      "workspace_tree_bytes_after": 147,
+      "workspace_free_bytes_after": 133608329216,
+      "workspace_total_bytes": 203053957120,
+      "workspace_free_bytes_before": 133608333312,
+      "user_seconds": null,
+      "sys_seconds": null,
+      "max_rss_kb": 19368,
+      "max_rss_source": "rusage_children_highwater"
+    }
+  ],
+  "methods": {
+    "hdt": {
+      "exit_code": 0,
+      "wall_seconds": 0.016111488454043865,
+      "user_seconds": null,
+      "sys_seconds": null,
+      "max_rss_kb": 19368,
+      "output_path": "/home/ubuntu/vrdev-test/v333-ae/core_outputs/09_awkward_inputs/awkward_crlf/out/awkward_crlf/awkward_crlf.hdt",
+      "output_size_bytes": 5782,
+      "source": "partitioned_generated",
+      "details": {
+        "source_file_count": 1,
+        "source_paths": [
+          "/home/ubuntu/vrdev-test/v333-ae/core_outputs/09_awkward_inputs/awkward_crlf/out/awkward_crlf/awkward_crlf.nt.gz"
+        ],
+        "chunk_count": 1,
+        "chunk_input_bytes": 33822,
+        "record_count": 262,
+        "target_chunk_bytes": 536870912,
+        "min_chunk_bytes": 134217728,
+        "max_chunk_bytes": 1073741824,
+        "chunk_stream_seconds": 0.0006881458684802055,
+        "chunks": [
+          {
+            "chunk_id": 0,
+            "path": "chunk-00000.nt",
+            "start_record": 0,
+            "end_record": 262,
+            "start_uncompressed_byte": 0,
+            "end_uncompressed_byte": 33822,
+            "record_count": 262,
+            "payload_bytes": 33822,
+            "write_seconds": 0.00048751942813396454
+          }
+        ],
+        "merge_rounds": 0,
+        "index_path": "/home/ubuntu/vrdev-test/v333-ae/core_outputs/09_awkward_inputs/awkward_crlf/out/awkward_crlf/awkward_crlf.hdt.index.v1-1",
+        "index_size_bytes": 725,
+        "index_status": "ready",
+        "index_warning": null,
+        "validation": {
+          "valid": true,
+          "source_triples": 262,
+          "decoded_triples": 262,
+          "expected_triples": 262,
+          "count_match": true,
+          "validator": "hdt2rdf",
+          "timing": {
+            "wall_seconds": 0.061910136602818966,
+            "user_seconds": null,
+            "sys_seconds": null,
+            "max_rss_kb": 19368
+          }
+        },
+        "workspace": "docker-volume",
+        "workspace_cleanup": "removed"
+      },
+      "validation": {
+        "valid": true,
+        "source_triples": 262,
+        "decoded_triples": 262,
+        "expected_triples": 262,
+        "count_match": true,
+        "validator": "hdt2rdf",
+        "timing": {
+          "wall_seconds": 0.061910136602818966,
+          "user_seconds": null,
+          "sys_seconds": null,
+          "max_rss_kb": 19368
+        }
+      }
+    }
+  }
+}

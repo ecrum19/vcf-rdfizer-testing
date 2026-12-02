@@ -1,0 +1,204 @@
+{
+  "runtime_environment": "docker-volume",
+  "source_rdf_path": "/home/ubuntu/vrdev-test/v333-ae/core_outputs/11_covering_set/row6/out/test-1k/test-1k.nt",
+  "output_name": "test-1k",
+  "container_result": {
+    "exit_code": 0,
+    "methods": {
+      "cottas": {
+        "exit_code": 0,
+        "wall_seconds": 2.8879426810890436,
+        "user_seconds": null,
+        "sys_seconds": null,
+        "max_rss_kb": 260524,
+        "output_path": "/home/ubuntu/vrdev-test/v333-ae/core_outputs/11_covering_set/row6/out/test-1k/test-1k.cottas",
+        "output_size_bytes": 73203,
+        "source": "partitioned_generated",
+        "details": {
+          "source_file_count": 1,
+          "source_paths": [
+            "/home/ubuntu/vrdev-test/v333-ae/core_outputs/11_covering_set/row6/out/test-1k/test-1k.nt"
+          ],
+          "chunk_count": 1,
+          "chunk_input_bytes": 4725020,
+          "record_count": 39700,
+          "target_chunk_bytes": 536870912,
+          "min_chunk_bytes": 134217728,
+          "max_chunk_bytes": 1073741824,
+          "chunk_stream_seconds": 0.025378620252013206,
+          "chunks": [
+            {
+              "chunk_id": 0,
+              "path": "chunk-00000.nt",
+              "start_record": 0,
+              "end_record": 39700,
+              "start_uncompressed_byte": 0,
+              "end_uncompressed_byte": 4725020,
+              "record_count": 39700,
+              "payload_bytes": 4725020,
+              "write_seconds": 0.025150081142783165
+            }
+          ],
+          "merge_rounds": 0,
+          "merge_strategy": "pyarrow_streaming_k_way",
+          "merge_batch_rows": "2048",
+          "index": "spo",
+          "indexes": {
+            "spo": {
+              "output_path": "/home/ubuntu/vrdev-test/v333-ae/core_outputs/11_covering_set/row6/out/test-1k/test-1k.cottas",
+              "output_size_bytes": 73203,
+              "validation": {
+                "valid": true,
+                "source_triples": 39700,
+                "decoded_triples": 39700,
+                "expected_triples": 39700,
+                "count_match": true,
+                "validator": "cottas_tool.decompress",
+                "timing": {
+                  "wall_seconds": 1.068362096324563,
+                  "user_seconds": null,
+                  "sys_seconds": null,
+                  "max_rss_kb": 260524
+                }
+              }
+            }
+          },
+          "validation": {
+            "valid": true,
+            "source_triples": 39700,
+            "decoded_triples": 39700,
+            "expected_triples": 39700,
+            "count_match": true,
+            "validator": "cottas_tool.decompress",
+            "timing": {
+              "wall_seconds": 1.068362096324563,
+              "user_seconds": null,
+              "sys_seconds": null,
+              "max_rss_kb": 260524
+            }
+          },
+          "workspace": "docker-volume",
+          "workspace_cleanup": "removed"
+        }
+      },
+      "cottas_gzip": {
+        "stage_name": "cottas-gzip-spo",
+        "exit_code": 0,
+        "wall_seconds": 0.004107479006052017,
+        "output_path": "/home/ubuntu/vrdev-test/v333-ae/core_outputs/11_covering_set/row6/out/test-1k/test-1k.cottas.gz",
+        "output_size_bytes": 68673,
+        "workspace_tree_bytes_before": 0,
+        "workspace_tree_bytes_after": 0,
+        "workspace_free_bytes_after": 133568024576,
+        "workspace_total_bytes": 203053957120,
+        "workspace_free_bytes_before": 133568094208,
+        "user_seconds": null,
+        "sys_seconds": null,
+        "max_rss_kb": 260524,
+        "max_rss_source": "rusage_children_highwater",
+        "details": {
+          "index": "spo",
+          "indexes": {
+            "spo": {
+              "stage_name": "cottas-gzip-spo",
+              "exit_code": 0,
+              "wall_seconds": 0.004107479006052017,
+              "output_path": "/home/ubuntu/vrdev-test/v333-ae/core_outputs/11_covering_set/row6/out/test-1k/test-1k.cottas.gz",
+              "output_size_bytes": 68673,
+              "workspace_tree_bytes_before": 0,
+              "workspace_tree_bytes_after": 0,
+              "workspace_free_bytes_after": 133568024576,
+              "workspace_total_bytes": 203053957120,
+              "workspace_free_bytes_before": 133568094208,
+              "user_seconds": null,
+              "sys_seconds": null,
+              "max_rss_kb": 260524,
+              "max_rss_source": "rusage_children_highwater"
+            }
+          },
+          "workspace": "docker-volume",
+          "workspace_cleanup": "removed"
+        }
+      }
+    },
+    "stages": [
+      {
+        "name": "cottas-build-00000",
+        "stage_name": "cottas-build-00000",
+        "exit_code": 0,
+        "wall_seconds": 2.8879426810890436,
+        "output_path": "/work/chunk-00000.cottas",
+        "output_size_bytes": 73203,
+        "workspace_tree_bytes_before": 4725020,
+        "workspace_tree_bytes_after": 4798223,
+        "workspace_free_bytes_after": 133563367424,
+        "workspace_total_bytes": 203053957120,
+        "workspace_free_bytes_before": 133563441152,
+        "user_seconds": null,
+        "sys_seconds": null,
+        "max_rss_kb": 260524,
+        "max_rss_source": "rusage_children_highwater"
+      },
+      {
+        "name": "cottas-validate",
+        "stage_name": "cottas-validate",
+        "exit_code": 0,
+        "wall_seconds": 1.068362096324563,
+        "output_path": "/work/.cottas-validate.validation.json",
+        "output_size_bytes": 168,
+        "workspace_tree_bytes_before": 0,
+        "workspace_tree_bytes_after": 168,
+        "workspace_free_bytes_after": 133568090112,
+        "workspace_total_bytes": 203053957120,
+        "workspace_free_bytes_before": 133568094208,
+        "user_seconds": null,
+        "sys_seconds": null,
+        "max_rss_kb": 260524,
+        "max_rss_source": "rusage_children_highwater"
+      },
+      {
+        "name": "cottas-gzip-spo",
+        "stage_name": "cottas-gzip-spo",
+        "exit_code": 0,
+        "wall_seconds": 0.004107479006052017,
+        "output_path": "/data/out/test-1k.cottas.gz",
+        "output_size_bytes": 68673,
+        "workspace_tree_bytes_before": 0,
+        "workspace_tree_bytes_after": 0,
+        "workspace_free_bytes_after": 133568024576,
+        "workspace_total_bytes": 203053957120,
+        "workspace_free_bytes_before": 133568094208,
+        "user_seconds": null,
+        "sys_seconds": null,
+        "max_rss_kb": 260524,
+        "max_rss_source": "rusage_children_highwater"
+      }
+    ],
+    "index_warnings": [],
+    "build_profile": {
+      "chunk_stream_seconds": 0.025378620252013206,
+      "chunk_count": 1,
+      "chunk_input_bytes": 4725020,
+      "by_stage_kind": {
+        "cottas-chunk-build": {
+          "stage_count": 1,
+          "wall_seconds": 2.8879426810890436,
+          "max_rss_kb": 260524
+        },
+        "cottas-validate": {
+          "stage_count": 1,
+          "wall_seconds": 1.068362096324563,
+          "max_rss_kb": 260524
+        },
+        "cottas-gzip-spo": {
+          "stage_count": 1,
+          "wall_seconds": 0.004107479006052017,
+          "max_rss_kb": 260524
+        }
+      },
+      "merge_rounds": {},
+      "peak_volume_workspace_bytes": 4798223,
+      "max_rss_kb": 260524
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "experiment": "12_modes_smoke",
+  "cell": "mode_decompress",
+  "exit_code": 0,
+  "started_epoch": 1795866900,
+  "ended_epoch": 1795866901,
+  "wrapper_wall_seconds": 1,
+  "peak_out_tree_bytes": 4096,
+  "final_out_tree_bytes": 11968512,
+  "tool_commit": "566524f62c4a429b59b0c5b011f0fc5e4884cf19",
+  "tool_path": "/home/ubuntu/vrdev-test/v333-ae/VCF-RDFizer/vcf_rdfizer.py",
+  "image_ref": "ecrum19/vcf-rdfizer:3.3.3",
+  "image_digest": "ecrum19/vcf-rdfizer@sha256:d3b857819ecd2834016e26f383c3bc81185e7c1f0f985db3184f7da61890b558",
+  "image_mode": "pinned-release",
+  "host": "vcf-bench-3",
+  "command": [
+    "python3",
+    "/home/ubuntu/vrdev-test/v333-ae/VCF-RDFizer/vcf_rdfizer.py",
+    "--mode",
+    "decompress",
+    "--compressed-input",
+    "/home/ubuntu/vrdev-test/v333-ae/core_outputs/12_modes_smoke/phaseA_convert/out/test-1k/test-1k.nt.gz",
+    "--image",
+    "ecrum19/vcf-rdfizer:3.3.3",
+    "--no-build",
+    "--out",
+    "/home/ubuntu/vrdev-test/v333-ae/core_outputs/12_modes_smoke/mode_decompress/out"
+  ],
+  "assertion": "ok"
+}
